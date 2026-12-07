@@ -1,6 +1,5 @@
 package tr.edu.sakarya.bil002.service;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
@@ -18,7 +17,6 @@ import tr.edu.sakarya.bil002.exception.LimitExceededException;
 import tr.edu.sakarya.bil002.model.Account;
 import tr.edu.sakarya.bil002.model.AccountStatus;
 import tr.edu.sakarya.bil002.model.Transaction;
-import tr.edu.sakarya.bil002.model.TransactionStatus;
 import tr.edu.sakarya.bil002.model.TransactionType;
 import tr.edu.sakarya.bil002.repository.AccountRepository;
 
@@ -188,18 +186,8 @@ public class AccountService {
 
     @Transactional(readOnly = true)
     public AccountSummary getSummary(String accountNumber) {
-        List<Transaction> history = getTransactionHistory(accountNumber);
-        BigDecimal deposited = history.stream()
-                .filter(entry -> entry.getStatus() == TransactionStatus.SUCCESS
-                        && entry.getType() == TransactionType.DEPOSIT)
-                .map(entry -> BigDecimal.valueOf(entry.getAmount()))
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-        BigDecimal withdrawn = history.stream()
-                .filter(entry -> entry.getStatus() == TransactionStatus.SUCCESS
-                        && entry.getType() == TransactionType.WITHDRAWAL)
-                .map(entry -> BigDecimal.valueOf(entry.getAmount()))
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-        return new AccountSummary(accountNumber, deposited, withdrawn, history.size());
+        getAccount(accountNumber);
+        return transactionService.summarize(accountNumber);
     }
 
     private void requireActive(Account account) {

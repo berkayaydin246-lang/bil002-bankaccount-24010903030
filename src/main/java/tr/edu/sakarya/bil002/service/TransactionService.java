@@ -1,5 +1,6 @@
 package tr.edu.sakarya.bil002.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -7,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import tr.edu.sakarya.bil002.dto.AccountSummary;
 import tr.edu.sakarya.bil002.model.Account;
 import tr.edu.sakarya.bil002.model.Transaction;
 import tr.edu.sakarya.bil002.model.TransactionStatus;
@@ -46,5 +48,23 @@ public class TransactionService {
                 .stream()
                 .mapToDouble(Transaction::getAmount)
                 .sum();
+    }
+
+    @Transactional(readOnly = true)
+    public AccountSummary summarize(String accountNumber) {
+        List<Transaction> history = getHistory(accountNumber);
+        BigDecimal deposited = BigDecimal.ZERO;
+        BigDecimal withdrawn = BigDecimal.ZERO;
+        for (Transaction entry : history) {
+            if (entry.getStatus() != TransactionStatus.SUCCESS) {
+                continue;
+            }
+            if (entry.getType() == TransactionType.DEPOSIT) {
+                deposited = deposited.add(BigDecimal.valueOf(entry.getAmount()));
+            } else if (entry.getType() == TransactionType.WITHDRAWAL) {
+                withdrawn = withdrawn.add(BigDecimal.valueOf(entry.getAmount()));
+            }
+        }
+        return new AccountSummary(accountNumber, deposited, withdrawn, history.size());
     }
 }

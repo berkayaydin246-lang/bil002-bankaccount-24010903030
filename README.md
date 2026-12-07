@@ -83,6 +83,21 @@ Tablolar: `ACCOUNTS`, `TRANSACTIONS`.
 
 İstek/yanıt örnekleri ve durum kodları için: [docs/API.md](docs/API.md)
 
+## Hesap özeti — TDD özelliği
+
+`GET /api/accounts/{accountNumber}/summary` hesabın kalıcı işlem geçmişinden JSON özeti döndürür.
+
+| Alan | Değer |
+| --- | --- |
+| `accountNumber` | Sorgulanan hesabın numarası |
+| `totalDeposited` | Başarılı `DEPOSIT` kayıtlarının toplam tutarı |
+| `totalWithdrawn` | Başarılı `WITHDRAWAL` kayıtlarının toplam tutarı |
+| `transactionCount` | Tür ve durumdan bağımsız olarak hesaba ait kalıcı işlem kayıtlarının sayısı |
+
+Başlangıç bakiyesi ancak ayrı bir başarılı `DEPOSIT` kaydı varsa toplam yatırmaya girer. Transfer ve faiz tutarları iki toplamın dışında kalır. Geçmişte saklanmış
+`FAILED` kayıtları yalnız işlem sayısına katılır. Boş geçmişte iki toplam ve işlem sayısı sıfırdır.
+Olmayan hesabın yanıtı `404 Not Found` ve mevcut API hata gövdesidir. Okuma sırasında hesap ve geçmiş korunur.
+
 ## Proje Yapısı
 
 ```
