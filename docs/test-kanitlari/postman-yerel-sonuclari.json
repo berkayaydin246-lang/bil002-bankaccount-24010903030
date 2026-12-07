@@ -1,0 +1,1676 @@
+{
+  "runner": "Newman 6.2.3",
+  "baseUrl": "http://localhost:8081",
+  "collectionSha256": "cdf0034fd46025eaba4d41d833651fa70c116b05e3192f7934195126d90724e3",
+  "schema": "Postman Collection v2.1",
+  "requestCount": 81,
+  "requestsAllAssertionsPassed": 64,
+  "requestsWithKnownDefect": 17,
+  "assertionCount": 162,
+  "assertionsPassed": 137,
+  "assertionsFailed": 25,
+  "networkOrScriptErrors": 0,
+  "httpCodes": {
+    "201": 22,
+    "200": 51,
+    "400": 2,
+    "422": 1,
+    "409": 2,
+    "404": 3
+  },
+  "localSummaryDisabled": {
+    "items": 7,
+    "httpRequests": 0
+  },
+  "defects": {
+    "H-02": 1,
+    "H-01": 1,
+    "H-08": 2,
+    "H-09": 1,
+    "H-07": 2,
+    "H-12": 3,
+    "H-11": 2,
+    "H-03": 1,
+    "H-04": 2,
+    "H-10": 2
+  },
+  "requests": [
+    {
+      "request": "PM-01 · Hesap aç · 201",
+      "folder": "Hesap oluşturma ve sorgulama",
+      "scenario": "Açılış ve sorgulama",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-02 · Hesabı numarasıyla sorgula",
+      "folder": "Hesap oluşturma ve sorgulama",
+      "scenario": "Açılış ve sorgulama",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-03 · Hesap listesi oluşturulan hesabı içerir",
+      "folder": "Hesap oluşturma ve sorgulama",
+      "scenario": "Açılış ve sorgulama",
+      "method": "GET",
+      "path": "/api/accounts",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-04 · Hazırlık · Var olmayan hesap numarasını belirle",
+      "folder": "Hesap oluşturma ve sorgulama",
+      "scenario": "Hesap bulunamadı",
+      "method": "GET",
+      "path": "/api/accounts",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-05 · [H-02] Olmayan hesap 404 döndürmeli",
+      "folder": "Hesap oluşturma ve sorgulama",
+      "scenario": "Hesap bulunamadı",
+      "method": "GET",
+      "path": "/api/accounts/{{olmayanHesapNo}}",
+      "expectedHttp": 404,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-02",
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "result": "failed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-06 · Boş hesap sahibi reddedilir",
+      "folder": "Hesap oluşturma ve sorgulama",
+      "scenario": "Geçersiz açılış istekleri",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 400,
+      "actualHttp": 400,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "result": "passed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-07 · [H-01] Negatif başlangıç bakiyesi reddedilmeli",
+      "folder": "Hesap oluşturma ve sorgulama",
+      "scenario": "Geçersiz açılış istekleri",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 400,
+      "actualHttp": 201,
+      "result": "known-defect",
+      "defect": "H-01",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "result": "failed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-08 · Hazırlık · Yatırma hesabı",
+      "folder": "Para yatırma",
+      "scenario": "Geçerli yatırma",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-09 · 500,25 TL yatır",
+      "folder": "Para yatırma",
+      "scenario": "Geçerli yatırma",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/deposit",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-10 · Yatırma geçmişte görünür",
+      "folder": "Para yatırma",
+      "scenario": "Geçerli yatırma",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-11 · Hazırlık · Eksik tutar için hesap",
+      "folder": "Para yatırma",
+      "scenario": "Eksik tutar",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-12 · Eksik tutar 400 döndürür",
+      "folder": "Para yatırma",
+      "scenario": "Eksik tutar",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/deposit",
+      "expectedHttp": 400,
+      "actualHttp": 400,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "result": "passed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-13 · Yatırma reddinden sonra bakiye korunur",
+      "folder": "Para yatırma",
+      "scenario": "Eksik tutar",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-14 · Hazırlık · Sıfır yatırma hesabı",
+      "folder": "Para yatırma",
+      "scenario": "Sıfır tutar",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-15 · [H-08] Sıfır yatırma reddedilmeli",
+      "folder": "Para yatırma",
+      "scenario": "Sıfır tutar",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/deposit",
+      "expectedHttp": 400,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-08",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "result": "failed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-16 · [H-08] Sıfır yatırma başarı kaydı oluşturmamalı",
+      "folder": "Para yatırma",
+      "scenario": "Sıfır tutar",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-08",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-17 · Hazırlık · Çekim hesabı",
+      "folder": "Para çekme",
+      "scenario": "Geçerli çekim",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-18 · 200,25 TL çek",
+      "folder": "Para çekme",
+      "scenario": "Geçerli çekim",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/withdraw",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-19 · Çekim geçmişte görünür",
+      "folder": "Para çekme",
+      "scenario": "Geçerli çekim",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-20 · Hazırlık · Yetersiz bakiyeli hesap",
+      "folder": "Para çekme",
+      "scenario": "Yetersiz bakiye ve hata kaydı",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-21 · Bakiye aşımı 422 döndürür",
+      "folder": "Para çekme",
+      "scenario": "Yetersiz bakiye ve hata kaydı",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/withdraw",
+      "expectedHttp": 422,
+      "actualHttp": 422,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 422",
+          "result": "passed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-22 · Çekim reddinden sonra bakiye korunur",
+      "folder": "Para çekme",
+      "scenario": "Yetersiz bakiye ve hata kaydı",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-23 · [H-09] Reddedilen çekim FAILED olarak görünmeli",
+      "folder": "Para çekme",
+      "scenario": "Yetersiz bakiye ve hata kaydı",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-09",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-24 · Hazırlık · Dondurulacak çekim hesabı",
+      "folder": "Para çekme",
+      "scenario": "Dondurulmuş hesaptan çekim",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-25 · Hazırlık · Çekim hesabını dondur",
+      "folder": "Para çekme",
+      "scenario": "Dondurulmuş hesaptan çekim",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/freeze",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-26 · [H-07] Dondurulmuş hesaptan çekim reddedilmeli",
+      "folder": "Para çekme",
+      "scenario": "Dondurulmuş hesaptan çekim",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/withdraw",
+      "expectedHttp": 409,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-07",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "result": "failed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-27 · [H-07] Dondurulmuş hesap bakiyesi korunmalı",
+      "folder": "Para çekme",
+      "scenario": "Dondurulmuş hesaptan çekim",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-07",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-28 · Hazırlık · Aktif kaynak hesap",
+      "folder": "Transfer",
+      "scenario": "Geçerli transfer",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-29 · Hazırlık · Aktif hedef hesap",
+      "folder": "Transfer",
+      "scenario": "Geçerli transfer",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-30 · 250,25 TL transfer et",
+      "folder": "Transfer",
+      "scenario": "Geçerli transfer",
+      "method": "POST",
+      "path": "/api/transactions/transfer",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-31 · Kaynak bakiye transferle azalır",
+      "folder": "Transfer",
+      "scenario": "Geçerli transfer",
+      "method": "GET",
+      "path": "/api/accounts/{{kaynakHesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-32 · Hedef bakiye transferle artar",
+      "folder": "Transfer",
+      "scenario": "Geçerli transfer",
+      "method": "GET",
+      "path": "/api/accounts/{{hedefHesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-33 · Kaynak transfer kaydı",
+      "folder": "Transfer",
+      "scenario": "Geçerli transfer",
+      "method": "GET",
+      "path": "/api/accounts/{{kaynakHesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-34 · Hedef transfer kaydı",
+      "folder": "Transfer",
+      "scenario": "Geçerli transfer",
+      "method": "GET",
+      "path": "/api/accounts/{{hedefHesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-35 · Hazırlık · Ret için kaynak hesap",
+      "folder": "Transfer",
+      "scenario": "Dondurulmuş hedefe transfer",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-36 · Hazırlık · Dondurulacak hedef hesap",
+      "folder": "Transfer",
+      "scenario": "Dondurulmuş hedefe transfer",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-37 · Hazırlık · Hedef hesabı dondur",
+      "folder": "Transfer",
+      "scenario": "Dondurulmuş hedefe transfer",
+      "method": "POST",
+      "path": "/api/accounts/{{hedefHesapNo}}/freeze",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-38 · [H-12] Dondurulmuş hedefe transfer reddedilmeli",
+      "folder": "Transfer",
+      "scenario": "Dondurulmuş hedefe transfer",
+      "method": "POST",
+      "path": "/api/transactions/transfer",
+      "expectedHttp": 409,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-12",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "result": "failed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-39 · [H-12] Ret sonrası kaynak bakiyesi korunmalı",
+      "folder": "Transfer",
+      "scenario": "Dondurulmuş hedefe transfer",
+      "method": "GET",
+      "path": "/api/accounts/{{kaynakHesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-12",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-40 · [H-12] Ret sonrası hedef bakiyesi korunmalı",
+      "folder": "Transfer",
+      "scenario": "Dondurulmuş hedefe transfer",
+      "method": "GET",
+      "path": "/api/accounts/{{hedefHesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-12",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-41 · Hazırlık · Aynı hesaba transfer",
+      "folder": "Transfer",
+      "scenario": "Aynı hesaba transfer",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-42 · [H-11] Aynı hesaba transfer reddedilmeli",
+      "folder": "Transfer",
+      "scenario": "Aynı hesaba transfer",
+      "method": "POST",
+      "path": "/api/transactions/transfer",
+      "expectedHttp": 400,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-11",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "result": "failed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-43 · [H-11] Aynı hesaba başarılı transfer kaydı yazılmamalı",
+      "folder": "Transfer",
+      "scenario": "Aynı hesaba transfer",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-11",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-44 · Hazırlık · Sıfır bakiyeli hesap",
+      "folder": "Hesap durumları",
+      "scenario": "Dondurma, çözme ve kapatma",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-45 · Aktif hesabı dondur",
+      "folder": "Hesap durumları",
+      "scenario": "Dondurma, çözme ve kapatma",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/freeze",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-46 · Dondurulmuş hesabı çöz",
+      "folder": "Hesap durumları",
+      "scenario": "Dondurma, çözme ve kapatma",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/unfreeze",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-47 · Sıfır bakiyeli hesabı kapat",
+      "folder": "Hesap durumları",
+      "scenario": "Dondurma, çözme ve kapatma",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/close",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-48 · Hazırlık · Zaten aktif hesap",
+      "folder": "Hesap durumları",
+      "scenario": "Geçersiz çözme geçişi",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-49 · Aktif hesabı çözme isteği reddedilir",
+      "folder": "Hesap durumları",
+      "scenario": "Geçersiz çözme geçişi",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/unfreeze",
+      "expectedHttp": 409,
+      "actualHttp": 409,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "result": "passed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-50 · Çözme reddinden sonra aktif durum korunur",
+      "folder": "Hesap durumları",
+      "scenario": "Geçersiz çözme geçişi",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-51 · Hazırlık · Tekrar dondurulacak hesap",
+      "folder": "Hesap durumları",
+      "scenario": "Tekrar dondurma",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-52 · Hazırlık · Hesabı ilk kez dondur",
+      "folder": "Hesap durumları",
+      "scenario": "Tekrar dondurma",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/freeze",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-53 · [H-03] Tekrar dondurma reddedilmeli",
+      "folder": "Hesap durumları",
+      "scenario": "Tekrar dondurma",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/freeze",
+      "expectedHttp": 409,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-03",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "result": "failed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-54 · Hazırlık · Bir kuruş bakiyeli hesap",
+      "folder": "Hesap durumları",
+      "scenario": "Bakiyesi olan hesabı kapatma",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-55 · [H-04] Bakiyesi olan hesap kapatılmamalı",
+      "folder": "Hesap durumları",
+      "scenario": "Bakiyesi olan hesabı kapatma",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/close",
+      "expectedHttp": 409,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-04",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "result": "failed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-56 · [H-04] Ret sonrası aktif durum ve bakiye korunmalı",
+      "folder": "Hesap durumları",
+      "scenario": "Bakiyesi olan hesabı kapatma",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-04",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-57 · Hazırlık · Faiz hesabı",
+      "folder": "Faiz",
+      "scenario": "Geçerli faiz",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-58 · 3 TL faiz uygula",
+      "folder": "Faiz",
+      "scenario": "Geçerli faiz",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/interest",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-59 · Faiz geçmişte görünür",
+      "folder": "Faiz",
+      "scenario": "Geçerli faiz",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-60 · Hazırlık · Dondurulacak faiz hesabı",
+      "folder": "Faiz",
+      "scenario": "Dondurulmuş hesaba faiz",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-61 · Hazırlık · Faiz hesabını dondur",
+      "folder": "Faiz",
+      "scenario": "Dondurulmuş hesaba faiz",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/freeze",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-62 · Dondurulmuş hesaba faiz reddedilir",
+      "folder": "Faiz",
+      "scenario": "Dondurulmuş hesaba faiz",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/interest",
+      "expectedHttp": 409,
+      "actualHttp": 409,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "result": "passed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-63 · Faiz reddinden sonra hesap korunur",
+      "folder": "Faiz",
+      "scenario": "Dondurulmuş hesaba faiz",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-64 · Hazırlık · Yarım kuruş faiz hesabı",
+      "folder": "Faiz",
+      "scenario": "Yarım kuruş faiz",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-65 · [H-10] Yarım kuruş faiz bir kuruş olmalı",
+      "folder": "Faiz",
+      "scenario": "Yarım kuruş faiz",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/interest",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-10",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-66 · [H-10] Bir kuruş faiz kaydı olmalı",
+      "folder": "Faiz",
+      "scenario": "Yarım kuruş faiz",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "known-defect",
+      "defect": "H-10",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "request": "PM-67 · Hazırlık · İşlem geçmişi olan hesap",
+      "folder": "İşlem geçmişi",
+      "scenario": "İki işlem geçmişi yolu",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-68 · Hazırlık · Geçmişe yatırma ekle",
+      "folder": "İşlem geçmişi",
+      "scenario": "İki işlem geçmişi yolu",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/deposit",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-69 · Hazırlık · Geçmişe çekim ekle",
+      "folder": "İşlem geçmişi",
+      "scenario": "İki işlem geçmişi yolu",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/withdraw",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-70 · Hesap yolunda sıralı işlem geçmişi",
+      "folder": "İşlem geçmişi",
+      "scenario": "İki işlem geçmişi yolu",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/transactions",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-71 · Alternatif yolda aynı işlem geçmişi",
+      "folder": "İşlem geçmişi",
+      "scenario": "İki işlem geçmişi yolu",
+      "method": "GET",
+      "path": "/api/transactions/{{hesapNo}}",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-72 · Hazırlık · Var olmayan hesap numarasını belirle",
+      "folder": "İşlem geçmişi",
+      "scenario": "Olmayan hesap geçmişi",
+      "method": "GET",
+      "path": "/api/accounts",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-73 · Hesap yolunda geçmiş bulunamaz",
+      "folder": "İşlem geçmişi",
+      "scenario": "Olmayan hesap geçmişi",
+      "method": "GET",
+      "path": "/api/accounts/{{olmayanHesapNo}}/transactions",
+      "expectedHttp": 404,
+      "actualHttp": 404,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "result": "passed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-74 · Alternatif yolda geçmiş bulunamaz",
+      "folder": "İşlem geçmişi",
+      "scenario": "Olmayan hesap geçmişi",
+      "method": "GET",
+      "path": "/api/transactions/{{olmayanHesapNo}}",
+      "expectedHttp": 404,
+      "actualHttp": 404,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "result": "passed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-75 · Hazırlık · Yerel özet hesabı",
+      "folder": "TDD hesap özeti — yalnız yerel",
+      "scenario": "Boş ve dolu hesap özeti",
+      "method": "POST",
+      "path": "/api/accounts",
+      "expectedHttp": 201,
+      "actualHttp": 201,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-76 · Açılış bakiyesi özette işlem sayılmaz",
+      "folder": "TDD hesap özeti — yalnız yerel",
+      "scenario": "Boş ve dolu hesap özeti",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/summary",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-77 · Hazırlık · Özete yatırma ekle",
+      "folder": "TDD hesap özeti — yalnız yerel",
+      "scenario": "Boş ve dolu hesap özeti",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/deposit",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-78 · Hazırlık · Özete çekim ekle",
+      "folder": "TDD hesap özeti — yalnız yerel",
+      "scenario": "Boş ve dolu hesap özeti",
+      "method": "POST",
+      "path": "/api/accounts/{{hesapNo}}/withdraw",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-79 · Yerel özet tutarları ve sayıyı döndürür",
+      "folder": "TDD hesap özeti — yalnız yerel",
+      "scenario": "Boş ve dolu hesap özeti",
+      "method": "GET",
+      "path": "/api/accounts/{{hesapNo}}/summary",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-80 · Hazırlık · Var olmayan hesap numarasını belirle",
+      "folder": "TDD hesap özeti — yalnız yerel",
+      "scenario": "Olmayan yerel özet",
+      "method": "GET",
+      "path": "/api/accounts",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "result": "passed"
+        },
+        {
+          "name": "JSON yanıt sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "request": "PM-81 · Olmayan yerel hesap özeti 404 döndürür",
+      "folder": "TDD hesap özeti — yalnız yerel",
+      "scenario": "Olmayan yerel özet",
+      "method": "GET",
+      "path": "/api/accounts/{{olmayanHesapNo}}/summary",
+      "expectedHttp": 404,
+      "actualHttp": 404,
+      "result": "passed",
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "result": "passed"
+        },
+        {
+          "name": "JSON hata sözleşmesi",
+          "result": "passed"
+        }
+      ]
+    }
+  ]
+}
