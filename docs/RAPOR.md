@@ -1,0 +1,472 @@
+# BIL 002 Dönem Projesi Test Raporu
+
+| Kapak bilgisi | Değer |
+| --- | --- |
+| Öğrenci adı | |
+| Öğrenci numarası | 24010903030 |
+| Son güncelleme | 7 Aralık 2026 |
+| Kısım 1 reposu | [BankAccount API](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030) |
+| Kısım 2 reposu | |
+| Teslim | 18 Aralık 2026 Cuma, BYS |
+
+## Kısım 1 — BankAccount API testleri
+
+### 1. Statik test sonuçları
+
+30 Kasım 2026’da şablonun `e187dc0c940a835ee00655814ab87d447e6f3cf4` commit’i üzerinde başlangıç ölçümü yapıldı. Maven 3.9.16, Eclipse Temurin JDK 17.0.21.1+2 ile çalıştı. Proje Spring Boot 3.3.4 kullanıyor. Spring Boot’un yönettiği H2 sürümü 2.2.224, Cucumber sürümü 7.18.1 ve JaCoCo sürümü 0.8.12.
+
+| Komut | Kapsam | Sonuç |
+| --- | --- | --- |
+| `mvn checkstyle:check` | `checkstyle.xml` kurallarıyla 22 üretim kaynak dosyası. Maven eklentisi 3.4.0, Checkstyle 10.17.0. | 0 ihlal, başarılı derleme |
+
+XML çıktısı `target/checkstyle-result.xml` konumunda oluştu. POM’daki `includeTestSourceDirectory=false` ayarı nedeniyle bu sayı yalnızca üretim kaynaklarına ait. İşlevsel test sonuçları aşağıda ayrı gösterilmiştir.
+
+### 2. Kara kutu test vakaları
+
+Tasarımın dayanağı ödev PDF’sinin Gereksinimler bölümü (s. 11–18) ve API Referansı (s. 19–22). Beklenen davranışlar Aşama 1’deki sözleşmeden alındı. JUnit 5 ve MockMvc ile yerel H2 verisi üzerinde HTTP yanıtları, hesap bilgileri ve işlem geçmişi doğrulandı.
+
+Uygulama öncesi incelemede aynı işlemi tekrarlayan iskelet metotları birleştirildi. Karar tabloları ortak sınır vakalarına atıf yapar. `a`, `b` ve `c` ekleri tek tasarım vakasının farklı JUnit girdilerini gösterir. Her girdi taze hesap veya boş veriyle kurulur. Etiket yalnızca doğrulanmış hataların bulunduğu metotlara verildi.
+
+| Teknik | Tasarlanan vaka | Geçti | Başarısız | Ertelendi |
+| --- | ---: | ---: | ---: | ---: |
+| Denklik sınıfı bölümleme | 49 | 37 | 12 | 0 |
+| Sınır değer analizi | 36 | 20 | 16 | 0 |
+| Karar tablosu | 12 | 7 | 5 | 0 |
+| Durum geçişi | 11 | 8 | 3 | 0 |
+| **Toplam** | **108** | **72** | **36** | **0** |
+
+Tablo Aşama 1’deki 108 tasarım kimliğinin güncel sonucunu gösterir. Bunların 107’si kara kutu grubunda 115 kez çalıştırıldı. Kara kutu grubunun 80 çalıştırması geçti ve 35’i uygulama hatalarını gösterdi. EP-31, kısmi çekim ve kalan bakiyenin transferiyle hazırlanıp kapatma sonrası geçmişi doğruladı. H-05 tam bakiye çekimi kontrolleri BVA-20 ve EP-49 ile sürüyor. EP-47 beyaz kutu grubunda çalıştırıldı ve H-13’ü yakaladı.
+
+**Kurulum ve doğrulama.** Tüm bakiyeler TL cinsinden. Her vaka, parametreli vakalarda her veri satırı dahil, taze hesaplar ve kendi işlem geçmişiyle başlar. Hesap numarası oluşturma yanıtından alınır. `Yok` girdisi, izole veri kümesinde bulunmadığı doğrulanmış, geçerli biçimde bir hesap numarasıdır. A ve B transferin kaynak ve hedef hesabı, `STD` ve `PRE` sırasıyla `STANDARD` ve `PREMIUM`. Durum belirtilmeyen hesap `ACTIVE`, tür belirtilmeyen hesap `STANDARD`. `Eski bakiye` işlemden önceki bakiyeyi ifade eder.
+
+**Başarı ve ret kontrolleri.** HTTP kodları API’de gözlenecek beklenen sonuçları gösterir. Sayısal para alanlarında en fazla 0,001 TL tolerans kullanılır. Her `SUCCESS` veya `FAILED` kaydı için hesaba aidiyet, tip, tutar, durum, `balanceAfter` ve zaman damgası kontrol edilir. Sayısal yatırma ve çekme iş kuralından reddedildiğinde ilgili hesaba bir `FAILED` kaydı eklenir ve `balanceAfter` eski bakiyedir. Retlerde var olan ilgili hesapların bakiyesi ve durumu yeniden sorgulanır. Transfer reddinde iki mevcut hesabın bakiyesi ve durumu korunur ve yeni `SUCCESS` transfer kaydı bulunmaz. Hata yanıtlarında HTTP kodu ile gövdedeki `status`, `application/json` ve `timestamp`, `error`, `message`, `path` alanları kontrol edilir. `path` istek yoluyla eşleşir.
+
+#### 2.1 Denklik sınıfı bölümleme (EP)
+
+Aynı kurala tabi girdilerden temsilci seçilir. Örneğin `null`, boş ve yalnız boşluk içeren adlar farklı giriş biçimleridir ve her biri 400 dönmelidir. Hesap türü, varlık, durum ve istek gövdesi sınıfları ayrı ayrı denenir. İki gereksinimi bir arada ihlal eden girişlerde kod önceliği, belgede tanımlandığı ölçüde doğrulanabilir.
+
+| Test ID | Gereksinim | Başlangıç | Girdi ve işlem | Beklenen | JUnit test metodu | Gerçekleşen | Sonuç |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| EP-01 | R-1.1, R-1.2, R-1.4–R-1.7, R-9.4, G-3 | İzole veri | `Ayşe Yılmaz`, STD, 1.000 ile hesap aç, geçmişi sorgula | 201, sahip ve tür eşleşir, 1.000 ve ACTIVE, `^[1-9][0-9]{9}$`, geçmiş 200 ve `[]`. Kimlik sayısal, oluşturma/güncelleme zamanları okunabilir | `AccountServiceBlackBoxTest.gecerliHesapAcilir` | 201 ve ACTIVE. Bakiye 1.000 TL, numara biçimi geçerli, geçmiş boş. | Geçti |
+| EP-02 | R-1.2, R-1.4, R-1.6, G-1, G-2 | İzole veri | `Deniz Kaya`, PRE, 100,25 ile hesap aç | 201, PRE ve ACTIVE, bakiye 100,25 | `AccountServiceBlackBoxTest.gecerliHesapAcilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-03 | R-1.1, §7 | Geçerli STD ve başlangıç bakiyesi 100 | `ownerName=null` ile hesap aç | 400, hesap listesine yeni kayıt eklenmez | `AccountServiceBlackBoxTest.gecersizHesapAcmaReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-04 | R-1.1, §7 | EP-03 koşulları | `ownerName=""` ile hesap aç | 400, yeni hesap yok | `AccountServiceBlackBoxTest.gecersizHesapAcmaReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-05 | R-1.1, §7 | EP-03 koşulları | `ownerName="   "` ile hesap aç | 400, yeni hesap yok | `AccountServiceBlackBoxTest.gecersizHesapAcmaReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-06 | R-1.2, §7 | Geçerli sahip, bakiye 100 | `accountType="VIP"` ile hesap aç | 400, yeni hesap yok | `AccountServiceBlackBoxTest.gecersizHesapAcmaReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-07 | R-1.2, §7 | EP-06 koşulları | `accountType="standard"` ile hesap aç | 400, yeni hesap yok | `AccountServiceBlackBoxTest.gecersizHesapAcmaReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-08 | R-1.2, §7 | EP-06 koşulları | `accountType=null` ile hesap aç | 400, yeni hesap yok | `AccountServiceBlackBoxTest.gecersizHesapAcmaReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-09 | R-1.2, §7 | EP-06 koşulları | `accountType="STANDARD "` ile hesap aç | 400, yeni hesap yok | `AccountServiceBlackBoxTest.gecersizHesapAcmaReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-10 | R-1.3, R-1.6 | Geçerli sahip ve STD | `initialBalance=null` ile hesap aç | 201, bakiye 0, ACTIVE | `AccountServiceBlackBoxTest.baslangicBakiyesiVerilmezseSifirdir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-11 | R-1.3, R-1.6, API | Geçerli sahip ve STD | `initialBalance` alanını göndermeden hesap aç | 201, bakiye 0, ACTIVE | `AccountServiceBlackBoxTest.baslangicBakiyesiVerilmezseSifirdir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-12 | R-1.5, R-10.1 | İzole veri | Aynı sahibin aynı tür ve bakiyeyle art arda üç hesabını aç, her birini numarasıyla sorgula | Üç 201, biçime uyan üç farklı numara, her numara ile doğru hesap 200 döner | `AccountServiceBlackBoxTest.ardisikAcilanHesapNumaralariBenzersizdir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-13 | R-1.5, R-10.1 | İzole yerel ortam, dört bağımsız geçerli istek | Dört hesap açma isteğini eşzamanlı başlat, dönen numaralarla hesapları sorgula | Dört 201, biçime uyan dört farklı numara, her hesap kendi sahibiyle 200 döner | `AccountServiceBlackBoxTest.eszamanliAcilanHesapNumaralariBenzersizdir` | Dört 201, dört ayrı hesap numarası ve her hesap için doğru sahip. | Geçti |
+| EP-14 | R-2.1, §6–7 | Hesap yok | 100 yatır | 404, yeni hesap oluşmaz | `MoneyMovementBlackBoxTest.olmayanHesaptaParaIslemiReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-15 | R-3.1, §6–7 | Hesap yok | 100 çek | 404, yeni hesap oluşmaz | `MoneyMovementBlackBoxTest.olmayanHesaptaParaIslemiReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-16 | R-2.3, R-2.7, G-4, §4.3 | FROZEN, 1.000 | 100 yatır | 409, 1.000 ve FROZEN kalır, `DEPOSIT/FAILED` 100 | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 409 döndü ve bakiye/durum korundu. FAILED yatırma kaydı yoktu. | Başarısız (H-09) |
+| EP-17 | R-2.3, R-2.7, G-4, §4.3 | CLOSED, 0 | 100 yatır | 409, 0 ve CLOSED kalır, `DEPOSIT/FAILED` 100 | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 409 döndü ve bakiye/durum korundu. FAILED yatırma kaydı yoktu. | Başarısız (H-09) |
+| EP-18 | R-3.3, R-3.8, G-4, §4.3 | FROZEN, 1.000 | 100 çek | 409, 1.000 ve FROZEN kalır, `WITHDRAWAL/FAILED` 100 | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 200 döndü. FROZEN hesapta bakiye 1.000’den 900 TL’ye indi ve SUCCESS çekim kaydı oluştu. | Başarısız (H-07) |
+| EP-19 | R-3.3, R-3.8, G-4, §4.3 | CLOSED, 0 | 100 çek | Ret, 0 ve CLOSED kalır, `WITHDRAWAL/FAILED` 100. API durum kuralı için 409, bakiye kuralı için 422 tanımlar. Bu birlikte ihlalde öncelik açık bırakılır. | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | İstek reddedildi ve hesap korundu. FAILED çekim kaydı yoktu. | Başarısız (H-09) |
+| EP-20 | R-8.1, G-4, §4.3 | FROZEN, 1.000 | Faiz uygula | 409, 1.000 ve FROZEN kalır, yeni `INTEREST/SUCCESS` yok | `InterestHistoryBlackBoxTest.aktifOlmayanHesabaFaizUygulanmaz` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-21 | R-8.1, G-4, §4.3 | CLOSED, 0 | Faiz uygula | 409, 0 ve CLOSED kalır, yeni `INTEREST/SUCCESS` yok | `InterestHistoryBlackBoxTest.aktifOlmayanHesabaFaizUygulanmaz` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-22 | R-8.2–R-8.5 | STD, 1.000 | Faiz uygula | 200, 1.002,50 ve ACTIVE, `INTEREST/SUCCESS` tutarı 2,50 | `InterestHistoryBlackBoxTest.aylikFaizKurusaYuvarlanirVeKaydedilirHata` | Faiz kaydı 2,50 TL yerine 2,00 TL, son bakiye 1.002,00 TL. | Başarısız (H-10) |
+| EP-23 | R-8.2–R-8.5 | PRE, 1.000 | Faiz uygula | 200, 1.004,17 ve ACTIVE, `INTEREST/SUCCESS` tutarı 4,17 | `InterestHistoryBlackBoxTest.aylikFaizKurusaYuvarlanirVeKaydedilirHata` | Faiz kaydı 4,17 TL yerine 4,00 TL, son bakiye 1.004,00 TL. | Başarısız (H-10) |
+| EP-24 | R-8.1–R-8.5 | STD, 0 | Faiz uygula | 200, bakiye 0 ve ACTIVE, `INTEREST/SUCCESS` tutarı 0 | `InterestHistoryBlackBoxTest.aylikFaizKurusaYuvarlanirVeKaydedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-25 | API, §7 | Hesap yok | Faiz uygula | 404, yeni hesap yok | `AccountServiceBlackBoxTest.olmayanHesabaDurumIslemiUygulanamaz` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-26 | API, §6–7 | Hesap yok | Dondur | 404, yeni hesap yok | `AccountServiceBlackBoxTest.olmayanHesabaDurumIslemiUygulanamaz` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-27 | API, §6–7 | Hesap yok | Dondurmayı kaldır | 404, yeni hesap yok | `AccountServiceBlackBoxTest.olmayanHesabaDurumIslemiUygulanamaz` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-28 | API, §6–7 | Hesap yok | Kapat | 404, yeni hesap yok | `AccountServiceBlackBoxTest.olmayanHesabaDurumIslemiUygulanamaz` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-29 | R-9.2–R-9.3, R-2.6, R-3.7–R-3.8, §6 | A 1.000, ayrıca B ve B’ye ait bir başarılı yatırma | A’ya 250 yatır, A’dan 200 çek, A’dan 1.050,01 çekmeyi dene, A’nın geçmişini sorgula. İşlem zamanları birbirinden ayırt edilebilir olmalı. | Son çekim 422. Geçmiş 200 ve üç kayıt. Sırasıyla `WITHDRAWAL/FAILED` (1.050,01 → 1.050), `WITHDRAWAL/SUCCESS` (200 → 1.050), `DEPOSIT/SUCCESS` (250 → 1.250). B’nin kaydı yok. | `InterestHistoryBlackBoxTest.gecmisHesabaOzelVeYenidenEskiyeSirali` | Son çekim 422 döndü. Geçmişte beklenen üç kayıt yerine tarihe göre sıralı iki SUCCESS kayıt vardı. | Başarısız (H-09) |
+| EP-30 | R-9.4, R-10.1, §4.3, §6 | 1.000 ile açılmış, 100 yatırılmış ve dondurulmuş hesap | Hesabı ve geçmişi sorgula | İkisi de 200. FROZEN, 1.100. Geçmişte yalnız önceki `DEPOSIT/SUCCESS` bulunur. | `InterestHistoryBlackBoxTest.donmusHesapVeGecmisiSorgulanir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-31 | R-9.4, R-10.1, §4.3, §6 | Hesabı 100 TL ile aç, 50 TL çek, kalan 50 TL’yi başka bir hesaba transfer et ve hesabı kapat | Hesabı ve geçmişi sorgula | İkisi de 200. CLOSED, 0. Önceki `WITHDRAWAL/SUCCESS` ve `TRANSFER/SUCCESS` kayıtları korunur. Kapatma için yeni kayıt oluşmaz. | `InterestHistoryBlackBoxTest.kapaliHesapVeGecmisiSorgulanir` | İki sorgu 200 döndü. Hesap CLOSED ve 0 TL. İki geçmiş kaydı kapatma öncesiyle aynı. | Geçti |
+| EP-32 | R-9.1, §7 | Hesap yok | Hesap yolu üzerinden geçmişi sorgula | 404 ve JSON hata sözleşmesi | `InterestHistoryBlackBoxTest.olmayanHesabinGecmisiReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-33 | R-10.2, §7 | Hesap yok | Hesabı sorgula | 404 ve JSON hata sözleşmesi | `AccountServiceBlackBoxTest.olmayanHesapGetirilemez` | 404 yerine 200 ve boş gövde döndü. | Başarısız (H-02) |
+| EP-34 | G-3, API | Veri kümesi boş | `GET /api/accounts` | 200 ve JSON dizi `[]` | `EmptyAccountListBlackBoxTest.hesapYokkenBosListeDoner` | 200 ve boş JSON dizi. | Geçti |
+| EP-35 | G-3, API | Bir ACTIVE, bir FROZEN, bir CLOSED hesap | `GET /api/accounts` | 200 ve JSON dizi. Üç hesabın numarası, durumu ve bakiyesi eşleşir. Sıralama koşulu yok. | `AccountServiceBlackBoxTest.tumDurumlardakiHesaplarListelenir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-36 | R-9.2–R-9.3, G-3, API | Başarılı yatırma ve çekim kayıtları olan hesap | İki işlem geçmişi yolundan aynı hesabı sorgula | İkisi de 200, kayıtlar ve sıraları eşleşir | `InterestHistoryBlackBoxTest.alternatifIslemGecmisiAyniVeriyiDoner` | İki yol da 200 döndürdü. İki kayıt ve kayıt sırası eşleşti. | Geçti |
+| EP-37 | R-9.1, §7, API | Hesap yok | `GET /api/transactions/{accountNumber}` | 404, hata gövdesindeki `path` alternatif yolu gösterir | `InterestHistoryBlackBoxTest.olmayanHesabinGecmisiReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-38 | R-1.1, R-1.2, §7, API | Diğer açılış alanları geçerli | Ayrı isteklerde `ownerName` veya `accountType` alanını çıkar | Her birinde 400, yeni hesap yok | `AccountServiceBlackBoxTest.gecersizHesapAcmaReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-39 | G-3, G-4, §6–7, API | ACTIVE, 1.000 | Ayrı yatırma isteklerinde `amount` eksik, `null` veya `"abc"` | Her birinde 400, 1.000 ve ACTIVE kalır, yeni başarılı yatırma yok | `MoneyMovementBlackBoxTest.gecersizParaIslemiGovdesiReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-40 | G-3, G-4, §6–7, API | ACTIVE, 1.000 | Ayrı çekme isteklerinde `amount` eksik, `null` veya `"abc"` | Her birinde 400, 1.000 ve ACTIVE kalır, yeni başarılı çekim yok | `MoneyMovementBlackBoxTest.gecersizParaIslemiGovdesiReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-41 | G-3–G-5, §7, API | A 1.000, B 500, geçerli transfer tutarı 100 | Ayrı transfer isteklerinde `fromAccount`, `toAccount` veya `amount` alanını çıkar | Her birinde 400, iki hesap ve başarılı transfer kayıtları değişmez | `TransferBlackBoxTest.zorunluTransferAlaniEksikseReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-42 | G-3, G-4, §7 | ACTIVE, 1.000 | Yatırma isteğine kapanış parantezi eksik `{"amount":100` gövdesi gönder | 400 JSON hata gövdesi, 1.000 ve ACTIVE kalır | `MoneyMovementBlackBoxTest.gecersizParaIslemiGovdesiReddedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| EP-43 | R-3.5, R-3.7–R-3.8, G-4, G-6, §3 | STD, 10.000, aynı gün önceki çekim yok | 5.000,01 çekmeyi dene, sonra 5.000 çek | İlk istek 422 ve `WITHDRAWAL/FAILED`, bakiye 10.000. İkinci istek 200 ve `WITHDRAWAL/SUCCESS`, bakiye 5.000. Başarısız tutar limite girmez. | `MoneyMovementBlackBoxTest.limitNedeniyleReddedilenCekimGunlukLimiteSayilmaz` | 5.000,01 TL çekim 422 döndü, FAILED kayıt oluşmadı. Sonraki 5.000 TL çekim 200 döndü. | Başarısız (H-09) |
+| EP-44 | R-3.5, G-6, §3 | İki STD hesap, her biri 10.000, aynı gün | A’dan 5.000 çek, ardından B’den 5.000 çek | İkisi de 200, iki hesapta da bakiye 5.000, her hesap için bir `WITHDRAWAL/SUCCESS` | `MoneyMovementBlackBoxTest.gunlukCekimLimitiHesabaOzelHesaplanir` | İki çekim de 200. Her iki hesap 5.000 TL’de kaldı. | Geçti |
+| EP-45 | R-4.6–R-4.8, R-3.5, G-5, §3 | A STD 70.000, B STD 10.000, aynı gün önceki çekim yok | A’dan B’ye 60.000 aktar, sonra A’dan 5.000 çek | Transfer 200, A 10.000 ve B 70.000. İki `TRANSFER/SUCCESS` kaydı. Çekim 200, A 5.000. | `TransferBlackBoxTest.transferLimitlenmezVeGunlukCekimeSayilmaz` | 60.000 TL transfer ve ardından 5.000 TL çekim 200. Kaynak bakiye 5.000 TL. | Geçti |
+| EP-46 | R-4.6–R-4.8, R-3.5, G-5, §3 | A PRE 150.000, B PRE 500, aynı gün önceki çekim yok | A’dan B’ye 110.000 aktar, sonra A’dan 20.000 çek | Transfer 200, A 40.000 ve B 110.500. İki `TRANSFER/SUCCESS` kaydı. Çekim 200, A 20.000. | `TransferBlackBoxTest.transferLimitlenmezVeGunlukCekimeSayilmazHata` | 110.000 TL transfer gerçekleşti. Ardından 20.000 TL çekim 422 döndü. Transfer olmadan da tam PREMIUM limit reddedildi (BVA-29). | Başarısız (H-06) |
+| EP-47 | G-6, R-3.5, §3 | STD, bakiye 10.000 TL. Önceki yerel gün 23:59:59’da 5.000 TL SUCCESS çekim kaydı. | Servisten bugünkü toplamı al ve yeni günde 5.000 TL çekmeyi dene. Bugünün 00:00:00 kayıtları ayrı servis testinde kontrol edilir. | Bugünkü toplam başlangıçta 0 TL, yeni 5.000 TL çekim kabul edilir ve bakiye 5.000 TL olur. | `TransactionServiceWhiteBoxTest.oncekiGununBasariliCekimiBugunkuLimiteSayilmaz` | Bugünkü toplam 5.000 TL hesaplandı ve yeni çekim `LimitExceededException` ile reddedildi. | Başarısız (H-13) |
+| EP-48 | R-2.4–R-2.6, §3 | STD veya PRE, bakiye 100, her tür için taze hesap | Aynı gün iki ayrı istekle STD’ye 10.000’er, PRE’ye 50.000’er yatır | Her istekte 200 ve `DEPOSIT/SUCCESS`. STD sonunda 20.100, PRE 100.100. Limit tek işleme uygulanır. | `MoneyMovementBlackBoxTest.yatirmaUstLimitiIslemBasinaUygulanir` | İki türde de iki yatırma kabul edildi. Son bakiyeler 20.100 ve 100.100 TL. | Geçti |
+| EP-49 | R-3.5, R-3.7–R-3.8, G-6, §3, §6 | STD, 100, aynı gün önceki çekim yok | 200 çekmeyi dene. 4.900 yatır. 5.000 çek. | İlk çekim 422, bakiye 100 ve `WITHDRAWAL/FAILED`. Yatırma 200, bakiye 5.000. Son çekim 200, bakiye 0 ve `WITHDRAWAL/SUCCESS`. Başarısız çekim günlük toplama eklenmez. | `MoneyMovementBlackBoxTest.yetersizBakiyeliCekimSonrakiGunlukLimitiAzaltmaz` | İlk 422’den sonra FAILED kayıt yoktu. Yatırma bakiyeyi 5.000 TL’ye çıkardı, tam tutarı çekme 422 Yetersiz bakiye döndü. | Başarısız (H-05, H-09) |
+
+EP-47, yerel gün sınırına göre zaman damgası verilen H2 verisiyle yürütüldü. EP-29’da kayıtlar zaman damgasına göre azalan sırada kontrol edilir. PDF eşit zaman damgaları için ikincil sıralama tanımlamadığından aynı zamana sahip kayıtların kendi aralarındaki sırası değerlendirilmez.
+
+#### 2.2 Sınır değer analizi (BVA)
+
+İzin verilen ve reddedilen değerlerin ayrıldığı noktalar 0,01 TL adımla sınanır. Günlük limit vakalarında önceki başarılı çekim ile yeni tutarın toplamı karşılaştırılır. Önceki çekim ve test isteği sunucunun aynı yerel gününde gerçekleşir.
+
+| Test ID | Gereksinim | Sınır | Başlangıç | Girdi ve işlem | Beklenen | JUnit test metodu | Gerçekleşen | Sonuç |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BVA-01 | R-1.4, G-1, §7 | Açılışta 0 | Geçerli sahip ve STD | −0,01 TL ile hesap aç | 400, yeni hesap yok | `AccountServiceBlackBoxTest.gecersizHesapAcmaReddedilirHata` | 201 döndü. −0,01 TL bakiyeli ACTIVE hesap listeye eklendi. | Başarısız (H-01) |
+| BVA-02 | R-1.4, R-1.6 | Açılışta 0 | Geçerli sahip ve STD | 0 TL ile hesap aç | 201, bakiye 0 ve ACTIVE | `AccountServiceBlackBoxTest.gecerliHesapAcilir` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-03 | R-1.4, G-1, G-2 | Açılışta 0 | Geçerli sahip ve STD | 0,01 TL ile hesap aç | 201, bakiye 0,01 ve ACTIVE | `AccountServiceBlackBoxTest.gecerliHesapAcilir` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-04 | R-2.2, R-2.7, G-4 | Yatırmada 0 | STD, 100 | −0,01 yatır | 400, bakiye 100, `DEPOSIT/FAILED` −0,01 | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 400 döndü ve bakiye korundu. FAILED yatırma kaydı yoktu. | Başarısız (H-09) |
+| BVA-05 | R-2.2, R-2.7, G-4 | Yatırmada 0 | STD, 100 | 0 yatır | 400, bakiye 100, `DEPOSIT/FAILED` 0 | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 200 döndü. Bakiye 100 TL kaldı ve 0 TL tutarlı SUCCESS yatırma kaydı oluştu. | Başarısız (H-08) |
+| BVA-06 | R-2.2, R-2.5–R-2.6, G-1, G-2 | Yatırmada 0 | STD, 100 | 0,01 yatır | 200, bakiye 100,01, `DEPOSIT/SUCCESS` 0,01 | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | 200, bakiye 100,01 TL ve DEPOSIT/SUCCESS kaydı. | Geçti |
+| BVA-07 | R-3.2, R-3.8, G-4 | Çekimde 0 | STD, 100 | −0,01 çek | 400, bakiye 100, `WITHDRAWAL/FAILED` −0,01 | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 400 döndü ve bakiye korundu. FAILED çekim kaydı yoktu. | Başarısız (H-09) |
+| BVA-08 | R-3.2, R-3.8, G-4 | Çekimde 0 | STD, 100 | 0 çek | 400, bakiye 100, `WITHDRAWAL/FAILED` 0 | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 400 döndü ve bakiye korundu. FAILED çekim kaydı yoktu. | Başarısız (H-09) |
+| BVA-09 | R-3.2, R-3.6–R-3.7, G-1, G-2 | Çekimde 0 | STD, 100 | 0,01 çek | 200, bakiye 99,99, `WITHDRAWAL/SUCCESS` 0,01 | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-10 | R-4.1, G-4, G-5 | Transferde 0 | A 100, B 50 | A’dan B’ye −0,01 aktar | 400, A 100 ve B 50, yeni başarılı transfer kaydı yok | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmez` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-11 | R-4.1, G-4, G-5 | Transferde 0 | A 100, B 50 | A’dan B’ye 0 aktar | 400, A 100 ve B 50, yeni başarılı transfer kaydı yok | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmez` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-12 | R-4.1, R-4.6–R-4.7, G-1, G-2, G-5 | Transferde 0 | A 100, B 50 | A’dan B’ye 0,01 aktar | 200, A 99,99 ve B 50,01. Toplam 150, iki `TRANSFER/SUCCESS` kaydı. | `TransferBlackBoxTest.transferIkiBakiyeyiVeIkiGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-13 | R-2.4–R-2.6 | STD yatırma 10.000 | STD, 100 | 9.999,99 yatır | 200, bakiye 10.099,99, `DEPOSIT/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-14 | R-2.4–R-2.6 | STD yatırma 10.000 | STD, 100 | 10.000 yatır | 200, bakiye 10.100, `DEPOSIT/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-15 | R-2.4, R-2.7, G-4 | STD yatırma 10.000 | STD, 100 | 10.000,01 yatır | 422, bakiye 100, `DEPOSIT/FAILED` | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 422 döndü ve bakiye korundu. FAILED yatırma kaydı yoktu. | Başarısız (H-09) |
+| BVA-16 | R-2.4–R-2.6 | PRE yatırma 50.000 | PRE, 100 | 49.999,99 yatır | 200, bakiye 50.099,99, `DEPOSIT/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-17 | R-2.4–R-2.6 | PRE yatırma 50.000 | PRE, 100 | 50.000 yatır | 200, bakiye 50.100, `DEPOSIT/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-18 | R-2.4, R-2.7, G-4 | PRE yatırma 50.000 | PRE, 100 | 50.000,01 yatır | 422, bakiye 100, `DEPOSIT/FAILED` | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 422 döndü ve bakiye korundu. FAILED yatırma kaydı yoktu. | Başarısız (H-09) |
+| BVA-19 | R-3.4, R-3.6–R-3.7 | Bakiye 1.000 | STD, 1.000, günlük çekim 0 | 999,99 çek | 200, bakiye 0,01, `WITHDRAWAL/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-20 | R-3.4, R-3.6–R-3.7 | Bakiye 1.000 | STD, 1.000, günlük çekim 0 | 1.000 çek | 200, bakiye 0, `WITHDRAWAL/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGuncellerHata` | 422 Yetersiz bakiye döndü. Bakiye 1.000 TL ve geçmiş boş kaldı. | Başarısız (H-05) |
+| BVA-21 | R-3.4, R-3.8, G-4 | Bakiye 1.000 | STD, 1.000, günlük çekim 0 | 1.000,01 çek | 422, bakiye 1.000, `WITHDRAWAL/FAILED` | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 422 döndü ve bakiye korundu. FAILED çekim kaydı yoktu. | Başarısız (H-09) |
+| BVA-22 | R-4.3, R-4.5–R-4.7, G-5, API | A bakiyesi 1.000 | A 1.000, B 500 | A’dan B’ye 999,99 aktar | 200, başarı mesajı ve istekle eşleşen hesaplar/tutar. A 0,01, B 1.499,99. Toplam 1.500, her hesapta bir `TRANSFER/SUCCESS`. | `TransferBlackBoxTest.transferIkiBakiyeyiVeIkiGecmisiGunceller` | 200, kaynak 0,01 TL ve hedef 1.499,99 TL. İki TRANSFER/SUCCESS kaydı. | Geçti |
+| BVA-23 | R-4.5–R-4.7, G-5 | A bakiyesi 1.000 | A 1.000, B 500 | A’dan B’ye 1.000 aktar | 200, A 0 ve B 1.500, toplam 1.500, iki `TRANSFER/SUCCESS` | `TransferBlackBoxTest.transferIkiBakiyeyiVeIkiGecmisiGunceller` | 200, kaynak 0 TL ve hedef 1.500 TL. | Geçti |
+| BVA-24 | R-4.5, G-4, G-5 | A bakiyesi 1.000 | A 1.000, B 500 | A’dan B’ye 1.000,01 aktar | 422, A 1.000 ve B 500, başarılı transfer kaydı yok | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmez` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-25 | R-3.5–R-3.7, G-6 | STD günlük 5.000 | STD, açılış 10.000, bugün 2.000 çekilmiş, bakiye 8.000 | 2.999,99 daha çek | Günlük toplam 4.999,99, 200, bakiye 5.000,01, `WITHDRAWAL/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-26 | R-3.5–R-3.7, G-6 | STD günlük 5.000 | BVA-25 koşulları | 3.000 daha çek | Günlük toplam 5.000, 200, bakiye 5.000, `WITHDRAWAL/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | 200. Günlük toplam çekim 5.000 TL, son bakiye 5.000 TL. | Geçti |
+| BVA-27 | R-3.5, R-3.8, G-4, G-6 | STD günlük 5.000 | BVA-25 koşulları | 3.000,01 daha çekmeyi dene | 422, bakiye 8.000, `WITHDRAWAL/FAILED`. Önceki başarılı toplam 2.000 kalır. | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 422 döndü. Yalnız önceki 2.000 TL SUCCESS kaydı vardı. | Başarısız (H-09) |
+| BVA-28 | R-3.5–R-3.7, G-6 | PRE günlük 20.000 | PRE, açılış 30.000, bugün 8.000 çekilmiş, bakiye 22.000 | 11.999,99 daha çek | Günlük toplam 19.999,99, 200, bakiye 10.000,01, `WITHDRAWAL/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-29 | R-3.5–R-3.7, G-6 | PRE günlük 20.000 | BVA-28 koşulları | 12.000 daha çek | Günlük toplam 20.000, 200, bakiye 10.000, `WITHDRAWAL/SUCCESS` | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGuncellerHata` | 8.000 TL başarılı çekim üzerine 12.000 TL istemi 422 Günlük çekim limiti aşıldı döndürdü. Bakiye 22.000 TL kaldı. | Başarısız (H-06) |
+| BVA-30 | R-3.5, R-3.8, G-4, G-6 | PRE günlük 20.000 | BVA-28 koşulları | 12.000,01 daha çekmeyi dene | 422, bakiye 22.000, `WITHDRAWAL/FAILED`. Önceki başarılı toplam 8.000 kalır. | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 422 döndü. Yalnız önceki 8.000 TL SUCCESS kaydı vardı. | Başarısız (H-09) |
+| BVA-31 | R-8.3–R-8.5, G-1, G-2 | 0,005 TL ham faiz | STD, 1,99 | Faiz uygula (ham faiz 0,004975) | 200, faiz 0,00, bakiye 1,99, `INTEREST/SUCCESS` | `InterestHistoryBlackBoxTest.aylikFaizKurusaYuvarlanirVeKaydedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-32 | R-8.3–R-8.5, G-1, G-2 | 0,005 TL ham faiz | STD, 2,00 | Faiz uygula (ham faiz 0,005) | 200, faiz 0,01, bakiye 2,01, `INTEREST/SUCCESS` | `InterestHistoryBlackBoxTest.aylikFaizKurusaYuvarlanirVeKaydedilirHata` | 0,01 TL yerine 0 faiz kaydedildi. Bakiye 2,00 TL kaldı. | Başarısız (H-10) |
+| BVA-33 | R-8.3–R-8.5, G-1, G-2 | 0,005 TL ham faiz | STD, 2,01 | Faiz uygula (ham faiz 0,005025) | 200, faiz 0,01, bakiye 2,02, `INTEREST/SUCCESS` | `InterestHistoryBlackBoxTest.aylikFaizKurusaYuvarlanirVeKaydedilirHata` | 0,01 TL yerine 0 faiz kaydedildi. Bakiye 2,01 TL kaldı. | Başarısız (H-10) |
+| BVA-34 | R-8.3–R-8.5, G-1, G-2 | 0,005 TL ham faiz | PRE, 1,19 | Faiz uygula (ham faiz yaklaşık 0,004958) | 200, faiz 0,00, bakiye 1,19, `INTEREST/SUCCESS` | `InterestHistoryBlackBoxTest.aylikFaizKurusaYuvarlanirVeKaydedilir` | Beklenen doğrulamalar geçti. | Geçti |
+| BVA-35 | R-8.3–R-8.5, G-1, G-2 | 0,005 TL ham faiz | PRE, 1,20 | Faiz uygula (ham faiz 0,005) | 200, faiz 0,01, bakiye 1,21, `INTEREST/SUCCESS` | `InterestHistoryBlackBoxTest.aylikFaizKurusaYuvarlanirVeKaydedilirHata` | 0,01 TL yerine 0 faiz kaydedildi. Bakiye 1,20 TL kaldı. | Başarısız (H-10) |
+| BVA-36 | R-8.3–R-8.5, G-1, G-2 | 0,005 TL ham faiz | PRE, 1,21 | Faiz uygula (ham faiz yaklaşık 0,005042) | 200, faiz 0,01, bakiye 1,22, `INTEREST/SUCCESS` | `InterestHistoryBlackBoxTest.aylikFaizKurusaYuvarlanirVeKaydedilirHata` | 0,01 TL yerine 0 faiz kaydedildi. Bakiye 1,21 TL kaldı. | Başarısız (H-10) |
+
+#### 2.3 Karar tabloları
+
+Karar tablosu aynı sonucu birden fazla koşul belirlediğinde kullanılır. Transfer tablosunda hesapların varlığı ve durumu, aynı hesap, tutar ve bakiye birlikte görünür. Testler, uygulanabildiği yerde tek ihlali izole eder. İki ihlalin birlikte kaçınılmaz olduğu kapalı kaynak örneğinde atomiklik ve ret sınanır. Belge bu örnek için HTTP kodu önceliği vermiyor.
+
+| Kural | A durumu | B durumu | Aynı hesap | Tutar | A bakiyesi yeterli | Beklenen karar | Test ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T1 | ACTIVE | ACTIVE | Hayır | Pozitif | Evet | 200, her iki bakiye ve geçmiş güncellenir | BVA-12, BVA-22, BVA-23 |
+| T2 | Yok | ACTIVE | Hayır | Pozitif | Uygulanamaz | 404, B değişmez | KT-01 |
+| T3 | ACTIVE | Yok | Hayır | Pozitif | Evet | 404, A değişmez | KT-02 |
+| T4 | Yok | Yok | Hayır | Pozitif | Uygulanamaz | 404, hesap oluşmaz | KT-03 |
+| T5 | ACTIVE | ACTIVE | Evet | Pozitif | Evet | 400, hesap değişmez | KT-04 |
+| T6 | FROZEN | ACTIVE | Hayır | Pozitif | Evet | 409, A ve B değişmez | KT-05 |
+| T7 | ACTIVE | FROZEN | Hayır | Pozitif | Evet | 409, A ve B değişmez | KT-06 |
+| T8 | CLOSED | ACTIVE | Hayır | Pozitif | Hayır | Ret, A ve B değişmez | KT-07 |
+| T9 | ACTIVE | CLOSED | Hayır | Pozitif | Evet | 409, A ve B değişmez | KT-08 |
+| T10 | ACTIVE | ACTIVE | Hayır | Pozitif | Hayır | 422, A ve B değişmez | BVA-24 |
+| T11 | ACTIVE | ACTIVE | Hayır | Sıfır veya negatif | Evet | 400, A ve B değişmez | BVA-10, BVA-11 |
+
+| Test ID | Gereksinim | Başlangıç | Girdi ve işlem | Beklenen | JUnit test metodu | Gerçekleşen | Sonuç |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| KT-01 | R-4.2, G-4, G-5, §6–7 | A yok, B ACTIVE 500 | A’dan B’ye 100 aktar | 404, B 500 ve ACTIVE kalır, B’de yeni transfer kaydı yok | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmez` | Beklenen doğrulamalar geçti. | Geçti |
+| KT-02 | R-4.2, G-4, G-5, §6–7 | A ACTIVE 1.000, B yok | A’dan B’ye 100 aktar | 404, A 1.000 ve ACTIVE kalır, A’da yeni transfer kaydı yok | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmez` | Beklenen doğrulamalar geçti. | Geçti |
+| KT-03 | R-4.2, §6–7 | A ve B için iki farklı mevcut olmayan numara | A’dan B’ye 100 aktar | 404, A ve B için yeni hesap yok | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmez` | Beklenen doğrulamalar geçti. | Geçti |
+| KT-04 | R-4.4, G-4, G-5 | ACTIVE, 1.000 | Kaynak ve hedef olarak aynı numarayla 100 aktar | 400, 1.000 ve ACTIVE kalır, yeni başarılı transfer kaydı yok | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmezHata` | 200 döndü ve SUCCESS transfer kaydı oluştu. Bakiye 1.000 TL kaldı. | Başarısız (H-11) |
+| KT-05 | R-4.3, G-4, G-5, §4.3 | A FROZEN 1.000, B ACTIVE 500 | A’dan B’ye 100 aktar | 409, A 1.000 ve FROZEN, B 500 ve ACTIVE kalır. Başarılı transfer kaydı yok. | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmez` | 409. İki bakiye ve durum korundu, yeni başarılı transfer yok. | Geçti |
+| KT-06 | R-4.3, G-4, G-5, §4.3 | A ACTIVE 1.000, B FROZEN 500 | A’dan B’ye 100 aktar | 409, A 1.000 ve ACTIVE, B 500 ve FROZEN kalır. Başarılı transfer kaydı yok. | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmezHata` | 200 döndü. Kaynak 900 TL, FROZEN hedef 600 TL oldu. İki SUCCESS kayıt oluştu. | Başarısız (H-12) |
+| KT-07 | R-4.3, R-4.5, G-4, G-5, §4.3 | A CLOSED 0, B ACTIVE 500 | A’dan B’ye 100 aktar | Ret, A 0 ve CLOSED, B 500 ve ACTIVE kalır. Başarılı transfer kaydı yok. Durum ve yetersiz bakiye hatalarının kod önceliği belgede belirtilmemiş. | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmez` | Beklenen doğrulamalar geçti. | Geçti |
+| KT-08 | R-4.3, G-4, G-5, §4.3 | A ACTIVE 1.000, B CLOSED 0 | A’dan B’ye 100 aktar | 409, A 1.000 ve ACTIVE, B 0 ve CLOSED kalır. Başarılı transfer kaydı yok. | `TransferBlackBoxTest.reddedilenTransferHesaplariDegistirmezHata` | 200 döndü. Kaynak 900 TL, CLOSED hedef 100 TL oldu. İki SUCCESS kayıt oluştu. | Başarısız (H-12) |
+
+Limit karar tablosunda hesap ACTIVE, tutar pozitif ve çekim için bakiye yeterli. Yatırmada karşılaştırılan değer yeni tutar, çekimde günün başarılı çekimleriyle yeni tutarın toplamı. Aynı tutarın hesap türüne göre farklı sonuç verdiğini gösteren ek vakalar tablonun altında.
+
+| Kural | İşlem | Tür | Limit altı → karar ve vaka | Limite eşit → karar ve vaka | Limit üstü → karar ve vaka |
+| --- | --- | --- | --- | --- | --- |
+| L1 | Yatırma | STD (10.000) | Kabul, BVA-13 | Kabul, BVA-14 | Ret, BVA-15 ve KT-09 |
+| L2 | Yatırma | PRE (50.000) | Kabul, BVA-16 ve KT-10 | Kabul, BVA-17 | Ret, BVA-18 |
+| L3 | Çekme | STD (5.000) | Kabul, BVA-25 | Kabul, BVA-26 | Ret, BVA-27 ve KT-11 |
+| L4 | Çekme | PRE (20.000) | Kabul, BVA-28 ve KT-12 | Kabul, BVA-29 | Ret, BVA-30 |
+
+| Test ID | Gereksinim | Başlangıç | Girdi ve işlem | Beklenen | JUnit test metodu | Gerçekleşen | Sonuç |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| KT-09 | R-2.4, R-2.7, G-4, §3 | STD, 100 | 20.000 yatır | 422, bakiye 100, `DEPOSIT/FAILED` 20.000 | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 422 döndü ve bakiye korundu. FAILED yatırma kaydı yoktu. | Başarısız (H-09) |
+| KT-10 | R-2.4–R-2.6, §3 | PRE, 100 | 20.000 yatır | 200, bakiye 20.100, `DEPOSIT/SUCCESS` 20.000 | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+| KT-11 | R-3.5, R-3.8, G-4, §3 | STD, 15.000, bugün önceki çekim yok | 10.000 çek | 422, bakiye 15.000, `WITHDRAWAL/FAILED` 10.000 | `MoneyMovementBlackBoxTest.reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` | 422 döndü ve bakiye korundu. FAILED çekim kaydı yoktu. | Başarısız (H-09) |
+| KT-12 | R-3.5–R-3.7, §3 | PRE, 15.000, bugün önceki çekim yok | 10.000 çek | 200, bakiye 5.000, `WITHDRAWAL/SUCCESS` 10.000 | `MoneyMovementBlackBoxTest.gecerliParaIslemiBakiyeyiVeGecmisiGunceller` | Beklenen doğrulamalar geçti. | Geçti |
+
+#### 2.4 Durum geçiş testi (ST)
+
+Sonuç, isteğin kendisi kadar hesabın başlangıç durumuna bağlı. Aynı `close` isteği sıfır bakiyeli ACTIVE veya FROZEN hesabı kapatır, CLOSED hesaba gönderildiğinde 409 döner. Bakiyeli kapatma vakalarında 0,01 TL seçildi. Sorgulama ve geçmiş erişimi, her geçişin ardından son durumu ve işlem kaydı sayısını doğrulamak için kullanılır.
+
+| Test ID | Gereksinim | Başlangıç | Girdi ve işlem | Beklenen | JUnit test metodu | Gerçekleşen | Sonuç |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ST-01 | R-5.1–R-5.2, §4.2, §6 | ACTIVE, 100 | Dondur | 200, FROZEN, bakiye 100, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyar` | Beklenen doğrulamalar geçti. | Geçti |
+| ST-02 | R-6.1, G-4, §4.2, §6 | ACTIVE, 100 | Dondurmayı kaldır | 409, ACTIVE ve 100 kalır, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyar` | Beklenen doğrulamalar geçti. | Geçti |
+| ST-03 | R-7.1–R-7.3, §4.2, §6 | ACTIVE, 0 | Kapat | 200, CLOSED ve 0, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyar` | Beklenen doğrulamalar geçti. | Geçti |
+| ST-04 | R-7.2, G-1, G-4, §4.2, §6 | ACTIVE, 0,01 | Kapat | 409, ACTIVE ve 0,01 kalır, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyarHata` | 200 döndü. 0,01 TL bakiyeli ACTIVE hesap CLOSED oldu. | Başarısız (H-04) |
+| ST-05 | R-5.1, G-4, §4.2, §6 | FROZEN, 100 | Tekrar dondur | 409, FROZEN ve 100 kalır, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyarHata` | 409 yerine 200 döndü. Hesap FROZEN ve 100 TL kaldı. | Başarısız (H-03) |
+| ST-06 | R-6.1–R-6.2, §4.2, §6 | FROZEN, 100 | Dondurmayı kaldır | 200, ACTIVE, bakiye 100, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyar` | Beklenen doğrulamalar geçti. | Geçti |
+| ST-07 | R-7.1–R-7.3, §4.2, §6 | FROZEN, 0 | Kapat | 200, CLOSED ve 0, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyar` | 200 ve CLOSED, bakiye 0 TL. Yeni işlem kaydı yok. | Geçti |
+| ST-08 | R-7.2, G-1, G-4, §4.2, §6 | FROZEN, 0,01 | Kapat | 409, FROZEN ve 0,01 kalır, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyarHata` | 200 döndü. 0,01 TL bakiyeli FROZEN hesap CLOSED oldu. | Başarısız (H-04) |
+| ST-09 | R-5.1, R-7.4, G-4, §4.2, §6 | CLOSED, 0 | Dondur | 409, CLOSED ve 0 kalır, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyar` | Beklenen doğrulamalar geçti. | Geçti |
+| ST-10 | R-6.1, R-7.4, G-4, §4.2, §6 | CLOSED, 0 | Dondurmayı kaldır | 409, CLOSED ve 0 kalır, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyar` | Beklenen doğrulamalar geçti. | Geçti |
+| ST-11 | R-7.1, R-7.4, G-4, §4.2, §6 | CLOSED, 0 | Yeniden kapat | 409, CLOSED ve 0 kalır, yeni kayıt yok | `AccountServiceBlackBoxTest.durumGecisiKuralaUyar` | Beklenen doğrulamalar geçti. | Geçti |
+
+#### 2.5 Gereksinim-test izlenebilirliği
+
+Gereksinimlerdeki 55 kodun karşısında ilgili test kimlikleri bulunur. Bir test birden fazla gereksinimi sınayabilir. Örneğin BVA-23 tam bakiye transferine izin verildiğini ve iki hesabın bakiyeleriyle geçmişlerinin birlikte güncellendiğini doğrular.
+
+| PDF gereksinim kodu | Test kimlikleri |
+| --- | --- |
+| G-1 | EP-02, BVA-01, BVA-03, BVA-06, BVA-09, BVA-12, BVA-31, BVA-32, BVA-33, BVA-34, BVA-35, BVA-36, ST-04, ST-08 |
+| G-2 | EP-02, BVA-03, BVA-06, BVA-09, BVA-12, BVA-31, BVA-32, BVA-33, BVA-34, BVA-35, BVA-36 |
+| G-3 | EP-01, EP-34, EP-35, EP-36, EP-39, EP-40, EP-41, EP-42 |
+| G-4 | EP-16, EP-17, EP-18, EP-19, EP-20, EP-21, EP-39, EP-40, EP-42, EP-43, BVA-04, BVA-05, BVA-07, BVA-08, BVA-10, BVA-11, BVA-15, BVA-18, BVA-21, BVA-24, BVA-27, BVA-30, KT-01, KT-02, KT-04, KT-05, KT-06, KT-07, KT-08, KT-09, KT-11, ST-02, ST-04, ST-05, ST-08, ST-09, ST-10, ST-11 |
+| G-5 | EP-41, EP-45, EP-46, BVA-10, BVA-11, BVA-12, BVA-22, BVA-23, BVA-24, KT-01, KT-02, KT-04, KT-05, KT-06, KT-07, KT-08 |
+| G-6 | EP-43, EP-44, EP-47, EP-49, BVA-25, BVA-26, BVA-27, BVA-28, BVA-29, BVA-30 |
+| R-1.1 | EP-01, EP-03, EP-04, EP-05, EP-38 |
+| R-1.2 | EP-01, EP-02, EP-06, EP-07, EP-08, EP-09, EP-38 |
+| R-1.3 | EP-10, EP-11 |
+| R-1.4 | EP-01, EP-02, BVA-01, BVA-02, BVA-03 |
+| R-1.5 | EP-01, EP-12, EP-13, Aşama 4 hesap numarası çakışma testi (H-14) |
+| R-1.6 | EP-01, EP-02, EP-10, EP-11, BVA-02 |
+| R-1.7 | EP-01 |
+| R-2.1 | EP-14 |
+| R-2.2 | BVA-04, BVA-05, BVA-06 |
+| R-2.3 | EP-16, EP-17 |
+| R-2.4 | EP-48, BVA-13, BVA-14, BVA-15, BVA-16, BVA-17, BVA-18, KT-09, KT-10 |
+| R-2.5 | EP-48, BVA-06, BVA-13, BVA-14, BVA-16, BVA-17, KT-10 |
+| R-2.6 | EP-29, EP-48, BVA-06, BVA-13, BVA-14, BVA-16, BVA-17, KT-10 |
+| R-2.7 | EP-16, EP-17, BVA-04, BVA-05, BVA-15, BVA-18, KT-09 |
+| R-3.1 | EP-15 |
+| R-3.2 | BVA-07, BVA-08, BVA-09 |
+| R-3.3 | EP-18, EP-19 |
+| R-3.4 | BVA-19, BVA-20, BVA-21 |
+| R-3.5 | EP-43, EP-44, EP-45, EP-46, EP-47, EP-49, BVA-25, BVA-26, BVA-27, BVA-28, BVA-29, BVA-30, KT-11, KT-12 |
+| R-3.6 | BVA-09, BVA-19, BVA-20, BVA-25, BVA-26, BVA-28, BVA-29, KT-12 |
+| R-3.7 | EP-29, EP-43, EP-49, BVA-09, BVA-19, BVA-20, BVA-25, BVA-26, BVA-28, BVA-29, KT-12 |
+| R-3.8 | EP-18, EP-19, EP-29, EP-43, EP-49, BVA-07, BVA-08, BVA-21, BVA-27, BVA-30, KT-11 |
+| R-4.1 | BVA-10, BVA-11, BVA-12 |
+| R-4.2 | KT-01, KT-02, KT-03 |
+| R-4.3 | BVA-22, KT-05, KT-06, KT-07, KT-08 |
+| R-4.4 | KT-04 |
+| R-4.5 | BVA-22, BVA-23, BVA-24, KT-07 |
+| R-4.6 | EP-45, EP-46, BVA-12, BVA-22, BVA-23 |
+| R-4.7 | EP-45, EP-46, BVA-12, BVA-22, BVA-23 |
+| R-4.8 | EP-45, EP-46 |
+| R-5.1 | ST-01, ST-05, ST-09 |
+| R-5.2 | ST-01 |
+| R-6.1 | ST-02, ST-06, ST-10 |
+| R-6.2 | ST-06 |
+| R-7.1 | ST-03, ST-07, ST-11 |
+| R-7.2 | ST-03, ST-04, ST-07, ST-08 |
+| R-7.3 | ST-03, ST-07 |
+| R-7.4 | ST-09, ST-10, ST-11 |
+| R-8.1 | EP-20, EP-21, EP-24 |
+| R-8.2 | EP-22, EP-23, EP-24 |
+| R-8.3 | EP-22, EP-23, EP-24, BVA-31, BVA-32, BVA-33, BVA-34, BVA-35, BVA-36 |
+| R-8.4 | EP-22, EP-23, EP-24, BVA-31, BVA-32, BVA-33, BVA-34, BVA-35, BVA-36 |
+| R-8.5 | EP-22, EP-23, EP-24, BVA-31, BVA-32, BVA-33, BVA-34, BVA-35, BVA-36 |
+| R-9.1 | EP-32, EP-37 |
+| R-9.2 | EP-29, EP-36 |
+| R-9.3 | EP-29, EP-36 |
+| R-9.4 | EP-01, EP-30, EP-31 |
+| R-10.1 | EP-12, EP-13, EP-30, EP-31 |
+| R-10.2 | EP-33 |
+
+| API Referansı’ndaki uç nokta | Başarı vakası | Ret vakası |
+| --- | --- | --- |
+| `POST /api/accounts` | EP-01, EP-02 | EP-03–EP-09, BVA-01 |
+| `GET /api/accounts` | EP-34, EP-35 | Belgede tanımlı ret girdisi yok |
+| `GET /api/accounts/{accountNumber}` | EP-12, EP-30, EP-31 | EP-33 |
+| `POST /api/accounts/{accountNumber}/deposit` | BVA-06, BVA-14, BVA-17 | EP-14, EP-16, EP-17, EP-39, BVA-04, BVA-15 |
+| `POST /api/accounts/{accountNumber}/withdraw` | BVA-09, BVA-20, BVA-26 | EP-15, EP-18, EP-19, EP-40, BVA-08, BVA-21, BVA-27 |
+| `POST /api/accounts/{accountNumber}/freeze` | ST-01 | EP-26, ST-05, ST-09 |
+| `POST /api/accounts/{accountNumber}/unfreeze` | ST-06 | EP-27, ST-02, ST-10 |
+| `POST /api/accounts/{accountNumber}/close` | ST-03, ST-07 | EP-28, ST-04, ST-08, ST-11 |
+| `POST /api/accounts/{accountNumber}/interest` | EP-22–EP-24, BVA-31–BVA-36 | EP-20, EP-21, EP-25 |
+| `GET /api/accounts/{accountNumber}/transactions` | EP-01, EP-29–EP-31 | EP-32 |
+| `POST /api/transactions/transfer` | BVA-12, BVA-22, BVA-23 | KT-01–KT-08, BVA-10, BVA-11, BVA-24, EP-41 |
+| `GET /api/transactions/{accountNumber}` | EP-36 | EP-37 |
+
+**Gözlem sınırları.** Mevcut olmayan hesap için işlem geçmişi API’si de 404 döndürür. Bu yüzden §6’daki işlem kaydı oluşturulmaması kuralı, o hesap numarası için yalnızca bu API çağrılarıyla doğrudan gözlenemez. §7 beklenmeyen sunucu hatasını 500 olarak tanımlar. Belgede 500’ü deterministik olarak üreten bir istek girdisi verilmemiştir. G-1 kuruşu en küçük birim olarak tanımlar. Kuruştan küçük API girdilerinde ret veya yuvarlama davranışı belgede açıkça tanımlanmamıştır. EP-13, eşzamanlı küçük bir örneklemde numara çakışması olup olmadığını gözler. Sonlu örneklem R-1.5’in bütün olası eşzamanlı istekler için geçerli olduğunu ispatlayamaz.
+
+### 3. Beyaz kutu test sonuçları
+
+Şablondaki `AccountServiceWhiteBoxTest` sınıfında 4 boş test metodu var. Başlangıç koşusunda `target/site/jacoco/jacoco.csv` ve `target/site/jacoco/index.html` üretildi. CSV’ye göre `service` paketinde 48 dalın 11’i çalıştı (%22,92). Bu ölçüm yalnızca şablona ait.
+
+#### 3.1 Mevcut sistem mimarisi
+
+| Katman | Gerçek sorumluluk ve bağlantı |
+| --- | --- |
+| Uygulama ve HTTP | `BankAccountApplication` Spring Boot bileşenlerini başlatır. `AccountController` hesap açma, sorgulama, yatırma, çekme, durum, faiz ve geçmiş yollarını sunar. `TransactionController` transferi ve alternatif geçmiş yolunu sunar. İki controller da kurucu üzerinden `AccountService` alır. [Uygulama](../src/main/java/tr/edu/sakarya/bil002/BankAccountApplication.java#L6-L10) · [AccountController](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L24-L87) · [TransactionController](../src/main/java/tr/edu/sakarya/bil002/controller/TransactionController.java#L21-L44) |
+| İstek ve hata modelleri | `AccountCreateRequest` alanları servise taşır. `DepositRequest` ve `WithdrawRequest` tutarı, `TransferRequest` iki hesap numarasını ve tutarı taşır. Yatırma, çekme ve transferde `@Valid` temel alan doğrulamasını tetikler. Hesap ve geçmiş için entity’ler JSON’a dönüştürülür. Transfer, başarı alanlarını bir `Map` ile döndürür. `ApiError` hata gövdesidir. [DTO paketi](../src/main/java/tr/edu/sakarya/bil002/dto) · [AccountController](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L34-L62) · [TransactionController](../src/main/java/tr/edu/sakarya/bil002/controller/TransactionController.java#L31-L43) |
+| İş kuralları | `AccountService` hesapları `AccountRepository` üzerinden alır ve günceller. Yatırma, çekme, transfer, durum geçişi ve faiz kuralları burada. `TransactionService` işlem kaydı yazma, geçmişi okuma ve çekim toplamını hesaplama işlerini `TransactionRepository` ile yürütür. Kurucu enjeksiyonu bu bağımlılıkları kurar. [AccountService](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L35-L55) · [TransactionService](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L21-L48) |
+| Veri erişimi ve model | Spring Data JPA, iki `JpaRepository` arayüzünü gerçekleştirir. `Account` modeli `accounts`, `Transaction` modeli `transactions` tablosuna karşılık gelir. İşlem hesabının bağlantısı `accountNumber` metin alanıyla kurulur. Her tablonun ayrı, veritabanının ürettiği `id` alanı vardır. Geçmiş tarih ve ardından ID azalan sırada sorgulanır. [AccountRepository](../src/main/java/tr/edu/sakarya/bil002/repository/AccountRepository.java#L10-L14) · [TransactionRepository](../src/main/java/tr/edu/sakarya/bil002/repository/TransactionRepository.java#L12-L19) · [Account](../src/main/java/tr/edu/sakarya/bil002/model/Account.java#L16-L41) · [Transaction](../src/main/java/tr/edu/sakarya/bil002/model/Transaction.java#L15-L59) |
+| Hatalar | `GlobalExceptionHandler`, hesap bulunamadı istisnasını 404’e, girdi ve gövde hatalarını 400’e, durum hatasını 409’a, yetersiz bakiye ve limit hatalarını 422’ye çevirir. Tanımlı bir HTTP durumu taşıyan diğer hataları iletir veya 500 üretir. [GlobalExceptionHandler](../src/main/java/tr/edu/sakarya/bil002/exception/GlobalExceptionHandler.java#L21-L74) |
+| Çalışma ve test ortamı | Uygulama H2 bellek veritabanını ve Hibernate `create-drop` ayarını kullanır. Kara kutu testleri Spring bağlamında MockMvc üzerinden istek gönderir. Normal test verisi ve boş liste vakası ayrı H2 veritabanlarına yönelir. Maven Surefire JUnit 5 ve Cucumber’ı çalıştırır, JaCoCo yürütme verisini ölçer. [application.properties](../src/main/resources/application.properties#L1-L20) · [Kara kutu test desteği](../src/test/java/tr/edu/sakarya/bil002/blackbox/BankAccountBlackBoxSupport.java#L26-L44) · [pom.xml](../pom.xml#L83-L127) |
+
+**Yatırma akışı.** `AccountController.deposit`, `DepositRequest.amount` alanını `AccountService.deposit` metoduna geçirir. Servis hesabı repository’den getirir, tutarı, durumu ve limiti denetler. Bakiye güncellenir ve `TransactionService.record` üzerinden DEPOSIT kaydı yazılır. [Controller](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L53-L57) · [Servis](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L76-L89) · [Kayıt](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L27-L33)
+
+**Transferin işlem sınırı.** `AccountService.transfer` iki hesabı okur, kontrolleri yapar, kaynağın bakiyesini düşürüp hedefe ekler ve her iki tarafın kaydını yazar. Controller çağrısı Spring’in `@Transactional` servis sınırından geçer. `TransactionService.record` varsayılan yayılımla aynı işlemin parçası olur. Bir çalışma zamanı istisnası bu işlem sınırını geri almaya zorlar. Aşama 4 testi ikinci işlem kaydında oluşan veritabanı hatasıyla bu davranışı doğruladı. [Transfer](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L108-L127) · [İşlem kaydı](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L27-L33)
+
+#### 3.2 Beyaz kutu test sonuçları ve EP-47
+
+Şablondaki dört boş metot doğrudan servis dallarını ve transferin geri alınmasını doğrulayan dört testle tamamlandı. Faiz ve günlük limit eşiklerinin kara kutu kontrolleri önceki grupta yer alıyor. Tarih filtresi ve hesap numarası için üç beyaz kutu testi daha eklendi. Test sınıfları ayrı bellek içi H2 veritabanları kullanır.
+
+| Kontrol | Düzenek | Sonuç |
+| --- | --- | --- |
+| Üç `amount == null` dalı | `AccountServiceWhiteBoxTest` doğrudan `deposit`, `withdraw` ve `transfer` çağırır. Spring MVC ve DTO doğrulaması bu çağrıların dışında. | Üçü de geçti. `IllegalArgumentException`, başlangıç bakiye ve durumları ile geçmişler doğrulandı. |
+| EP-47, önceki gün | `oncekiGununBasariliCekimiBugunkuLimiteSayilmaz` uygulamanın JVM yerel saat diliminde bugünün başlangıcından bir saniye önceye H2 çekim kaydı yerleştirir. | **H-13.** Önceki 5.000 TL, 0 TL olması gereken bugünkü toplama dahil edildi. Yeni 5.000 TL isteği reddedildi. |
+| Bugünün başlangıcı ve filtreler | `bugunGeceYarisiBasariliCekimiHesapTipVeDurumaGoreToplanir` bugünün 00:00:00 anına SUCCESS, FAILED, TRANSFER ve başka hesaba ait kayıtlar yerleştirir. | Geçti. İlgili iki SUCCESS çekim toplamı 1.200 TL. 3.800 TL daha kabul edildi ve sonraki 0,01 TL reddedildi. |
+| Çakışma | `createAccount_ayniNumaraAdayiIkiAyriHesabaKaydedilemez` testinde iki gerçek `Random` örneğine aynı tohum verilir. Gerçek servis, repository ve H2 saklama yolu kullanılır. | **H-14.** İki ayrı kalıcı hesap kimliği oluştu. Kaydedilen iki satırda da hesap numarası 3618334858’di. |
+| Transfer geri alma | `transfer_ikinciKayitReddedilinceIkiHesapVeGecmisGeriAlinir` testinde geçici H2 CHECK kısıtı yalnız hedef hesabın TRANSFER kaydını reddeder. Test metodu kendi transaction’ını açmaz. | Geçti. Kısıt ihlali hedef kaydında görüldü. Ayrı sorgularda 1.100 TL ve 550 TL bakiyeler ile başlangıçtaki iki geçmiş kaydı korundu. |
+
+EP-47’nin tarih ve limit koşulları iki servis testiyle ayrıldı. Başarısız çekim kaydının oluşumu H-09’u yakalayan önceki testlerde izleniyor. Zaman damgaları sistem saatini değiştirmeden hazırlanır. Surefire JVM bölgesini `Europe/Istanbul` olarak kaydetti. `Transaction.setTimestamp` ile girilmiş zaman `@PrePersist` sırasında korunur. [Tarih alanı](../src/main/java/tr/edu/sakarya/bil002/model/Transaction.java#L56-L60) · [Servis testleri](../src/test/java/tr/edu/sakarya/bil002/whitebox/TransactionServiceWhiteBoxTest.java)
+
+#### 3.3 Aşama 3 JaCoCo ölçümü ve kapsanmayan dallar
+
+Normal ve `hata` koşuları yeni bir JaCoCo veri dosyasına yazıldı. İlk koşudan normal grup ölçümü alındı. İkinci koşu aynı dosyaya eklendi ve iki oturumu içeren rapor `jacoco:report` ile üretildi.
+
+| service paketi | Normal grup | Normal ve hata grupları |
+| --- | ---: | ---: |
+| Dal | 39/48 (%81,25) | **45/48 (%93,75)** |
+| Satır | 115/121 | 121/121 |
+| Bytecode talimatı | 591/622 | 622/622 |
+
+Bu ölçümde eksik üç dal `AccountService` içindeki kısa devre koşullarındaydı. `TransactionService` için JaCoCo dal sayısı 0, satır kapsamı 14/14. Sayılar `target/asama-3/normal/jacoco.xml` ve `target/asama-3/birlesik/jacoco.xml` çıktılarından alındı.
+
+| Metot ve satır | Birleşik dal durumu | Aşama 4 için koşul |
+| --- | --- | --- |
+| [`deposit`, 79](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L79) | 3/4. `amount == null` doğru dalı eksik. | Geçerli bir hesapla servisi doğrudan `null` tutarla çağır. `IllegalArgumentException`, değişmemiş bakiye ve yeni işlem kaydı oluşmadığını doğrula. |
+| [`withdraw`, 95](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L95) | 3/4. `amount == null` doğru dalı eksik. | Geçerli bir hesapla doğrudan servis çağrısında `null` gönder. Aynı durum ve geçmiş kontrollerini çekim akışında yap. |
+| [`transfer`, 110](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L110) | 3/4. `amount == null` doğru dalı eksik. | Geçerli iki hesap numarası kullanarak `null` tutarı doğrudan servise ver. Ret ve iki hesabın korunmasını doğrula. |
+
+HTTP testlerinde DTO’ların `@NotNull` doğrulaması bu üç girdiyi servis çağrısından önce reddeder. Normal grupta ayrıca geçersiz yatırma/çekme tutarı, yetersiz çekim bakiyesi, yatırma limit aşımı ve iki türde günlük limit aşımı dalları eksik görünür. `hata` grubunun eklenmesi bu altı dalı kapsadı. Gün filtresi ve numara çakışması gibi mevcut kodda koşulu bulunmayan gereksinimler için ayrıca test kanıtı gerekir. [Yatırma DTO’su](../src/main/java/tr/edu/sakarya/bil002/dto/DepositRequest.java#L5-L8) · [Çekme DTO’su](../src/main/java/tr/edu/sakarya/bil002/dto/WithdrawRequest.java#L5-L8) · [Transfer DTO’su](../src/main/java/tr/edu/sakarya/bil002/dto/TransferRequest.java#L8-L15)
+
+#### 3.4 Aşama 4 JaCoCo kapsamı
+
+| Service paketi | Normal grup | Hata etiketli grup | Birleşik |
+| --- | ---: | ---: | ---: |
+| Dal kapsamı | 43/48 (%89,58) | 34/48 (%70,83) | **48/48 (%100)** |
+| Satır kapsamı | 118/121 (%97,52) | 108/121 (%89,26) | 121/121 (%100) |
+| JVM talimat kapsamı | 606/622 (%97,43) | 553/622 (%88,91) | 622/622 (%100) |
+
+Normal ve `hata` grupları kendi `jacoco.exec` dosyalarına yazdı. `jacoco:merge` iki dosyayı okuyup yeni bir birleşik dosya üretti. JaCoCo XML’inde normal ve hata raporlarının her biri bir, birleşik rapor iki oturum içeriyor. Girdi dosyalarının SHA-256 değerleri birleştirme sonrasında aynı kaldı. Birleşik oranlar yürütme verisi üzerinden hesaplandı. `TransactionService` bytecode’unda JaCoCo dal sayacı yok. Satır ve JVM talimat kapsamı JaCoCo’nun ayrı ölçümleridir.
+
+| Aşama 3’te eksik servis dalı | Aşama 4 testi | Birleşik sonuç |
+| --- | --- | --- |
+| [`deposit`, 79](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L79), `amount == null` | `AccountServiceWhiteBoxTest.deposit_nullTutarServisteReddedilir` | 4/4 |
+| [`withdraw`, 95](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L95), `amount == null` | `AccountServiceWhiteBoxTest.withdraw_nullTutarServisteReddedilir` | 4/4 |
+| [`transfer`, 110](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L110), `amount == null` | `AccountServiceWhiteBoxTest.transfer_nullTutarServisteReddedilir` | 4/4 |
+
+Birleşik servis raporunda kapsanmayan dal kalmadı. Normal grubun beş eksik dalı negatif yatırma, geçersiz sayısal çekim, çekimde yetersiz bakiye, yatırma limit aşımı ve PREMIUM günlük çekim limitinin ret dallarıdır. Bu dallar hata etiketli vakalarda çalıştı. Dal kapsamı mevcut karar noktalarını ölçer. H-13 ve H-14, kapsam tam olmasına rağmen gerekli kontrollerin kodda yer almamasından kaynaklanıyor.
+
+Birleşik ölçümün ham çıktısı teslim dizinine kopyalandı. Ekran görüntüsü aynı ölçümün HTML servis paketi sayfasından alındı. Bu Aşama 4 ölçümü, TDD ve diğer testler tamamlanınca yenilenecek. [JaCoCo CSV](kapsama/jacoco.csv) · [JaCoCo ekran görüntüsü](img/jacoco-service.png)
+
+### 4. TDD uygulaması
+
+Henüz başlanmadı.
+
+### 5. BDD senaryoları
+
+Surefire üzerinden çalışan `CucumberRunnerTest`, `src/test/resources/features` dizinindeki örneği Cucumber motoruna yönlendirdi. İki hazır senaryo geçti. İlki yatırma sonrasındaki bakiyeyi ve DEPOSIT kaydını, ikincisi dondurulmuş hesaba yatırma girişiminin reddini ve bakiyenin korunmasını kontrol etti. Cucumber HTML çıktısı `target/cucumber-report.html` konumunda oluştu. Öğrenciye ait yeni senaryo sayısı bu aşamada sıfır.
+
+### 6. Entegrasyon ve API testleri
+
+Şablondaki `AccountControllerIntegrationTest` sınıfında 3 boş test metodu var. Kurulum kontrolünde uygulama hem paketlenmiş JAR ile hem de Maven üzerinden 127.0.0.1 üzerinde, boş bir bellek içi H2 veritabanıyla başlatıldı. Varsayılan 8080 portu kullanımda olduğu için 8081 seçildi. Windows kullanıcı klasöründeki yol Maven üzerinden başlatmada sınıf yükleme hatasına yol açtı. Aynı bağımlılık önbelleğinin Windows kısa yolunu kullanmak sorunu çözdü.
+
+| Yerel erişim kontrolü | Gözlenen yanıt |
+| --- | --- |
+| `GET /api/accounts` | HTTP 200, `application/json`, gövde `[]` |
+| `GET /h2-console/` | HTTP 200, sayfa başlığı `H2 Console` |
+
+### 7. Performans testi sonuçları
+
+Bu aşamada yalnızca JMeter kurulumu ve sürümü doğrulandı.
+
+### 8. CI/CD pipeline
+
+| Başlangıç kontrolü | Sonuç |
+| --- | --- |
+| Yerel `mvn test` | Surefire 29 çalışma, 0 başarısız, 0 hata, 0 atlanan bildirdi. Bunların 27’si boş JUnit metodu, 2’si doğrulama içeren hazır Cucumber senaryosu. |
+| Yerel `mvn package -DexcludedGroups=hata` | Etiket filtresiyle 29 çalışma geçti ve çalıştırılabilir JAR üretildi. |
+| GitHub Actions | İlk commit’in `BIL002 CI Pipeline` çalışması başarılı. [GitHub Actions çalışma kaydı](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/46380759086) |
+
+| Aşama 2 yerel komut | Çalıştırma sonucu |
+| --- | --- |
+| `mvn -B checkstyle:check` | 0 ihlal, çıkış kodu 0. POM ayarı üretim kaynaklarını kapsar. |
+| `mvn -B test -DexcludedGroups=hata` | 88 geçti, çıkış kodu 0. 79 kara kutu çalıştırması, 7 mevcut JUnit iskeleti ve 2 hazır Cucumber senaryosu. |
+| `mvn -B test -Dgroups=hata` | 36 doğrulanmış assertion başarısızlığı, 0 çalışma hatası, çıkış kodu 1. Tümü hata etiketli kara kutu grubundan. |
+
+Komutlar Java 17 ve Maven 3.9.16 ile çalıştırıldı. Surefire XML ve Maven günlükleri yerelde `target/asama-2/normal`, `target/asama-2/hata` ve `target/asama-2/checkstyle` dizinlerinde tutuluyor. CI aynı iki test filtresini kullanır ve `hata` adımındaki kırmızı sonucu raporlamak üzere çalışmaya devam eder.
+
+| Aşama 3 kalite kontrolü | Sonuç |
+| --- | --- |
+| `mvn -B checkstyle:check` | 0 ihlal, çıkış kodu 0. |
+| `mvn -B test -DexcludedGroups=hata` | 89 geçti, 0 başarısız ve 0 çalışma hatası. 80 kara kutu çalıştırması, 7 mevcut JUnit iskeleti ve 2 örnek Cucumber senaryosu. |
+| `mvn -B test -Dgroups=hata` | 35 assertion başarısızlığı, 0 çalışma hatası. Çıkış kodu 1. |
+| `mvn -B jacoco:report` | İki test koşusunun yürütme verisiyle birleşik rapor üretildi. |
+
+Surefire XML’leri kaynak metotları, parametre sırası, `@Tag("hata")` ve rapor satırlarıyla karşılaştırıldı. İki koşunun toplamında 115 kara kutu çalıştırması var. Aşama 2’ye göre grup ve sonuç değiştiren tek vaka EP-31. Kanıtlar `target/asama-3` altında.
+
+| Aşama 4 yerel komut | Sonuç |
+| --- | --- |
+| `mvn -B checkstyle:check` | 0 ihlal, çıkış kodu 0. |
+| `mvn -B test -DexcludedGroups=hata` | 90 geçti, 0 başarısız, 0 çalışma hatası, 0 atlanan. Beş yeni beyaz kutu testi normal grupta. |
+| `mvn -B test -Dgroups=hata` | 37 assertion başarısızlığı, 0 çalışma hatası, 0 atlanan. Bunların ikisi yeni beyaz kutu bulgusu. Çıkış kodu 1. |
+| `jacoco:merge` ve `jacoco:report` | Bağımsız oturumlar korundu ve üç kapsam raporu üretildi. |
+
+İlk beyaz kutu koşusu 7 testte 5 geçiş ve 2 assertion başarısızlığı verdi. Yalnız EP-47 ve kontrollü hesap numarası çakışması `@Tag("hata")` ile işaretlendi. Nihai Surefire XML dosyaları, Maven günlükleri ve kapsam girdilerinin hash’leri yerelde `target/asama-4` altında.
+
+Normal grubun 90 geçişi 80 kara kutu çalıştırması, 5 beyaz kutu testi, 2 doğrulama içeren örnek Cucumber senaryosu ve 3 boş entegrasyon şablonu içerir. Anlamlı doğrulama yapan çalıştırma sayısı 87’dir. EP-47 tek tasarım kimliği olarak sayılır ve bir beyaz kutu JUnit metodu tarafından çalıştırılır. Bölüm 2 ile Bölüm 3 aynı çalıştırmaya atıf yapar.
+
+### 9. Bulunan hatalar
+
+Aynı dış davranışı gösteren vakalar tek bulgu altında toplandı. Her bulgu yerel MockMvc ve H2 koşusuna ait. Test metotlarının sınıf adlarını ve diğer ilgili vakaları Bölüm 2’deki test tabloları gösterir.
+
+| No | İhlal edilen gereksinim | Yeniden üretme | Beklenen | Gerçekleşen | Yakalayan test | Etki |
+| --- | --- | --- | --- | --- | --- | --- |
+| H-01 | R-1.4 | Geçerli sahip ve STANDARD türüyle −0,01 TL başlangıç bakiyesi gönder, hesap listesini sorgula. | 400 ve yeni hesap yok | 201, −0,01 TL bakiyeli ACTIVE hesap oluştu | `gecersizHesapAcmaReddedilirHata` (BVA-01) | Yüksek |
+| H-02 | R-10.2, G-3, §7 | Listede bulunmayan geçerli biçimli bir numarayla `GET /api/accounts/{accountNumber}` çağır. | 404 ve JSON hata gövdesi | 200, boş gövde | `olmayanHesapGetirilemez` (EP-33) | Orta |
+| H-03 | R-5.1, §4.2 | 100 TL bakiyeli hesabı dondur, ardından tekrar `freeze` çağır. | 409, FROZEN ve 100 TL korunur | 200, FROZEN ve 100 TL kaldı | `durumGecisiKuralaUyarHata` (ST-05) | Yüksek |
+| H-04 | R-7.2, G-4, §4.2 | Ayrı 0,01 TL bakiyeli ACTIVE ve FROZEN hesapları kapatmayı dene. | 409, başlangıç durumu ve bakiye korunur | Her ikisi de 200 döndü ve 0,01 TL bakiyeyle CLOSED oldu | `durumGecisiKuralaUyarHata` (ST-04, ST-08) | Yüksek |
+| H-05 | R-3.4 | STANDARD hesabı 1.000 TL ile aç ve günlük limit aşılmadan tam 1.000 TL çek. | 200, bakiye 0 TL ve SUCCESS çekim kaydı | 422 Yetersiz bakiye, bakiye 1.000 TL ve geçmiş boş | `gecerliParaIslemiBakiyeyiVeGecmisiGuncellerHata` (BVA-20). EP-49’da da gözlendi. | Yüksek |
+| H-06 | R-3.5, §3 | 30.000 TL’lik PREMIUM hesaptan aynı gün 8.000 TL, ardından 12.000 TL çek. | Günlük toplam 20.000 TL olduğunda 200, bakiye 10.000 TL | İkinci çekim 422, bakiye 22.000 TL | `gecerliParaIslemiBakiyeyiVeGecmisiGuncellerHata` (BVA-29). EP-46 aynı ret yanıtını gözledi. | Orta |
+| H-07 | R-3.3, G-4, §4.3 | 1.000 TL’lik hesabı dondur ve 100 TL çek. | 409, bakiye 1.000 TL ve FROZEN, FAILED çekim kaydı | 200, FROZEN hesap 900 TL’ye indi, SUCCESS kaydı oluştu | `reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` (EP-18) | Kritik |
+| H-08 | R-2.2, kayıt etkisi R-2.7 | ACTIVE ve 100 TL bakiyeli hesaba 0 TL yatırmayı dene. | 400, 100 TL ve FAILED yatırma kaydı | 200, 100 TL ve 0 TL tutarlı SUCCESS yatırma kaydı | `reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` (BVA-05) | Orta |
+| H-09 | R-2.7, R-3.8, §6 | Bir hesabın yatırma limitini aş. Ayrı bir hesapta bakiyeyi aşan tutarı çekmeyi dene. Geçmişleri sorgula. | Her ret için ilgili tipte bir FAILED kayıt ve değişmemiş `balanceAfter` | İki istek de 422. İlgili başarısız kayıtlar geçmişlerde yoktu. | `reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` (BVA-15, BVA-21 ve H-09 işaretli diğer vakalar) | Düşük |
+| H-10 | R-8.3, bakiye ve kayıt etkisi R-8.4–R-8.5 | 1.000 TL bakiyeli bir STANDARD ve bir PREMIUM hesaba faiz uygula, yanıtları ve geçmişi sorgula. | 2,50 ve 4,17 TL faiz, 1.002,50 ve 1.004,17 TL bakiye | Faizler 2,00 ve 4,00 TL, bakiyeler 1.002,00 ve 1.004,00 TL. Yarım kuruş vakalarında 0,01 TL yerine 0 kaydedildi. | `aylikFaizKurusaYuvarlanirVeKaydedilirHata` (EP-22, EP-23, BVA-32, BVA-33, BVA-35, BVA-36) | Kritik |
+| H-11 | R-4.4 | 1.000 TL’lik ACTIVE hesabı hem kaynak hem hedef vererek 100 TL transfer et. | 400, bakiye aynı ve SUCCESS transfer yok | 200, bakiye 1.000 TL kaldı ve SUCCESS transfer kaydı oluştu | `reddedilenTransferHesaplariDegistirmezHata` (KT-04) | Yüksek |
+| H-12 | R-4.3, G-4, §4.3 | 1.000 TL’lik ACTIVE kaynaktan ayrı vakalarda 500 TL’lik FROZEN ve 0 TL’lik CLOSED hedeflere 100 TL aktar. | İkisinde de 409, bakiyeler korunur ve SUCCESS transfer yok | İkisinde de 200. Kaynak 900 TL’ye indi, hedefler sırasıyla 600 ve 100 TL oldu. Her hesap için SUCCESS kaydı oluştu. | `reddedilenTransferHesaplariDegistirmezHata` (KT-06, KT-08) | Kritik |
+| H-13 | G-6, R-3.5, §3 | 10.000 TL bakiyeli STANDARD hesap için önceki yerel gün 23:59:59’a 5.000 TL SUCCESS çekim kaydı ekle. Bugünkü toplamı sorgula ve 5.000 TL çek. | Bugünkü toplam 0 TL. Yeni günün 5.000 TL çekimi kabul edilir. | Bugünkü toplam 5.000 TL, çekim `LimitExceededException` ile reddedildi. | `TransactionServiceWhiteBoxTest.oncekiGununBasariliCekimiBugunkuLimiteSayilmaz` (EP-47) | Yüksek |
+| H-14 | R-1.5 | İki geçerli hesap açma çağrısının rastgele numara üreticilerini aynı tohumla başlat. İki kalıcı hesap kimliğiyle H2’deki satırları sorgula. | İki hesap için farklı 10 haneli numara. | Farklı birincil kimlikli iki satırın hesap numarası da 3618334858. | `AccountNumberWhiteBoxTest.createAccount_ayniNumaraAdayiIkiAyriHesabaKaydedilemez` | Yüksek |
+
+EP-46’da PREMIUM transferi gerçekleşti. Sonraki tam günlük limitteki çekim, transfer bulunmayan BVA-29’da da reddedildi. Transferin günlük toplama katılması için bağımsız bir bulgu oluşmadı. EP-43 ve EP-49’da FAILED kayıt eksikliği nedeniyle kaydedilmiş başarısız çekimlerin günlük toplama katılıp katılmadığı gözlenemedi. H-12’de iki bakiye birlikte değişti. Kanıt, uygun olmayan hedefe para aktarılmasını gösteriyor.
+
+#### 9.1 Aşama 3 kök nedenleri
+
+| Bulgu | Dosya, metot ve satır | Kök neden |
+| --- | --- | --- |
+| H-01 | [AccountService.createAccount, 45–55](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L45-L55) | Sahip ve tür doğrulamasından sonra negatif `initialBalance` doğrudan entity’ye ve `save` çağrısına iletiliyor. |
+| H-02 | [AccountController.getAccount, 47–50](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L47-L50) | `findAccount` boş `Optional` verince `orElse(ResponseEntity.ok(null))` 200 ve boş gövde üretiyor. Bu akışta 404’e çevrilecek istisna oluşmuyor. |
+| H-03 | [AccountService.freezeAccount, 133–140](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L133-L140) | Ret koşulu yalnız CLOSED durumunu kapsıyor. FROZEN hesap aynı durumla yeniden kaydediliyor. |
+| H-04 | [AccountService.closeAccount, 155–162](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L155-L162) | CLOSED kontrolünden sonra bakiye sıfır mı diye bakılmadan hesap kapatılıyor. |
+| H-05 | [AccountService.ensureSufficientBalance, 199–202](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L199-L202) | `amount >= balance` koşulu, bakiyeye tam eşit çekimlerde de yetersiz bakiye hatası fırlatıyor. |
+| H-06 | [AccountService.checkDailyWithdrawalLimit, 212–222](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L212-L222) | PREMIUM dalında `total >= limit`, STANDARD dalında `total > limit` kullanılıyor. Yalnız PREMIUM dalı sınırın kendisini reddediyor. |
+| H-07 | [AccountService.withdraw, 93–103](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L93-L103) | Tutar doğrulamasını bakiye ve limit denetimi izliyor. Hesabın ACTIVE olduğunu doğrulayan çağrı eksik. |
+| H-08 | [AccountService.deposit, 77–87](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L77-L87) | Negatif tutar için `< 0` karşılaştırması sıfırı kabul ediyor ve normal SUCCESS kaydı yoluna ulaşıyor. |
+| H-09 | [AccountService.deposit ve withdraw, 77–103](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L77-L103) · [TransactionService.record, 27–33](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L27-L33) | Ret kontrolleri kayıt yazımından önce istisna fırlatıyor. Başarılı akıştaki tek kayıt metodu `TransactionStatus.SUCCESS` kullanıyor. FAILED işleyen ayrı bir yol bulunmuyor. |
+| H-10 | [AccountService.calculateInterest, 166–175](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L166-L175) | Bakiye `longValue()` ile kesiliyor ve bölmeler tamsayı aritmetiğiyle yapılıyor. Sonucun sonradan `double` değişkene atanması kuruşu geri getirmiyor. |
+| H-11 | [AccountService.transfer, 109–127](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L109-L127) · [validateTransferParties, 193–197](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L193-L197) | Çözülmüş kaynak ve hedefin aynı hesap olup olmadığı denetlenmiyor. Aynı hesap için borç ve alacak yolları çalışıyor. |
+| H-12 | [AccountService.validateTransferParties, 193–197](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L193-L197) | Metot iki hesabı alıyor, yalnız kaynağın durumunu doğruluyor. Hedefin FROZEN veya CLOSED olması transferi durdurmuyor. |
+
+#### 9.2 Aşama 4 kök nedenleri
+
+| Bulgu | Dosya, metot ve satır | Kök neden |
+| --- | --- | --- |
+| H-13 | [TransactionService.getDailyWithdrawalTotal, 41–48](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L41-L48) · [AccountService.checkDailyWithdrawalLimit, 212–220](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L212-L220) | Sorgu hesap numarası, işlem tipi ve durumla filtreliyor. Tarih aralığı olmadığı için önceki günlük çekimler de toplanıyor ve bu toplam bugünkü limit hesabına giriyor. |
+| H-14 | [AccountService.createAccount, 52–55](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L52-L55) · [generateAccountNumber, 226–229](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L226-L229) · [Account.accountNumber, 20–25](../src/main/java/tr/edu/sakarya/bil002/model/Account.java#L20-L25) | Rastgele aday tekrar kontrolü yapılmadan kaydediliyor. H2 şemasında birincil kimlik benzersiz, `account_number` sütununda benzersizlik kısıtı yok. |
+
+H-14’te çakışma adayı iki aynı tohumla kontrollü olarak üretildi. Her iki hesap gerçek Spring servis vekilinden, `createAccount` metodundan ve JPA kaydından geçti. Ardından repository, iki farklı birincil kimlik için aynı hesap numarasını taşıyan iki kalıcı satırı döndürdü. Böylece servis çağrısında aynı adayın kabulü ve H2’nin iki satırı saklaması aynı testte ayrı ayrı gözlendi. Deney, varsayılan rastgele üretimdeki çakışma sıklığını ölçmedi.
+
+### 10. Sonuç ve değerlendirme
+
+Başlangıç ölçümü yerel derleme, test keşfi, rapor üretimi ve HTTP erişimini doğruladı. Aşama 4 sonunda 107 kara kutu vakası ile 7 beyaz kutu testi çalışıyor. 14 uygulama hatası doğrulandı. Transferin kontrollü hata sonrası geri alınması başarılı. Birleşik servis dal kapsamı 48/48. Son kapsam ölçümü yeni özellik ve kalan testler tamamlandığında güncellenecek.
+
+## Kısım 2 — Selenium ve Cucumber ile web otomasyonu
+
+Bu kısma henüz başlanmadı.
