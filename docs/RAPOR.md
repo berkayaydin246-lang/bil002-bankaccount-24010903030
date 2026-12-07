@@ -292,16 +292,16 @@ Gereksinimlerdeki 55 kodun karşısında ilgili test kimlikleri bulunur. Bir tes
 
 | Katman | Gerçek sorumluluk ve bağlantı |
 | --- | --- |
-| Uygulama ve HTTP | `BankAccountApplication` Spring Boot bileşenlerini başlatır. `AccountController` hesap açma, sorgulama, yatırma, çekme, durum, faiz ve geçmiş yollarını sunar. `TransactionController` transferi ve alternatif geçmiş yolunu sunar. İki controller da kurucu üzerinden `AccountService` alır. [Uygulama](../src/main/java/tr/edu/sakarya/bil002/BankAccountApplication.java#L6-L10) · [AccountController](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L24-L87) · [TransactionController](../src/main/java/tr/edu/sakarya/bil002/controller/TransactionController.java#L21-L44) |
-| İstek ve hata modelleri | `AccountCreateRequest` alanları servise taşır. `DepositRequest` ve `WithdrawRequest` tutarı, `TransferRequest` iki hesap numarasını ve tutarı taşır. Yatırma, çekme ve transferde `@Valid` temel alan doğrulamasını tetikler. Hesap ve geçmiş için entity’ler JSON’a dönüştürülür. Transfer, başarı alanlarını bir `Map` ile döndürür. `ApiError` hata gövdesidir. [DTO paketi](../src/main/java/tr/edu/sakarya/bil002/dto) · [AccountController](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L34-L62) · [TransactionController](../src/main/java/tr/edu/sakarya/bil002/controller/TransactionController.java#L31-L43) |
-| İş kuralları | `AccountService` hesapları `AccountRepository` üzerinden alır ve günceller. Yatırma, çekme, transfer, durum geçişi ve faiz kuralları burada. `TransactionService` işlem kaydı yazma, geçmişi okuma ve çekim toplamını hesaplama işlerini `TransactionRepository` ile yürütür. Kurucu enjeksiyonu bu bağımlılıkları kurar. [AccountService](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L35-L55) · [TransactionService](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L21-L48) |
+| Uygulama ve HTTP | `BankAccountApplication` Spring Boot bileşenlerini başlatır. `AccountController` hesap açma, sorgulama, yatırma, çekme, durum, faiz ve geçmiş yollarını sunar. `TransactionController` transferi ve alternatif geçmiş yolunu sunar. İki controller da kurucu üzerinden `AccountService` alır. [Uygulama](../src/main/java/tr/edu/sakarya/bil002/BankAccountApplication.java#L6-L10) · [AccountController](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L25-L88) · [TransactionController](../src/main/java/tr/edu/sakarya/bil002/controller/TransactionController.java#L21-L44) |
+| İstek ve hata modelleri | `AccountCreateRequest` alanları servise taşır. `DepositRequest` ve `WithdrawRequest` tutarı, `TransferRequest` iki hesap numarasını ve tutarı taşır. Yatırma, çekme ve transferde `@Valid` temel alan doğrulamasını tetikler. Hesap ve geçmiş için entity’ler JSON’a dönüştürülür. Transfer, başarı alanlarını bir `Map` ile döndürür. `ApiError` hata gövdesidir. [DTO paketi](../src/main/java/tr/edu/sakarya/bil002/dto) · [AccountController](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L35-L63) · [TransactionController](../src/main/java/tr/edu/sakarya/bil002/controller/TransactionController.java#L31-L43) |
+| İş kuralları | `AccountService` hesapları `AccountRepository` üzerinden alır ve günceller. Yatırma, çekme, transfer, durum geçişi ve faiz kuralları burada. `TransactionService` işlem kaydı yazma, geçmişi okuma ve çekim toplamını hesaplama işlerini `TransactionRepository` ile yürütür. Kurucu enjeksiyonu bu bağımlılıkları kurar. [AccountService](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L36-L56) · [TransactionService](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L23-L50) |
 | Veri erişimi ve model | Spring Data JPA, iki `JpaRepository` arayüzünü gerçekleştirir. `Account` modeli `accounts`, `Transaction` modeli `transactions` tablosuna karşılık gelir. İşlem hesabının bağlantısı `accountNumber` metin alanıyla kurulur. Her tablonun ayrı, veritabanının ürettiği `id` alanı vardır. Geçmiş tarih ve ardından ID azalan sırada sorgulanır. [AccountRepository](../src/main/java/tr/edu/sakarya/bil002/repository/AccountRepository.java#L10-L14) · [TransactionRepository](../src/main/java/tr/edu/sakarya/bil002/repository/TransactionRepository.java#L12-L19) · [Account](../src/main/java/tr/edu/sakarya/bil002/model/Account.java#L16-L41) · [Transaction](../src/main/java/tr/edu/sakarya/bil002/model/Transaction.java#L15-L59) |
 | Hatalar | `GlobalExceptionHandler`, hesap bulunamadı istisnasını 404’e, girdi ve gövde hatalarını 400’e, durum hatasını 409’a, yetersiz bakiye ve limit hatalarını 422’ye çevirir. Tanımlı bir HTTP durumu taşıyan diğer hataları iletir veya 500 üretir. [GlobalExceptionHandler](../src/main/java/tr/edu/sakarya/bil002/exception/GlobalExceptionHandler.java#L21-L74) |
 | Çalışma ve test ortamı | Uygulama H2 bellek veritabanını ve Hibernate `create-drop` ayarını kullanır. Kara kutu testleri Spring bağlamında MockMvc üzerinden istek gönderir. Normal test verisi ve boş liste vakası ayrı H2 veritabanlarına yönelir. Maven Surefire JUnit 5 ve Cucumber’ı çalıştırır, JaCoCo yürütme verisini ölçer. [application.properties](../src/main/resources/application.properties#L1-L20) · [Kara kutu test desteği](../src/test/java/tr/edu/sakarya/bil002/blackbox/BankAccountBlackBoxSupport.java#L26-L44) · [pom.xml](../pom.xml#L83-L127) |
 
-**Yatırma akışı.** `AccountController.deposit`, `DepositRequest.amount` alanını `AccountService.deposit` metoduna geçirir. Servis hesabı repository’den getirir, tutarı, durumu ve limiti denetler. Bakiye güncellenir ve `TransactionService.record` üzerinden DEPOSIT kaydı yazılır. [Controller](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L53-L57) · [Servis](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L76-L89) · [Kayıt](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L27-L33)
+**Yatırma akışı.** `AccountController.deposit`, `DepositRequest.amount` alanını `AccountService.deposit` metoduna geçirir. Servis hesabı repository’den getirir, tutarı, durumu ve limiti denetler. Bakiye güncellenir ve `TransactionService.record` üzerinden DEPOSIT kaydı yazılır. [Controller](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L54-L58) · [Servis](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L77-L90) · [Kayıt](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L29-L35)
 
-**Transferin işlem sınırı.** `AccountService.transfer` iki hesabı okur, kontrolleri yapar, kaynağın bakiyesini düşürüp hedefe ekler ve her iki tarafın kaydını yazar. Controller çağrısı Spring’in `@Transactional` servis sınırından geçer. `TransactionService.record` varsayılan yayılımla aynı işlemin parçası olur. Bir çalışma zamanı istisnası bu işlem sınırını geri almaya zorlar. Aşama 4 testi ikinci işlem kaydında oluşan veritabanı hatasıyla bu davranışı doğruladı. [Transfer](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L108-L127) · [İşlem kaydı](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L27-L33)
+**Transferin işlem sınırı.** `AccountService.transfer` iki hesabı okur, kontrolleri yapar, kaynağın bakiyesini düşürüp hedefe ekler ve her iki tarafın kaydını yazar. Controller çağrısı Spring’in `@Transactional` servis sınırından geçer. `TransactionService.record` varsayılan yayılımla aynı işlemin parçası olur. Bir çalışma zamanı istisnası bu işlem sınırını geri almaya zorlar. Aşama 4 testi ikinci işlem kaydında oluşan veritabanı hatasıyla bu davranışı doğruladı. [Transfer](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L109-L128) · [İşlem kaydı](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L29-L35)
 
 #### 3.2 Beyaz kutu test sonuçları ve EP-47
 
@@ -331,9 +331,9 @@ Bu ölçümde eksik üç dal `AccountService` içindeki kısa devre koşulların
 
 | Metot ve satır | Birleşik dal durumu | Aşama 4 için koşul |
 | --- | --- | --- |
-| [`deposit`, 79](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L79) | 3/4. `amount == null` doğru dalı eksik. | Geçerli bir hesapla servisi doğrudan `null` tutarla çağır. `IllegalArgumentException`, değişmemiş bakiye ve yeni işlem kaydı oluşmadığını doğrula. |
-| [`withdraw`, 95](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L95) | 3/4. `amount == null` doğru dalı eksik. | Geçerli bir hesapla doğrudan servis çağrısında `null` gönder. Aynı durum ve geçmiş kontrollerini çekim akışında yap. |
-| [`transfer`, 110](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L110) | 3/4. `amount == null` doğru dalı eksik. | Geçerli iki hesap numarası kullanarak `null` tutarı doğrudan servise ver. Ret ve iki hesabın korunmasını doğrula. |
+| [`deposit`, 80](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L80) | 3/4. `amount == null` doğru dalı eksik. | Geçerli bir hesapla servisi doğrudan `null` tutarla çağır. `IllegalArgumentException`, değişmemiş bakiye ve yeni işlem kaydı oluşmadığını doğrula. |
+| [`withdraw`, 96](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L96) | 3/4. `amount == null` doğru dalı eksik. | Geçerli bir hesapla doğrudan servis çağrısında `null` gönder. Aynı durum ve geçmiş kontrollerini çekim akışında yap. |
+| [`transfer`, 111](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L111) | 3/4. `amount == null` doğru dalı eksik. | Geçerli iki hesap numarası kullanarak `null` tutarı doğrudan servise ver. Ret ve iki hesabın korunmasını doğrula. |
 
 HTTP testlerinde DTO’ların `@NotNull` doğrulaması bu üç girdiyi servis çağrısından önce reddeder. Normal grupta ayrıca geçersiz yatırma/çekme tutarı, yetersiz çekim bakiyesi, yatırma limit aşımı ve iki türde günlük limit aşımı dalları eksik görünür. `hata` grubunun eklenmesi bu altı dalı kapsadı. Gün filtresi ve numara çakışması gibi mevcut kodda koşulu bulunmayan gereksinimler için ayrıca test kanıtı gerekir. [Yatırma DTO’su](../src/main/java/tr/edu/sakarya/bil002/dto/DepositRequest.java#L5-L8) · [Çekme DTO’su](../src/main/java/tr/edu/sakarya/bil002/dto/WithdrawRequest.java#L5-L8) · [Transfer DTO’su](../src/main/java/tr/edu/sakarya/bil002/dto/TransferRequest.java#L8-L15)
 
@@ -349,17 +349,69 @@ Normal ve `hata` grupları kendi `jacoco.exec` dosyalarına yazdı. `jacoco:merg
 
 | Aşama 3’te eksik servis dalı | Aşama 4 testi | Birleşik sonuç |
 | --- | --- | --- |
-| [`deposit`, 79](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L79), `amount == null` | `AccountServiceWhiteBoxTest.deposit_nullTutarServisteReddedilir` | 4/4 |
-| [`withdraw`, 95](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L95), `amount == null` | `AccountServiceWhiteBoxTest.withdraw_nullTutarServisteReddedilir` | 4/4 |
-| [`transfer`, 110](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L110), `amount == null` | `AccountServiceWhiteBoxTest.transfer_nullTutarServisteReddedilir` | 4/4 |
+| [`deposit`, 80](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L80), `amount == null` | `AccountServiceWhiteBoxTest.deposit_nullTutarServisteReddedilir` | 4/4 |
+| [`withdraw`, 96](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L96), `amount == null` | `AccountServiceWhiteBoxTest.withdraw_nullTutarServisteReddedilir` | 4/4 |
+| [`transfer`, 111](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L111), `amount == null` | `AccountServiceWhiteBoxTest.transfer_nullTutarServisteReddedilir` | 4/4 |
 
 Birleşik servis raporunda kapsanmayan dal kalmadı. Normal grubun beş eksik dalı negatif yatırma, geçersiz sayısal çekim, çekimde yetersiz bakiye, yatırma limit aşımı ve PREMIUM günlük çekim limitinin ret dallarıdır. Bu dallar hata etiketli vakalarda çalıştı. Dal kapsamı mevcut karar noktalarını ölçer. H-13 ve H-14, kapsam tam olmasına rağmen gerekli kontrollerin kodda yer almamasından kaynaklanıyor.
 
-Birleşik ölçümün ham çıktısı teslim dizinine kopyalandı. Ekran görüntüsü aynı ölçümün HTML servis paketi sayfasından alındı. Bu Aşama 4 ölçümü, TDD ve diğer testler tamamlanınca yenilenecek. [JaCoCo CSV](kapsama/jacoco.csv) · [JaCoCo ekran görüntüsü](img/jacoco-service.png)
+Aşama 4’ün birleşik CSV’si ve HTML servis paketi ekran görüntüsü `ae3ab0e` ile kaydedildi. Güncel teslim dosyaları Aşama 5 ölçümünü içerir. [Aşama 4 CSV](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/kapsama/jacoco.csv) · [Aşama 4 ekran görüntüsü](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/img/jacoco-service.png)
 
 ### 4. TDD uygulaması
 
-Henüz başlanmadı.
+#### 4.1 Hesap özeti sözleşmesi
+
+`GET /api/accounts/{accountNumber}/summary` ilgili hesabın kalıcı geçmişini okur. Hesabı ve işlem kayıtlarını korur.
+
+| Alan | Hesaplama |
+| --- | --- |
+| `accountNumber` | Sorgulanan hesap numarası |
+| `totalDeposited` | SUCCESS durumundaki DEPOSIT kayıtlarının toplamı |
+| `totalWithdrawn` | SUCCESS durumundaki WITHDRAWAL kayıtlarının toplamı |
+| `transactionCount` | İlgili hesabın tüm kalıcı kayıtlarının sayısı |
+
+Başlangıç bakiyesi, ayrı bir SUCCESS DEPOSIT kaydı varsa toplam yatırmaya katılır. Transfer ve faiz yalnızca kayıt sayısını etkiler. Kalıcı FAILED kayıtları da sayılır. Boş geçmiş üç sayısal alan için sıfır döndürür. Olmayan hesap mevcut JSON hata biçimiyle 404 döndürür. Tutar toplamları mevcut `Double` geçmiş değerlerinin ondalık karşılıklarından `BigDecimal` ile hesaplanır. [README’deki API sözleşmesi](../README.md#hesap-özeti--tdd-özelliği)
+
+#### 4.2 RED, GREEN ve REFACTOR
+
+| Aşama | Commit | Kanıt |
+| --- | --- | --- |
+| RED | `46073e122edad00752be03c07a8f59e75b1cbace` | Altı MockMvc testi derlendi. Beşi 200 yerine 404 aldı. Bulunmayan hesap testi 404 aldı ve beklenen hesap hatası yerine rota hatası gördü. Çalışma hatası ve atlanan test sayısı sıfır. |
+| GREEN | `eaf69fbd29febbb45338395be3448b95995cf19c` | Controller, özet yanıtı ve mevcut geçmiş üzerinden toplam hesaplaması eklendi. Altı özet testi dahil 96 normal test geçti. Checkstyle sıfır ihlal bildirdi. |
+| REFACTOR | `febc5ff8f080bf131f5f097dd54a0f9119642772` | Hesap varlığı `AccountService` tarafından kontrol edilir. `TransactionService.summarize` geçmişi bir kez tarar ve iki toplamı çıkarır. RED testleri aynı kaldı. Altı özet testi dahil 96 normal test yeniden geçti. |
+
+RED koşusundan seçili gerçek çıktı
+
+```text
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0
+Status expected:<200> but was:<404>
+JSON path "$.message" expected:<Hesap bulunamadı: 1000000000> but was:<No static resource api/accounts/1000000000/summary.>
+```
+
+MockMvc vakaları boş geçmişi ve başlangıç bakiyesini, birden çok yatırma ve çekimi ve hesaplar arası ayrımı doğrular. Ayrı vakalar iki yöndeki transferleri, faizi, kontrollü FAILED kayıtlarını, mevcut olmayan hesabı ve dondurulmuş hesabın kalıcı verilerinin korunmasını kapsar. [MockMvc testleri](../src/test/java/tr/edu/sakarya/bil002/integration/AccountSummaryIntegrationTest.java)
+
+Paketlenmiş uygulama yerelde çalıştırıldı. 1.000 TL açılış bakiyesi olan hesaba 100,10 ve 40,20 TL yatırıldı. 30,10 ve 5,20 TL çekildi. Özetin gerçek 200 yanıtı aşağıdadır. Ayrı bir bulunmayan hesap isteği 404 döndürdü. Ham yanıtlar ve aşama günlükleri yerelde `target/asama-5` altında.
+
+```json
+{"accountNumber":"7124954126","totalDeposited":140.3,"totalWithdrawn":35.3,"transactionCount":4}
+```
+
+#### 4.3 Son test ve kapsam ölçümü
+
+| Kontrol | Sonuç |
+| --- | --- |
+| Özet MockMvc testleri | 6/6 geçti |
+| `mvn test -DexcludedGroups=hata` | 96 geçti, 0 başarısız, 0 çalışma hatası, 0 atlanan. Üç boş entegrasyon şablonu dahil. |
+| `mvn test -Dgroups=hata` | H-01–H-14 için 37 beklenen assertion başarısızlığı, 0 çalışma hatası, 0 atlanan |
+| `mvn checkstyle:check` | 0 ihlal |
+
+| Service paketi | Normal grup | Hata etiketli grup | Birleşik |
+| --- | ---: | ---: | ---: |
+| Dal kapsamı | 51/56 (%91,07) | 34/56 (%60,71) | 56/56 (%100) |
+| Satır kapsamı | 132/135 (%97,78) | 108/135 (%80,00) | 135/135 (%100) |
+| JVM talimat kapsamı | 671/687 (%97,67) | 553/687 (%80,49) | 687/687 (%100) |
+
+Özetin geçmiş döngüsü ve filtre koşulları servis dal toplamını 48’den 56’ya çıkardı. İki grubun bağımsız JaCoCo dosyaları SHA-256 kontrolünden sonra birleştirildi. Birleşik ölçüme ait CSV ve tarayıcı görüntüsü teslim dizininde. [Güncel JaCoCo CSV](kapsama/jacoco.csv) · [Güncel servis paketi ekran görüntüsü](img/jacoco-service.png)
 
 ### 5. BDD senaryoları
 
@@ -414,6 +466,8 @@ Surefire XML’leri kaynak metotları, parametre sırası, `@Tag("hata")` ve rap
 
 Normal grubun 90 geçişi 80 kara kutu çalıştırması, 5 beyaz kutu testi, 2 doğrulama içeren örnek Cucumber senaryosu ve 3 boş entegrasyon şablonu içerir. Anlamlı doğrulama yapan çalıştırma sayısı 87’dir. EP-47 tek tasarım kimliği olarak sayılır ve bir beyaz kutu JUnit metodu tarafından çalıştırılır. Bölüm 2 ile Bölüm 3 aynı çalıştırmaya atıf yapar.
 
+Aşama 1–4 commit’leri `076eb0c`, `47ddd3b` ve `ae3ab0e` sırasıyla `origin/main` dalına gönderildi. `ae3ab0e` üzerindeki GitHub Actions koşusu başarıyla tamamlandı. Aşama 5’in üç commit’i yerel kaldı. [GitHub Actions sonucu](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47861504410)
+
 ### 9. Bulunan hatalar
 
 Aynı dış davranışı gösteren vakalar tek bulgu altında toplandı. Her bulgu yerel MockMvc ve H2 koşusuna ait. Test metotlarının sınıf adlarını ve diğer ilgili vakaları Bölüm 2’deki test tabloları gösterir.
@@ -441,31 +495,31 @@ EP-46’da PREMIUM transferi gerçekleşti. Sonraki tam günlük limitteki çeki
 
 | Bulgu | Dosya, metot ve satır | Kök neden |
 | --- | --- | --- |
-| H-01 | [AccountService.createAccount, 45–55](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L45-L55) | Sahip ve tür doğrulamasından sonra negatif `initialBalance` doğrudan entity’ye ve `save` çağrısına iletiliyor. |
-| H-02 | [AccountController.getAccount, 47–50](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L47-L50) | `findAccount` boş `Optional` verince `orElse(ResponseEntity.ok(null))` 200 ve boş gövde üretiyor. Bu akışta 404’e çevrilecek istisna oluşmuyor. |
-| H-03 | [AccountService.freezeAccount, 133–140](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L133-L140) | Ret koşulu yalnız CLOSED durumunu kapsıyor. FROZEN hesap aynı durumla yeniden kaydediliyor. |
-| H-04 | [AccountService.closeAccount, 155–162](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L155-L162) | CLOSED kontrolünden sonra bakiye sıfır mı diye bakılmadan hesap kapatılıyor. |
-| H-05 | [AccountService.ensureSufficientBalance, 199–202](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L199-L202) | `amount >= balance` koşulu, bakiyeye tam eşit çekimlerde de yetersiz bakiye hatası fırlatıyor. |
-| H-06 | [AccountService.checkDailyWithdrawalLimit, 212–222](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L212-L222) | PREMIUM dalında `total >= limit`, STANDARD dalında `total > limit` kullanılıyor. Yalnız PREMIUM dalı sınırın kendisini reddediyor. |
-| H-07 | [AccountService.withdraw, 93–103](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L93-L103) | Tutar doğrulamasını bakiye ve limit denetimi izliyor. Hesabın ACTIVE olduğunu doğrulayan çağrı eksik. |
-| H-08 | [AccountService.deposit, 77–87](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L77-L87) | Negatif tutar için `< 0` karşılaştırması sıfırı kabul ediyor ve normal SUCCESS kaydı yoluna ulaşıyor. |
-| H-09 | [AccountService.deposit ve withdraw, 77–103](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L77-L103) · [TransactionService.record, 27–33](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L27-L33) | Ret kontrolleri kayıt yazımından önce istisna fırlatıyor. Başarılı akıştaki tek kayıt metodu `TransactionStatus.SUCCESS` kullanıyor. FAILED işleyen ayrı bir yol bulunmuyor. |
-| H-10 | [AccountService.calculateInterest, 166–175](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L166-L175) | Bakiye `longValue()` ile kesiliyor ve bölmeler tamsayı aritmetiğiyle yapılıyor. Sonucun sonradan `double` değişkene atanması kuruşu geri getirmiyor. |
-| H-11 | [AccountService.transfer, 109–127](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L109-L127) · [validateTransferParties, 193–197](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L193-L197) | Çözülmüş kaynak ve hedefin aynı hesap olup olmadığı denetlenmiyor. Aynı hesap için borç ve alacak yolları çalışıyor. |
-| H-12 | [AccountService.validateTransferParties, 193–197](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L193-L197) | Metot iki hesabı alıyor, yalnız kaynağın durumunu doğruluyor. Hedefin FROZEN veya CLOSED olması transferi durdurmuyor. |
+| H-01 | [AccountService.createAccount, 46–56](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L46-L56) | Sahip ve tür doğrulamasından sonra negatif `initialBalance` doğrudan entity’ye ve `save` çağrısına iletiliyor. |
+| H-02 | [AccountController.getAccount, 48–51](../src/main/java/tr/edu/sakarya/bil002/controller/AccountController.java#L48-L51) | `findAccount` boş `Optional` verince `orElse(ResponseEntity.ok(null))` 200 ve boş gövde üretiyor. Bu akışta 404’e çevrilecek istisna oluşmuyor. |
+| H-03 | [AccountService.freezeAccount, 134–141](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L134-L141) | Ret koşulu yalnız CLOSED durumunu kapsıyor. FROZEN hesap aynı durumla yeniden kaydediliyor. |
+| H-04 | [AccountService.closeAccount, 156–163](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L156-L163) | CLOSED kontrolünden sonra bakiye sıfır mı diye bakılmadan hesap kapatılıyor. |
+| H-05 | [AccountService.ensureSufficientBalance, 206–209](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L206-L209) | `amount >= balance` koşulu, bakiyeye tam eşit çekimlerde de yetersiz bakiye hatası fırlatıyor. |
+| H-06 | [AccountService.checkDailyWithdrawalLimit, 219–229](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L219-L229) | PREMIUM dalında `total >= limit`, STANDARD dalında `total > limit` kullanılıyor. Yalnız PREMIUM dalı sınırın kendisini reddediyor. |
+| H-07 | [AccountService.withdraw, 94–104](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L94-L104) | Tutar doğrulamasını bakiye ve limit denetimi izliyor. Hesabın ACTIVE olduğunu doğrulayan çağrı eksik. |
+| H-08 | [AccountService.deposit, 78–88](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L78-L88) | Negatif tutar için `< 0` karşılaştırması sıfırı kabul ediyor ve normal SUCCESS kaydı yoluna ulaşıyor. |
+| H-09 | [AccountService.deposit ve withdraw, 78–104](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L78-L104) · [TransactionService.record, 29–35](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L29-L35) | Ret kontrolleri kayıt yazımından önce istisna fırlatıyor. Başarılı akıştaki tek kayıt metodu `TransactionStatus.SUCCESS` kullanıyor. FAILED işleyen ayrı bir yol bulunmuyor. |
+| H-10 | [AccountService.calculateInterest, 167–176](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L167-L176) | Bakiye `longValue()` ile kesiliyor ve bölmeler tamsayı aritmetiğiyle yapılıyor. Sonucun sonradan `double` değişkene atanması kuruşu geri getirmiyor. |
+| H-11 | [AccountService.transfer, 110–128](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L110-L128) · [validateTransferParties, 200–204](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L200-L204) | Çözülmüş kaynak ve hedefin aynı hesap olup olmadığı denetlenmiyor. Aynı hesap için borç ve alacak yolları çalışıyor. |
+| H-12 | [AccountService.validateTransferParties, 200–204](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L200-L204) | Metot iki hesabı alıyor, yalnız kaynağın durumunu doğruluyor. Hedefin FROZEN veya CLOSED olması transferi durdurmuyor. |
 
 #### 9.2 Aşama 4 kök nedenleri
 
 | Bulgu | Dosya, metot ve satır | Kök neden |
 | --- | --- | --- |
-| H-13 | [TransactionService.getDailyWithdrawalTotal, 41–48](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L41-L48) · [AccountService.checkDailyWithdrawalLimit, 212–220](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L212-L220) | Sorgu hesap numarası, işlem tipi ve durumla filtreliyor. Tarih aralığı olmadığı için önceki günlük çekimler de toplanıyor ve bu toplam bugünkü limit hesabına giriyor. |
-| H-14 | [AccountService.createAccount, 52–55](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L52-L55) · [generateAccountNumber, 226–229](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L226-L229) · [Account.accountNumber, 20–25](../src/main/java/tr/edu/sakarya/bil002/model/Account.java#L20-L25) | Rastgele aday tekrar kontrolü yapılmadan kaydediliyor. H2 şemasında birincil kimlik benzersiz, `account_number` sütununda benzersizlik kısıtı yok. |
+| H-13 | [TransactionService.getDailyWithdrawalTotal, 43–50](../src/main/java/tr/edu/sakarya/bil002/service/TransactionService.java#L43-L50) · [AccountService.checkDailyWithdrawalLimit, 219–227](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L219-L227) | Sorgu hesap numarası, işlem tipi ve durumla filtreliyor. Tarih aralığı olmadığı için önceki günlük çekimler de toplanıyor ve bu toplam bugünkü limit hesabına giriyor. |
+| H-14 | [AccountService.createAccount, 53–56](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L53-L56) · [generateAccountNumber, 233–236](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L233-L236) · [Account.accountNumber, 20–25](../src/main/java/tr/edu/sakarya/bil002/model/Account.java#L20-L25) | Rastgele aday tekrar kontrolü yapılmadan kaydediliyor. H2 şemasında birincil kimlik benzersiz, `account_number` sütununda benzersizlik kısıtı yok. |
 
 H-14’te çakışma adayı iki aynı tohumla kontrollü olarak üretildi. Her iki hesap gerçek Spring servis vekilinden, `createAccount` metodundan ve JPA kaydından geçti. Ardından repository, iki farklı birincil kimlik için aynı hesap numarasını taşıyan iki kalıcı satırı döndürdü. Böylece servis çağrısında aynı adayın kabulü ve H2’nin iki satırı saklaması aynı testte ayrı ayrı gözlendi. Deney, varsayılan rastgele üretimdeki çakışma sıklığını ölçmedi.
 
 ### 10. Sonuç ve değerlendirme
 
-Başlangıç ölçümü yerel derleme, test keşfi, rapor üretimi ve HTTP erişimini doğruladı. Aşama 4 sonunda 107 kara kutu vakası ile 7 beyaz kutu testi çalışıyor. 14 uygulama hatası doğrulandı. Transferin kontrollü hata sonrası geri alınması başarılı. Birleşik servis dal kapsamı 48/48. Son kapsam ölçümü yeni özellik ve kalan testler tamamlandığında güncellenecek.
+107 kara kutu vakası, 7 beyaz kutu testi ve 6 hesap özeti testi çalışıyor. 14 mevcut uygulama hatası doğrulandı. Aşama 5’te hesap özeti yerel HTTP üzerinden de doğrulandı. Son birleşik servis dal kapsamı 56/56. Kapsam ölçümü kalan test aşamalarından sonra yeniden alınacak.
 
 ## Kısım 2 — Selenium ve Cucumber ile web otomasyonu
 
