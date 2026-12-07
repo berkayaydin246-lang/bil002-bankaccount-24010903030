@@ -1,0 +1,339 @@
+{
+  "origin": "Yerel Maven Surefire XML ve Cucumber HTML koşu olayları",
+  "commands": {
+    "normal": "mvn -B test -DexcludedGroups=hata",
+    "hata": "mvn -B test -Dgroups=hata"
+  },
+  "features": {
+    "faiz_hesaplama.feature": {
+      "definitions": 3,
+      "outlines": 3,
+      "exampleRows": 6,
+      "normal": 4,
+      "tagged": 2
+    },
+    "hesap_durumu.feature": {
+      "definitions": 4,
+      "outlines": 1,
+      "exampleRows": 2,
+      "normal": 2,
+      "tagged": 3
+    },
+    "ornek_senaryo.feature": {
+      "definitions": 2,
+      "outlines": 0,
+      "exampleRows": 0,
+      "normal": 2,
+      "tagged": 0
+    },
+    "para_cekme.feature": {
+      "definitions": 4,
+      "outlines": 0,
+      "exampleRows": 0,
+      "normal": 2,
+      "tagged": 2
+    },
+    "para_yatirma.feature": {
+      "definitions": 3,
+      "outlines": 2,
+      "exampleRows": 4,
+      "normal": 4,
+      "tagged": 1
+    },
+    "transfer.feature": {
+      "definitions": 4,
+      "outlines": 1,
+      "exampleRows": 2,
+      "normal": 2,
+      "tagged": 3
+    }
+  },
+  "steps": {
+    "normal": {
+      "PASSED": 56
+    },
+    "tagged": {
+      "PASSED": 24,
+      "FAILED": 11
+    }
+  },
+  "normalMaven": {
+    "tests": 110,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "taggedMaven": {
+    "tests": 48,
+    "failures": 48,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "feature": "faiz_hesaplama.feature",
+      "scenario": "Aylık faiz hesap türüne göre bakiyeye ve geçmişe yansır",
+      "line": 11,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "faiz_hesaplama.feature",
+      "scenario": "Aylık faiz hesap türüne göre bakiyeye ve geçmişe yansır",
+      "line": 12,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "faiz_hesaplama.feature",
+      "scenario": "Aktif olmayan hesaplara faiz uygulanmaz",
+      "line": 21,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "faiz_hesaplama.feature",
+      "scenario": "Aktif olmayan hesaplara faiz uygulanmaz",
+      "line": 22,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "hesap_durumu.feature",
+      "scenario": "Hesap dondurulup çözüldüğünde bakiye korunur",
+      "line": 4,
+      "steps": {
+        "PASSED": 5
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "hesap_durumu.feature",
+      "scenario": "Kapalı hesap yeniden etkinleştirilemez",
+      "line": 11,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "ornek_senaryo.feature",
+      "scenario": "Geçerli miktarda para yatırma",
+      "line": 7,
+      "steps": {
+        "PASSED": 4
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "ornek_senaryo.feature",
+      "scenario": "Dondurulmuş hesaba para yatırma girişimi",
+      "line": 13,
+      "steps": {
+        "PASSED": 4
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "para_cekme.feature",
+      "scenario": "Aynı gün yapılan çekimler günlük sınıra kadar kabul edilir",
+      "line": 4,
+      "steps": {
+        "PASSED": 5
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "para_cekme.feature",
+      "scenario": "Bakiye yetersizse para çekilemez",
+      "line": 11,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "para_yatirma.feature",
+      "scenario": "Yatırma limitine eşit bir tutar kabul edilir",
+      "line": 11,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "para_yatirma.feature",
+      "scenario": "Yatırma limitine eşit bir tutar kabul edilir",
+      "line": 12,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "para_yatirma.feature",
+      "scenario": "Yatırma limiti bir kuruş aşılınca bakiye korunur",
+      "line": 21,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "para_yatirma.feature",
+      "scenario": "Yatırma limiti bir kuruş aşılınca bakiye korunur",
+      "line": 22,
+      "steps": {
+        "PASSED": 3
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "transfer.feature",
+      "scenario": "Aktif hesaplar arasındaki transfer iki hesaba da yansır",
+      "line": 4,
+      "steps": {
+        "PASSED": 4
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "transfer.feature",
+      "scenario": "Dondurulmuş kaynak hesaptan transfer yapılamaz",
+      "line": 10,
+      "steps": {
+        "PASSED": 4
+      },
+      "group": "normal"
+    },
+    {
+      "feature": "faiz_hesaplama.feature",
+      "scenario": "Yarım kuruş aylık faiz bir kuruşa yuvarlanır",
+      "line": 32,
+      "steps": {
+        "PASSED": 2,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-10"
+    },
+    {
+      "feature": "faiz_hesaplama.feature",
+      "scenario": "Yarım kuruş aylık faiz bir kuruşa yuvarlanır",
+      "line": 33,
+      "steps": {
+        "PASSED": 2,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-10"
+    },
+    {
+      "feature": "hesap_durumu.feature",
+      "scenario": "Dondurulmuş hesap tekrar dondurulamaz",
+      "line": 17,
+      "steps": {
+        "PASSED": 2,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-03"
+    },
+    {
+      "feature": "hesap_durumu.feature",
+      "scenario": "Bir kuruş bakiyesi olan hesap kapatılamaz",
+      "line": 30,
+      "steps": {
+        "PASSED": 2,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-04"
+    },
+    {
+      "feature": "hesap_durumu.feature",
+      "scenario": "Bir kuruş bakiyesi olan hesap kapatılamaz",
+      "line": 31,
+      "steps": {
+        "PASSED": 2,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-04"
+    },
+    {
+      "feature": "para_cekme.feature",
+      "scenario": "Günlük limit yeterliyse bakiyenin tamamı çekilebilir",
+      "line": 17,
+      "steps": {
+        "PASSED": 2,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-05"
+    },
+    {
+      "feature": "para_cekme.feature",
+      "scenario": "Dondurulmuş hesaptan para çekilemez",
+      "line": 23,
+      "steps": {
+        "PASSED": 2,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-07"
+    },
+    {
+      "feature": "para_yatirma.feature",
+      "scenario": "Sıfır lira yatırma isteği reddedilir",
+      "line": 25,
+      "steps": {
+        "PASSED": 2,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-08"
+    },
+    {
+      "feature": "transfer.feature",
+      "scenario": "Müşteri kendine para transfer edemez",
+      "line": 17,
+      "steps": {
+        "PASSED": 2,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-11"
+    },
+    {
+      "feature": "transfer.feature",
+      "scenario": "Aktif olmayan hedef hesaba transfer yapılamaz",
+      "line": 31,
+      "steps": {
+        "PASSED": 3,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-12"
+    },
+    {
+      "feature": "transfer.feature",
+      "scenario": "Aktif olmayan hedef hesaba transfer yapılamaz",
+      "line": 32,
+      "steps": {
+        "PASSED": 3,
+        "FAILED": 1
+      },
+      "group": "hata",
+      "defect": "H-12"
+    }
+  ]
+}

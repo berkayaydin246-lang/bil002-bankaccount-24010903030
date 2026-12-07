@@ -355,7 +355,7 @@ Normal ve `hata` grupları kendi `jacoco.exec` dosyalarına yazdı. `jacoco:merg
 
 Birleşik servis raporunda kapsanmayan dal kalmadı. Normal grubun beş eksik dalı negatif yatırma, geçersiz sayısal çekim, çekimde yetersiz bakiye, yatırma limit aşımı ve PREMIUM günlük çekim limitinin ret dallarıdır. Bu dallar hata etiketli vakalarda çalıştı. Dal kapsamı mevcut karar noktalarını ölçer. H-13 ve H-14, kapsam tam olmasına rağmen gerekli kontrollerin kodda yer almamasından kaynaklanıyor.
 
-Aşama 4’ün birleşik CSV’si ve HTML servis paketi ekran görüntüsü `ae3ab0e` ile kaydedildi. Güncel teslim dosyaları Aşama 5 ölçümünü içerir. [Aşama 4 CSV](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/kapsama/jacoco.csv) · [Aşama 4 ekran görüntüsü](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/img/jacoco-service.png)
+Aşama 4’ün birleşik CSV’si ve HTML servis paketi ekran görüntüsü `ae3ab0e` ile kaydedildi. Güncel teslim dosyaları Aşama 6 ölçümünden üretildi. [Aşama 4 CSV](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/kapsama/jacoco.csv) · [Aşama 4 ekran görüntüsü](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/img/jacoco-service.png)
 
 ### 4. TDD uygulaması
 
@@ -411,11 +411,41 @@ Paketlenmiş uygulama yerelde çalıştırıldı. 1.000 TL açılış bakiyesi o
 | Satır kapsamı | 132/135 (%97,78) | 108/135 (%80,00) | 135/135 (%100) |
 | JVM talimat kapsamı | 671/687 (%97,67) | 553/687 (%80,49) | 687/687 (%100) |
 
-Özetin geçmiş döngüsü ve filtre koşulları servis dal toplamını 48’den 56’ya çıkardı. İki grubun bağımsız JaCoCo dosyaları SHA-256 kontrolünden sonra birleştirildi. Birleşik ölçüme ait CSV ve tarayıcı görüntüsü teslim dizininde. [Güncel JaCoCo CSV](kapsama/jacoco.csv) · [Güncel servis paketi ekran görüntüsü](img/jacoco-service.png)
+Özetin geçmiş döngüsü ve filtre koşulları servis dal toplamını 48’den 56’ya çıkardı. İki grubun bağımsız JaCoCo dosyaları SHA-256 kontrolünden sonra birleştirildi. Aşama 5’e ait CSV ve tarayıcı görüntüsü `63d4c27` commit’inde kayıtlı. [Aşama 5 JaCoCo CSV](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/63d4c2792582ef6f35512cda7b67c427262bfff9/docs/kapsama/jacoco.csv) · [Aşama 5 ekran görüntüsü](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/63d4c2792582ef6f35512cda7b67c427262bfff9/docs/img/jacoco-service.png)
 
 ### 5. BDD senaryoları
 
-Surefire üzerinden çalışan `CucumberRunnerTest`, `src/test/resources/features` dizinindeki örneği Cucumber motoruna yönlendirdi. İki hazır senaryo geçti. İlki yatırma sonrasındaki bakiyeyi ve DEPOSIT kaydını, ikincisi dondurulmuş hesaba yatırma girişiminin reddini ve bakiyenin korunmasını kontrol etti. Cucumber HTML çıktısı `target/cucumber-report.html` konumunda oluştu. Öğrenciye ait yeni senaryo sayısı bu aşamada sıfır.
+Surefire, mevcut `CucumberRunnerTest` ve Cucumber 7.18.1 JUnit Platform motoruyla `src/test/resources/features` altındaki altı dosyayı keşfetti. Ortak iş adımları, mevcut `CucumberSpringConfiguration` bağlamını kullanan `BankAccountDavranisAdimlari` sınıfında. Her yeni senaryo kendi hesaplarını oluşturuyor. İlk müşteri adımı önceki hesabın veya hata durumunun bu senaryoya taşınmadığını doğruluyor. Şablondaki örneğin iki senaryosu da geçti. [Runner](../src/test/java/tr/edu/sakarya/bil002/bdd/CucumberRunnerTest.java) · [Ortak adımlar](../src/test/java/tr/edu/sakarya/bil002/bdd/BankAccountDavranisAdimlari.java)
+
+| Feature | Sınanan iş davranışı | Tanım | Taslak | Örnek satırı | Koşan | Geçti | `@hata` | Gereksinim ve bulgu |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [para_yatirma.feature](../src/test/resources/features/para_yatirma.feature) | İki hesap türünde üst sınıra eşit ve bir kuruş fazla yatırma, sıfır tutarın reddi | 3 | 2 | 4 | 5 | 4 | 1 | R-2.2, R-2.4–R-2.6, G-4 · H-08 |
+| [para_cekme.feature](../src/test/resources/features/para_cekme.feature) | Birikimli günlük sınır, yetersiz bakiye, tam bakiye, dondurulmuş hesaptan çekim | 4 | 0 | 0 | 4 | 2 | 2 | R-3.3–R-3.7, G-4 · H-05, H-07 |
+| [transfer.feature](../src/test/resources/features/transfer.feature) | İki hesabın bakiyesi ve kaydı, dondurulmuş kaynak, aktif olmayan hedefler ve kendine transfer | 4 | 1 | 2 | 5 | 2 | 3 | R-4.3–R-4.7, G-4, G-5 · H-11, H-12 |
+| [hesap_durumu.feature](../src/test/resources/features/hesap_durumu.feature) | Dondurma ve çözme, kapalı hesabı açma girişimi, tekrar dondurma ve bakiyeli hesabı kapatma | 4 | 1 | 2 | 5 | 2 | 3 | R-5.1–R-5.2, R-6.1–R-6.2, R-7.2, G-4 · H-03, H-04 |
+| [faiz_hesaplama.feature](../src/test/resources/features/faiz_hesaplama.feature) | İki faiz oranı, FROZEN/CLOSED hesabın reddi ve yarım kuruş yuvarlama | 3 | 3 | 6 | 6 | 4 | 2 | R-8.1–R-8.5, G-4 · H-10 |
+| [ornek_senaryo.feature](../src/test/resources/features/ornek_senaryo.feature) | Geçerli yatırma ve dondurulmuş hesaba yatırma girişimi | 2 | 0 | 0 | 2 | 2 | 0 | R-2.3, R-2.5–R-2.6 |
+| **Toplam** | | **20** | **7** | **14** | **27** | **16** | **11** | **8 mevcut hata** |
+
+Beş yeni dosya 18 senaryo tanımı içeriyor. Bunların yedisi `Senaryo taslağı`, `Örnekler` tablolarında toplam 14 veri satırı var. On bir tekil tanımla birlikte **25 yeni çalıştırma** oluştu. Yeni vakaların 10’u kabul, 15’i ret davranışını sınadı. `@hata` yalnızca ilgili senaryo veya taslağa verildi. Aynı taslak altındaki tüm örnekler aynı bulguyu sınar.
+
+| Yerel Maven koşusu | Cucumber | JUnit ve toplam |
+| --- | --- | --- |
+| `mvn test -Dtest=CucumberRunnerTest` | 27 koştu. 16 geçti, 11 bilinen hatada başarısız. | Runner koşusu |
+| `mvn test -DexcludedGroups=hata` | 16/16 geçti. Etiketli senaryo çalışmadı. 56 adım geçti. | 94 diğer çalışma dahil 110/110 geçti. |
+| `mvn test -Dgroups=hata` | Yalnız 11 etiketli senaryo koştu ve beklenen assertion’larda başarısız oldu. 24 adım geçti, 11 adım başarısız oldu. | 37 hata etiketli JUnit ile birlikte 48 assertion başarısızlığı. |
+
+Cucumber HTML olayları ve Surefire XML karşılaştırıldı. İki filtre grubu çakışmadı ve birleşimleri 27 senaryonun tamamını kapsadı. Tanımsız, belirsiz, bekleyen ve atlanan adım sayıları sıfır. Sekiz mevcut hata yeniden doğrulandı. Yerel HTML raporları `target/asama-6/final/normal/cucumber-report.html` ve `target/asama-6/final/hata/cucumber-report.html` konumlarında. İki rapordan çıkarılan senaryo kimliği, örnek satırı ve sonuç kanıtı `target/asama-6/final/cucumber-sonuclar.json` dosyasında. [Repoda saklanan senaryo ve adım sonuçları](test-kanitlari/bdd-sonuclari.json)
+
+#### 5.1 Aşama 6 JaCoCo ölçümü
+
+| Service paketi | Normal grup | Hata grubu | Birleşik |
+| --- | ---: | ---: | ---: |
+| Dal kapsamı | 53/56 (%94,64) | 34/56 (%60,71) | 56/56 (%100) |
+| Satır kapsamı | 134/135 (%99,26) | 108/135 (%80,00) | 135/135 (%100) |
+| JVM talimat kapsamı | 682/687 (%99,27) | 553/687 (%80,49) | 687/687 (%100) |
+
+Normal gruba yatırma limiti aşımı ve yetersiz çekim bakiyesi yolları eklendi. Bağımsız yürütme dosyaları birleştirildi ve her girdinin SHA-256 değeri korundu. Birleşik kapsam hâlâ 56/56. Teslim CSV’si yeni birleşik rapordan, ekran görüntüsü onun HTML servis paketi sayfasından yeniden kaydedildi. Her iki dosyanın SHA-256 değeri Aşama 5 teslimiyle aynı. [JaCoCo CSV](kapsama/jacoco.csv) · [JaCoCo ekran görüntüsü](img/jacoco-service.png)
 
 ### 6. Entegrasyon ve API testleri
 
@@ -466,7 +496,9 @@ Surefire XML’leri kaynak metotları, parametre sırası, `@Tag("hata")` ve rap
 
 Normal grubun 90 geçişi 80 kara kutu çalıştırması, 5 beyaz kutu testi, 2 doğrulama içeren örnek Cucumber senaryosu ve 3 boş entegrasyon şablonu içerir. Anlamlı doğrulama yapan çalıştırma sayısı 87’dir. EP-47 tek tasarım kimliği olarak sayılır ve bir beyaz kutu JUnit metodu tarafından çalıştırılır. Bölüm 2 ile Bölüm 3 aynı çalıştırmaya atıf yapar.
 
-Aşama 1–4 commit’leri `076eb0c`, `47ddd3b` ve `ae3ab0e` sırasıyla `origin/main` dalına gönderildi. `ae3ab0e` üzerindeki GitHub Actions koşusu başarıyla tamamlandı. Aşama 5’in üç commit’i yerel kaldı. [GitHub Actions sonucu](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47861504410)
+Aşama 1–4 commit’leri `076eb0c`, `47ddd3b` ve `ae3ab0e` sırasıyla `origin/main` dalına gönderildi. `ae3ab0e` üzerindeki GitHub Actions koşusu başarıyla tamamlandı. Daha sonra TDD commit’leri `46073e1`, `eaf69fb`, `febc5ff` ve dokümantasyon commit’i `63d4c27` aynı dala gönderildi. [Aşama 1–4 CI](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47861504410) · [TDD CI](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47866590831)
+
+Aşama 6’da mevcut CI’ın normal ve hata filtresi komutları yerelde kullanıldı. Bölüm 5’te iki grubun Cucumber ve JUnit sonuçları yer alır. Checkstyle 0 ihlal bildirdi. GitHub Actions sonucu yayımlanmış `63d4c27` commit’ine, Aşama 6 kanıtları yerel değişikliklere ait.
 
 ### 9. Bulunan hatalar
 
@@ -517,9 +549,22 @@ EP-46’da PREMIUM transferi gerçekleşti. Sonraki tam günlük limitteki çeki
 
 H-14’te çakışma adayı iki aynı tohumla kontrollü olarak üretildi. Her iki hesap gerçek Spring servis vekilinden, `createAccount` metodundan ve JPA kaydından geçti. Ardından repository, iki farklı birincil kimlik için aynı hesap numarasını taşıyan iki kalıcı satırı döndürdü. Böylece servis çağrısında aynı adayın kabulü ve H2’nin iki satırı saklaması aynı testte ayrı ayrı gözlendi. Deney, varsayılan rastgele üretimdeki çakışma sıklığını ölçmedi.
 
+#### 9.3 Aşama 6 Cucumber kanıtları
+
+| Mevcut bulgu | Senaryo | Gözlenen davranış |
+| --- | --- | --- |
+| H-03 | [Dondurulmuş hesap tekrar dondurulamaz](../src/test/resources/features/hesap_durumu.feature#L17) | İkinci dondurma reddedilmedi. |
+| H-04 | [Bir kuruş bakiyesi olan hesap kapatılamaz](../src/test/resources/features/hesap_durumu.feature#L23) | ACTIVE ve FROZEN durumlarındaki 0,01 TL bakiyeli hesaplar CLOSED oldu. |
+| H-05 | [Günlük limit yeterliyse bakiyenin tamamı çekilebilir](../src/test/resources/features/para_cekme.feature#L17) | 1.000 TL’lik tam çekim yetersiz bakiye istisnası verdi, bakiye 1.000 TL kaldı. |
+| H-07 | [Dondurulmuş hesaptan para çekilemez](../src/test/resources/features/para_cekme.feature#L23) | 100 TL çekim kabul edildi, bakiye 900 TL oldu ve başarılı kayıt yazıldı. |
+| H-08 | [Sıfır lira yatırma isteği reddedilir](../src/test/resources/features/para_yatirma.feature#L25) | Sıfır tutar kabul edildi ve bir başarılı kayıt oluştu. |
+| H-10 | [Yarım kuruş aylık faiz bir kuruşa yuvarlanır](../src/test/resources/features/faiz_hesaplama.feature#L25) | STANDARD ve PREMIUM örneklerinde beklenen 0,01 TL yerine 0 TL faiz kaydedildi. |
+| H-11 | [Müşteri kendine para transfer edemez](../src/test/resources/features/transfer.feature#L17) | Aynı hesaba transfer kabul edildi ve aynı hesabın geçmişine iki başarılı kayıt yazıldı. |
+| H-12 | [Aktif olmayan hedef hesaba transfer yapılamaz](../src/test/resources/features/transfer.feature#L23) | FROZEN ve CLOSED hedefler transfer aldı. İki örnekte de gönderenin bakiyesi 900 TL’ye düştü, alıcının bakiyesi 100 TL arttı. |
+
 ### 10. Sonuç ve değerlendirme
 
-107 kara kutu vakası, 7 beyaz kutu testi ve 6 hesap özeti testi çalışıyor. 14 mevcut uygulama hatası doğrulandı. Aşama 5’te hesap özeti yerel HTTP üzerinden de doğrulandı. Son birleşik servis dal kapsamı 56/56. Kapsam ölçümü kalan test aşamalarından sonra yeniden alınacak.
+107 kara kutu vakası, 7 beyaz kutu testi, 6 hesap özeti testi ve 27 Cucumber senaryosu çalışıyor. Cucumber senaryolarının 25’i Aşama 6’da eklendi ve sekiz mevcut hatayı yeniden gösterdi. Doğrulanmış toplam bulgu sayısı 14. Aşama 5’te hesap özeti yerel HTTP üzerinden de doğrulandı. Birleşik servis dal kapsamı 56/56. Son ölçüm kalan entegrasyon ve teslim kontrollerinden sonra yeniden alınacak.
 
 ## Kısım 2 — Selenium ve Cucumber ile web otomasyonu
 
