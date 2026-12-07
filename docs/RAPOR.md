@@ -513,6 +513,38 @@ Normal beklentileri karşılayan 4xx yanıtları geçen istekler arasındadır. 
 
 JaCoCo iki bağımsız yürütme oturumundan birleşik rapor üretti ve her girdi dosyasının SHA-256 değeri korundu. CSV ve ekran görüntüsü güncel birleşik rapordan alındı. Birleşik ölçüm Aşama 6 ile aynı. [JaCoCo CSV](kapsama/jacoco.csv) · [JaCoCo ekran görüntüsü](img/jacoco-service.png)
 
+#### 6.5 Canlı servis kabul ve keşif testi
+
+PDF §5.9, Canlı Servis Rehberi (s. 23–25), Gereksinimler ve API Referansı temel alındı. Koşum 7 Aralık 2026’da 21:27:08–21:33:24 TSİ arasında öğrenciye ayrılan HTTPS servis örneğinde yapıldı. Özgün koleksiyon Newman 6.2.3 ile, ek kabul vakaları Node.js 24.14.0 HTTPS istemcisiyle çalıştırıldı.
+
+| Canlı koşum | HTTP yanıtı | Geçen / başarısız istek | Geçen / başarısız assertion |
+| --- | ---: | ---: | ---: |
+| İlk erişim ve ek grup öncesindeki erişim kontrolü | 2 | 2 / 0 | 4 / 0 |
+| Postman, PM-01–PM-74 | 74 | 57 / 17 | 123 / 25 |
+| Ek kabul, CK-01–CK-16 | 86 | 67 / 19 | 169 / 24 |
+| **Toplam** | **162** | **126 / 36** | **296 / 49** |
+
+İki erişim kontrolü de HTTP 200 ve JSON dizi döndürdü. İlk ek kabul denemesi bağlantı kurulurken zaman aşımına uğradı. HTTP yanıtı ve assertion üretmeyen bu denemeyle birlikte toplam **163 bağlantı veya istek denemesi** kaydedildi. Ek grup yeni HTTPS bağlantısıyla yeniden başlatıldı ve tamamlanmış 74 Postman isteği tekrarlanmadı. Zaman aşımı erişim olayı olarak kaydedildi. Tamamlanan Postman ve ek kabul gruplarında ağ veya script hatası yoktu.
+
+Postman, §6.1’deki **12 belgelenmiş uç noktanın** tamamına ulaştı ve PM-01–PM-74 çalıştı. Başarılı hesap açma isteklerinin 201 beklentisi korundu. `runSummary=false` ayarı ve klasör filtresiyle TDD özet bölümünden **0 HTTP isteği** gönderildi. Canlı HTTP kodları 200 × 102, 201 × 38, 400 × 5, 404 × 4, 409 × 6 ve 422 × 7 idi. Beklenen 4xx yanıtları ilgili isteklerin başarılı sonuçlarına dahil edildi.
+
+| Ek vaka | Kapsadığı gereksinim ve davranış |
+| --- | --- |
+| CK-01–CK-02 | R-1.2–R-1.3, R-1.5–R-1.7, R-9.4, G-3 ve §7. Varsayılan bakiye, hesap numarası biçimi, açılış geçmişi, küçük harfli tür ve bozuk JSON |
+| CK-03–CK-04 | R-2.4–R-2.7, G-4 ve §3, §6. STANDARD 10.000 TL ve PREMIUM 50.000 TL yatırma sınırları, bir kuruş üzeri, bakiye ve geçmiş |
+| CK-05–CK-08 | R-3.2, R-3.4–R-3.8, G-4, G-6 ve §3, §6. Tam bakiye çekimi, aynı güne ait 5.000 ve 20.000 TL kümülatif limitler, sıfır çekim ve FAILED kayıt |
+| CK-09–CK-11 | R-5.1–R-5.2, R-6.1, R-7.1–R-7.4, R-9.4 ve §4.2, §6. Dondurulmuş hesapta geçmiş ve kapatma, kapalı hesabın son durum olması |
+| CK-12–CK-14 | R-4.3, R-4.8, R-3.5, G-4–G-5 ve §4.3. Kapalı hedef ve dondurulmuş kaynak, iki hesapta işlem sonrası sorgu, transferin çekim limitine dahil edilmemesi |
+| CK-15–CK-16 | R-8.2–R-8.5, R-2.1, R-3.1 ve §7. PREMIUM faiz ve işlem kaydı, olmayan hesaba yatırma ve çekme |
+
+Ek kabulde 16 vakanın 7’si tüm assertion’ları geçti. Kalan 9 vaka bilinen kusurları gösterdi. Hesap gerektiren akışlar kendi hesabını açtı. Bulunamayan hesap vakası, o anda listede bulunmadığı doğrulanan bir numara kullandı. CK-06’da STANDARD hesabın toplam 5.000 TL çekimi gerçekleşti, 5.000,01 TL’ye çıkacak deneme reddedildi ve FAILED kayıt eksik kaldı. CK-07’de PREMIUM hesabın toplamı 20.000 TL’ye çıkaran çekimi 422 ile reddedildi. CK-13’te dondurulmuş kaynak hesaptan transfer 409 ile reddedildi, iki bakiye ve geçmiş korundu. CK-14’te 6.000 TL transferden sonra aynı gün 5.000 TL STANDARD çekimi kabul edildi.
+
+Canlı Postman ortamı örneğinden çalışma esnasında oluşturuldu. `canli-erisim.ps1` token’ı gizli istemden alır ve Git’in yok saydığı `target/asama-8/private/` altında Windows kullanıcı hesabına bağlı olarak şifreler. `canli-calistir.ps1` bu değeri yalnız Node alt sürecine geçirir. Her istek için öğrenci örneğinin yol ön eki ve belgelenmiş metot/yol doğrulandı. Newman raporlayıcıları kapalıydı. Canlı istekler tek akışta ve istekler arasında 650 ms beklemeyle gönderildi. Paylaşılabilir JSON, gerçek token ve hesap numaraları açısından tarandı. Kanıtta test kimlikleri, metot ve yol şablonları, HTTP durumları, assertion sonuçları ve ilgili bakiye ile geçmiş değerleri yer alır. [Yerel erişim kurulumu](postman/canli-erisim.ps1) · [Canlı çalıştırıcı](postman/canli-calistir.ps1) · [Ek vakalar](postman/canli-ek-vakalar.cjs) · [Maskelenmiş canlı kanıt](test-kanitlari/postman-canli-sonuclari.json)
+
+7 Aralık 2026’daki yerel provada Newman 6.2.3, 74 isteğin tamamıyla 12 özgün uç noktaya ulaştı. 57 istek tüm assertion’ları geçti ve 17 istek bilinen kusurları gösterdi (123 geçti, 25 başarısız assertion). Sonuçlar PM-01–PM-74 için Aşama 7 kanıtıyla eşleşti. Özet klasöründen HTTP isteği çıkmadı. Ek 16 vaka 86 HTTP yanıtı aldı (67 geçen, 19 başarısız istek ve 169 geçen, 24 başarısız assertion). Ek başarısızlıklar H-04, H-05, H-06, H-09, H-10 ve H-12’nin yerel davranışlarını gösterdi. Her iki grupta ağ veya script hatası görülmedi. Prova kanıtı `target/asama-8/prova.json` altında tutuldu.
+
+Canlı ve yerel koşumda karşılaştırılan 160 test isteğinin HTTP kodları, assertion sonuçları ve maskelenmiş gözlemleri aynıydı. H-01–H-12 canlıda yeniden doğrulandı. Yalnız canlı ortama özgü yeni bulgu görülmedi. G-6’nın gün değişimi ve R-1.5’in kontrollü çakışması, API üzerinden deterministik olarak doğrulanamadı. Transferin normal ve reddedilen yollarında iki hesabın bakiyesi ile geçmişi sorgulandı. G-5 için ikinci kayıt sırasında hata enjeksiyonu yalnız yerel beyaz kutu koşusunda uygulanabildi.
+
 ### 7. Performans testi sonuçları
 
 Bu aşamada yalnızca JMeter kurulumu ve sürümü doğrulandı.
@@ -556,6 +588,8 @@ Normal grubun 90 geçişi 80 kara kutu çalıştırması, 5 beyaz kutu testi, 2 
 Aşama 1–4 commit’leri `076eb0c`, `47ddd3b` ve `ae3ab0e` sırasıyla `origin/main` dalına gönderildi. `ae3ab0e` üzerindeki GitHub Actions koşusu başarıyla tamamlandı. Daha sonra TDD commit’leri `46073e1`, `eaf69fb`, `febc5ff` ve dokümantasyon commit’i `63d4c27` aynı dala gönderildi. [Aşama 1–4 CI](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47861504410) · [TDD CI](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47866590831)
 
 Aşama 6’da CI’ın normal ve hata filtresi komutları yerelde kullanıldı. Bölüm 5’te iki grubun Cucumber ve JUnit sonuçları yer alır. BDD test commit’i `66c8236` ve kanıt commit’i `cac14ad` `origin/main` dalına gönderildi. `cac14ad` için yayımlanan GitHub Actions koşusu başarıyla tamamlandı. Aşama 7’nin Maven ve Newman sonuçları Bölüm 6’daki yerel koşulara ait. [BDD CI sonucu](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47873093051)
+
+Aşama 7’de `1f34225` (MockMvc), `9672d3c` (Postman ve yerel kanıt) ve `252cf8e` (rapor) `origin/main` dalına gönderildi. GitHub Actions koşusunda Checkstyle, normal testler, hata grubu özeti ve JaCoCo raporu adımları tamamlandı. [Aşama 7 CI sonucu](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47877940766)
 
 ### 9. Bulunan hatalar
 
@@ -636,9 +670,30 @@ H-14’te çakışma adayı iki aynı tohumla kontrollü olarak üretildi. Her i
 
 Bu koşularda yeni hata kaydı açılmadı. Diğer H-01–H-14 kayıtları önceki kanıtlarıyla korunur. [İstek bazında beklenen ve gerçek Newman sonuçları](test-kanitlari/postman-yerel-sonuclari.json)
 
+#### 9.5 Yerel ve canlı hata karşılaştırması
+
+Canlı uygulama sapmaları ilgili istek kimlikleriyle eşleştirildi. Gereksinim kodları ve adım adım yeniden üretme için Bölüm 9’daki H-01–H-14 tablosu geçerlidir. [Maskelenmiş canlı koşum](test-kanitlari/postman-canli-sonuclari.json)
+
+| Hata | Gereksinimin beklediği davranış | Canlı test | Canlı doğrulama |
+| --- | --- | --- | --- |
+| H-01 | Negatif başlangıç bakiyesi 400 döndürmeli. | PM-07 | Yeniden doğrulandı. 201 ile −0,01 TL bakiyeli hesap açıldı. |
+| H-02 | Olmayan hesap sorgusu 404 ve JSON hata gövdesi döndürmeli. | PM-05 | Yeniden doğrulandı. 200 ile boş gövde döndü. |
+| H-03 | Tekrar dondurma 409 döndürmeli. | PM-53 | Yeniden doğrulandı. İstek 200 ile kabul edildi. |
+| H-04 | Bakiyeli hesap kapatılmamalı, 409 ve başlangıç durumu korunmalı. | PM-55–PM-56, CK-10.3–CK-10.4 | Yeniden doğrulandı. 0,01 TL bakiyeli ACTIVE ve FROZEN hesaplar 200 ile CLOSED oldu. |
+| H-05 | Limit içindeki tam bakiye çekimi kabul edilmeli, bakiye sıfırlanmalı. | CK-05.2–CK-05.4 | Yeniden doğrulandı. 1.000 TL çekim 422 ile reddedildi, bakiye 1.000 TL kaldı ve geçmiş boştu. |
+| H-06 | PREMIUM hesapta aynı gün toplam 20.000 TL çekim kabul edilmeli. | CK-07.2–CK-07.7 | Yeniden doğrulandı. 8.000 TL çekim kabul edildi, sonraki 12.000 TL çekim 422 ile reddedildi. Bakiye 22.000 TL kaldı. |
+| H-07 | Dondurulmuş hesaptan çekim 409 ile reddedilmeli, bakiye değişmemeli. | PM-26–PM-27 | Yeniden doğrulandı. 200 döndü ve FROZEN hesabın bakiyesi 1.000 TL’den 900 TL’ye düştü. |
+| H-08 | Sıfır yatırma 400 döndürmeli ve SUCCESS kaydı oluşturmamalı. | PM-15–PM-16 | Yeniden doğrulandı. 200 ve 0 TL tutarlı SUCCESS yatırma kaydı oluştu. |
+| H-09 | Mevcut hesapta reddedilen sayısal deneme FAILED kaydı üretmeli. | PM-21–PM-23, CK-03–CK-04, CK-06–CK-08 | Yeniden doğrulandı. Limit aşımı yatırma ve çekim, yetersiz bakiye çekimi ve sıfır çekim reddedildi. Bakiyeler korundu, ilgili FAILED kayıtları oluşmadı. |
+| H-10 | Faiz kuruşa yuvarlanmalı ve kayda yazılmalı. | PM-65–PM-66, CK-15.2–CK-15.3 | Yeniden doğrulandı. Yarım kuruş 0 TL olarak kaydedildi. PREMIUM 1.000 TL için 4,17 TL yerine 4,00 TL faiz uygulandı. |
+| H-11 | Aynı hesaba transfer 400 dönmeli ve SUCCESS kaydı oluşmamalı. | PM-42–PM-43 | Yeniden doğrulandı. 200 döndü ve iki SUCCESS transfer kaydı oluştu. |
+| H-12 | FROZEN veya CLOSED hedefe transfer 409 dönmeli, iki bakiye korunmalı. | PM-38–PM-40, CK-12.4–CK-12.8 | Yeniden doğrulandı. İki transfer de 200 döndürdü ve kaynak bakiyesi 1.000 → 900 TL oldu. FROZEN hedef 500 → 600 TL, CLOSED hedef 0 → 100 TL oldu. |
+| H-13 | Önceki günün çekimi bugünkü limite dahil edilmemeli. | EP-47’nin veri hazırlığı yerel H2 gerektirir. | Canlı API üzerinden doğrulanamadı. Belgelenen API, işlem tarihini ve sunucu saatini ayarlamaya izin vermiyor. |
+| H-14 | İki ayrı hesap aynı numarayı alamamalı. | Yerel servis ve H2 kontrollü çakışma testi. | Canlı API üzerinden doğrulanamadı. Belgelenen API, hesap numarası adayını seçmeye izin vermiyor. |
+
 ### 10. Sonuç ve değerlendirme
 
-107 kara kutu vakası, 7 beyaz kutu testi, 27 Cucumber çalıştırması ve 6 hesap özeti testi dahil 37 MockMvc entegrasyon çalıştırması doğrulandı. Entegrasyon ve yerel Newman koşuları 13 uç noktayı ve 10 mevcut hatayı yeniden sınadı. Doğrulanmış toplam bulgu sayısı 14. Birleşik servis dal kapsamı 56/56. Canlı kabul, performans ve son teslim kontrolleri daha sonra yürütülecek.
+107 kara kutu vakası, 7 beyaz kutu testi, 27 Cucumber çalıştırması ve 6 hesap özeti testi dahil 37 MockMvc entegrasyon çalıştırması doğrulandı. Birleşik servis dal kapsamı 56/56. Canlı kabulde 12 özgün uç nokta ve 12 mevcut hata yeniden doğrulandı. Toplam 14 benzersiz bulgu belgelendi. Performans ve son teslim kontrolleri sonraki aşamalarda yürütülecek.
 
 ## Kısım 2 — Selenium ve Cucumber ile web otomasyonu
 

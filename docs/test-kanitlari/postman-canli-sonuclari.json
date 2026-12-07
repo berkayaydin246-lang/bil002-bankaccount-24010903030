@@ -1,0 +1,4736 @@
+{
+  "mode": "canli",
+  "startedAt": "2026-12-07T18:27:08.576Z",
+  "sequentialDelayMs": 650,
+  "probe": [
+    {
+      "endpoint": "GET /api/accounts",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "assertions": [
+        {
+          "check": "HTTP 200",
+          "passed": true
+        },
+        {
+          "check": "JSON account list",
+          "passed": true
+        }
+      ],
+      "observation": {
+        "shape": "array",
+        "entries": 0
+      },
+      "contentTypeJson": true
+    },
+    {
+      "endpoint": "GET /api/accounts",
+      "expectedHttp": 200,
+      "actualHttp": 200,
+      "assertions": [
+        {
+          "check": "HTTP 200",
+          "passed": true
+        },
+        {
+          "check": "JSON account list",
+          "passed": true
+        }
+      ],
+      "observation": {
+        "shape": "array",
+        "entries": 21
+      },
+      "contentTypeJson": true
+    }
+  ],
+  "postman": {
+    "tool": "Newman",
+    "version": "6.2.3",
+    "collectionSha256Lf": "cdf0034fd46025eaba4d41d833651fa70c116b05e3192f7934195126d90724e3",
+    "eligibleItems": 74,
+    "summaryRequests": 0,
+    "skipped": [],
+    "coveredEndpoints": [
+      "POST /api/accounts",
+      "GET /api/accounts/{no}",
+      "GET /api/accounts",
+      "POST /api/accounts/{no}/deposit",
+      "GET /api/accounts/{no}/transactions",
+      "POST /api/accounts/{no}/withdraw",
+      "POST /api/accounts/{no}/freeze",
+      "POST /api/transactions/transfer",
+      "POST /api/accounts/{no}/unfreeze",
+      "POST /api/accounts/{no}/close",
+      "POST /api/accounts/{no}/interest",
+      "GET /api/transactions/{no}"
+    ],
+    "interrupted": null,
+    "scriptErrors": 0,
+    "counts": {
+      "attempts": 74,
+      "responses": 74,
+      "passedRequests": 57,
+      "failedRequests": 17,
+      "uncheckedResponses": 0,
+      "transportErrors": 0,
+      "assertions": 148,
+      "passedAssertions": 123,
+      "failedAssertions": 25
+    },
+    "rows": [
+      {
+        "id": "PM-01",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000.5,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-02",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000.5,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-03",
+        "endpoint": "GET /api/accounts",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 1
+        }
+      },
+      {
+        "id": "PM-04",
+        "endpoint": "GET /api/accounts",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 1
+        }
+      },
+      {
+        "id": "PM-05",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 404,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 404",
+            "passed": false
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": false,
+        "observation": {
+          "shape": "empty"
+        }
+      },
+      {
+        "id": "PM-06",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 400,
+        "actualHttp": 400,
+        "assertions": [
+          {
+            "check": "HTTP 400",
+            "passed": true
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "json_error",
+          "status": 400,
+          "errorPathKind": "api_path"
+        }
+      },
+      {
+        "id": "PM-07",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 400,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 400",
+            "passed": false
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": -0.01,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-08",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-09",
+        "endpoint": "POST /api/accounts/{no}/deposit",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1500.25,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-10",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "DEPOSIT",
+              "status": "SUCCESS",
+              "amount": 500.25,
+              "balanceAfter": 1500.25
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-11",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-12",
+        "endpoint": "POST /api/accounts/{no}/deposit",
+        "expectedHttp": 400,
+        "actualHttp": 400,
+        "assertions": [
+          {
+            "check": "HTTP 400",
+            "passed": true
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "json_error",
+          "status": 400,
+          "errorPathKind": "api_path"
+        }
+      },
+      {
+        "id": "PM-13",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-14",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-15",
+        "endpoint": "POST /api/accounts/{no}/deposit",
+        "expectedHttp": 400,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 400",
+            "passed": false
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-16",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "DEPOSIT",
+              "status": "SUCCESS",
+              "amount": 0,
+              "balanceAfter": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-17",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-18",
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 799.75,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-19",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "WITHDRAWAL",
+              "status": "SUCCESS",
+              "amount": 200.25,
+              "balanceAfter": 799.75
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-20",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-21",
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 422,
+        "actualHttp": 422,
+        "assertions": [
+          {
+            "check": "HTTP 422",
+            "passed": true
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "json_error",
+          "status": 422,
+          "errorPathKind": "api_path"
+        }
+      },
+      {
+        "id": "PM-22",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-23",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        }
+      },
+      {
+        "id": "PM-24",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-25",
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-26",
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 409,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": false
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 900,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-27",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 900,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-28",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-29",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 500,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-30",
+        "endpoint": "POST /api/transactions/transfer",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "transfer",
+          "amount": 250.25
+        }
+      },
+      {
+        "id": "PM-31",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 749.75,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-32",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 750.25,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-33",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "TRANSFER",
+              "status": "SUCCESS",
+              "amount": 250.25,
+              "balanceAfter": 749.75
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-34",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "TRANSFER",
+              "status": "SUCCESS",
+              "amount": 250.25,
+              "balanceAfter": 750.25
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-35",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-36",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 500,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-37",
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 500,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-38",
+        "endpoint": "POST /api/transactions/transfer",
+        "expectedHttp": 409,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": false
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "transfer",
+          "amount": 100
+        }
+      },
+      {
+        "id": "PM-39",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 900,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-40",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 600,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-41",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-42",
+        "endpoint": "POST /api/transactions/transfer",
+        "expectedHttp": 400,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 400",
+            "passed": false
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "transfer",
+          "amount": 100
+        }
+      },
+      {
+        "id": "PM-43",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 2,
+          "transactions": [
+            {
+              "type": "TRANSFER",
+              "status": "SUCCESS",
+              "amount": 100,
+              "balanceAfter": 1000
+            },
+            {
+              "type": "TRANSFER",
+              "status": "SUCCESS",
+              "amount": 100,
+              "balanceAfter": 900
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-44",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-45",
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-46",
+        "endpoint": "POST /api/accounts/{no}/unfreeze",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-47",
+        "endpoint": "POST /api/accounts/{no}/close",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-48",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-49",
+        "endpoint": "POST /api/accounts/{no}/unfreeze",
+        "expectedHttp": 409,
+        "actualHttp": 409,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": true
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "json_error",
+          "status": 409,
+          "errorPathKind": "api_path"
+        }
+      },
+      {
+        "id": "PM-50",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-51",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-52",
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-53",
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 409,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": false
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-54",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 0.01,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-55",
+        "endpoint": "POST /api/accounts/{no}/close",
+        "expectedHttp": 409,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": false
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 0.01,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-56",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 0.01,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-57",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1200,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-58",
+        "endpoint": "POST /api/accounts/{no}/interest",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1203,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-59",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "INTEREST",
+              "status": "SUCCESS",
+              "amount": 3,
+              "balanceAfter": 1203
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-60",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1200,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-61",
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1200,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-62",
+        "endpoint": "POST /api/accounts/{no}/interest",
+        "expectedHttp": 409,
+        "actualHttp": 409,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": true
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "json_error",
+          "status": 409,
+          "errorPathKind": "api_path"
+        }
+      },
+      {
+        "id": "PM-63",
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1200,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-64",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 2,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-65",
+        "endpoint": "POST /api/accounts/{no}/interest",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 2,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-66",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": false
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "INTEREST",
+              "status": "SUCCESS",
+              "amount": 0,
+              "balanceAfter": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-67",
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-68",
+        "endpoint": "POST /api/accounts/{no}/deposit",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-69",
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "account",
+          "balance": 1050,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        }
+      },
+      {
+        "id": "PM-70",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 2,
+          "transactions": [
+            {
+              "type": "WITHDRAWAL",
+              "status": "SUCCESS",
+              "amount": 50,
+              "balanceAfter": 1050
+            },
+            {
+              "type": "DEPOSIT",
+              "status": "SUCCESS",
+              "amount": 100,
+              "balanceAfter": 1100
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-71",
+        "endpoint": "GET /api/transactions/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 2,
+          "transactions": [
+            {
+              "type": "WITHDRAWAL",
+              "status": "SUCCESS",
+              "amount": 50,
+              "balanceAfter": 1050
+            },
+            {
+              "type": "DEPOSIT",
+              "status": "SUCCESS",
+              "amount": 100,
+              "balanceAfter": 1100
+            }
+          ]
+        }
+      },
+      {
+        "id": "PM-72",
+        "endpoint": "GET /api/accounts",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "JSON yanıt sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "array",
+          "entries": 21
+        }
+      },
+      {
+        "id": "PM-73",
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 404,
+        "actualHttp": 404,
+        "assertions": [
+          {
+            "check": "HTTP 404",
+            "passed": true
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "json_error",
+          "status": 404,
+          "errorPathKind": "api_path"
+        }
+      },
+      {
+        "id": "PM-74",
+        "endpoint": "GET /api/transactions/{no}",
+        "expectedHttp": 404,
+        "actualHttp": 404,
+        "assertions": [
+          {
+            "check": "HTTP 404",
+            "passed": true
+          },
+          {
+            "check": "JSON hata sözleşmesi",
+            "passed": true
+          }
+        ],
+        "contentTypeJson": true,
+        "observation": {
+          "shape": "json_error",
+          "status": 404,
+          "errorPathKind": "api_path"
+        }
+      }
+    ]
+  },
+  "finishedAt": "2026-12-07T18:33:24.961Z",
+  "previousAcceptanceAttempt": {
+    "tool": "Node.js HTTP client",
+    "version": "v24.14.0",
+    "plannedCases": 16,
+    "interrupted": "acceptance_transport_or_access_error",
+    "blocked": [],
+    "rows": [
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": null,
+        "assertions": [],
+        "observation": {
+          "shape": "empty"
+        },
+        "contentTypeJson": false,
+        "transportError": "UND_ERR_CONNECT_TIMEOUT",
+        "id": "CK-01.1",
+        "requirements": [
+          "R-1.3",
+          "R-1.5",
+          "R-1.6",
+          "R-1.7",
+          "R-9.4"
+        ]
+      }
+    ],
+    "counts": {
+      "attempts": 1,
+      "responses": 0,
+      "passedRequests": 0,
+      "failedRequests": 0,
+      "uncheckedResponses": 0,
+      "transportErrors": 1,
+      "assertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0
+    }
+  },
+  "initialAttemptFinishedAt": "2026-12-07T18:29:04.705Z",
+  "acceptanceResumedAt": "2026-12-07T18:30:36.016Z",
+  "acceptance": {
+    "tool": "Node.js HTTP client",
+    "version": "v24.14.0",
+    "plannedCases": 16,
+    "interrupted": null,
+    "blocked": [],
+    "rows": [
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-01.1",
+        "requirements": [
+          "R-1.3",
+          "R-1.5",
+          "R-1.6",
+          "R-1.7",
+          "R-9.4"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-01.2",
+        "requirements": [
+          "R-1.3",
+          "R-1.5",
+          "R-1.6",
+          "R-1.7",
+          "R-9.4"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        },
+        "contentTypeJson": true,
+        "id": "CK-01.3",
+        "requirements": [
+          "R-1.3",
+          "R-1.5",
+          "R-1.6",
+          "R-1.7",
+          "R-9.4"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 400,
+        "actualHttp": 400,
+        "assertions": [
+          {
+            "check": "HTTP 400",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 400,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-02.1",
+        "requirements": [
+          "R-1.2",
+          "G-3",
+          "§7"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 400,
+        "actualHttp": 400,
+        "assertions": [
+          {
+            "check": "HTTP 400",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 400,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-02.2",
+        "requirements": [
+          "R-1.2",
+          "G-3",
+          "§7"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-03.1",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/deposit",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 11000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-03.2",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/deposit",
+        "expectedHttp": 422,
+        "actualHttp": 422,
+        "assertions": [
+          {
+            "check": "HTTP 422",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 422,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-03.3",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 11000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-03.4",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "DEPOSIT",
+              "status": "SUCCESS",
+              "amount": 10000,
+              "balanceAfter": 11000
+            }
+          ]
+        },
+        "contentTypeJson": true,
+        "id": "CK-03.5",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-04.1",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/deposit",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 51000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-04.2",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/deposit",
+        "expectedHttp": 422,
+        "actualHttp": 422,
+        "assertions": [
+          {
+            "check": "HTTP 422",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 422,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-04.3",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 51000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-04.4",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "DEPOSIT",
+              "status": "SUCCESS",
+              "amount": 50000,
+              "balanceAfter": 51000
+            }
+          ]
+        },
+        "contentTypeJson": true,
+        "id": "CK-04.5",
+        "requirements": [
+          "R-2.4",
+          "R-2.5",
+          "R-2.6",
+          "R-2.7",
+          "G-4",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-05.1",
+        "requirements": [
+          "R-3.4",
+          "R-3.6",
+          "R-3.7"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 200,
+        "actualHttp": 422,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": false
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 422,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-05.2",
+        "requirements": [
+          "R-3.4",
+          "R-3.6",
+          "R-3.7"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-05.3",
+        "requirements": [
+          "R-3.4",
+          "R-3.6",
+          "R-3.7"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        },
+        "contentTypeJson": true,
+        "id": "CK-05.4",
+        "requirements": [
+          "R-3.4",
+          "R-3.6",
+          "R-3.7"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 10000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-06.1",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 8000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-06.2",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 422,
+        "actualHttp": 422,
+        "assertions": [
+          {
+            "check": "HTTP 422",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 422,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-06.3",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 8000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-06.4",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 5000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-06.5",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 5000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-06.6",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": false
+          },
+          {
+            "check": "withdrawal history is from same server-local day",
+            "passed": true
+          },
+          {
+            "check": "successful withdrawal reaches the inclusive limit regardless of FAILED attempts",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 2,
+          "transactions": [
+            {
+              "type": "WITHDRAWAL",
+              "status": "SUCCESS",
+              "amount": 3000,
+              "balanceAfter": 5000
+            },
+            {
+              "type": "WITHDRAWAL",
+              "status": "SUCCESS",
+              "amount": 2000,
+              "balanceAfter": 8000
+            }
+          ]
+        },
+        "contentTypeJson": true,
+        "id": "CK-06.7",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 30000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-07.1",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 22000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-07.2",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 422,
+        "actualHttp": 422,
+        "assertions": [
+          {
+            "check": "HTTP 422",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 422,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-07.3",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 22000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-07.4",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 200,
+        "actualHttp": 422,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": false
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 422,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-07.5",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 22000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-07.6",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": false
+          },
+          {
+            "check": "withdrawal history is from same server-local day",
+            "passed": true
+          },
+          {
+            "check": "successful withdrawal reaches the inclusive limit regardless of FAILED attempts",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "WITHDRAWAL",
+              "status": "SUCCESS",
+              "amount": 8000,
+              "balanceAfter": 22000
+            }
+          ]
+        },
+        "contentTypeJson": true,
+        "id": "CK-07.7",
+        "requirements": [
+          "R-3.5",
+          "R-3.6",
+          "R-3.7",
+          "R-3.8",
+          "G-4",
+          "G-6",
+          "§3",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-08.1",
+        "requirements": [
+          "R-3.2",
+          "R-3.8",
+          "G-4",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 400,
+        "actualHttp": 400,
+        "assertions": [
+          {
+            "check": "HTTP 400",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 400,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-08.2",
+        "requirements": [
+          "R-3.2",
+          "R-3.8",
+          "G-4",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-08.3",
+        "requirements": [
+          "R-3.2",
+          "R-3.8",
+          "G-4",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        },
+        "contentTypeJson": true,
+        "id": "CK-08.4",
+        "requirements": [
+          "R-3.2",
+          "R-3.8",
+          "G-4",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-09.1",
+        "requirements": [
+          "R-5.2",
+          "R-7.1",
+          "R-7.2",
+          "R-7.3",
+          "R-9.4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-09.2",
+        "requirements": [
+          "R-5.2",
+          "R-7.1",
+          "R-7.2",
+          "R-7.3",
+          "R-9.4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-09.3",
+        "requirements": [
+          "R-5.2",
+          "R-7.1",
+          "R-7.2",
+          "R-7.3",
+          "R-9.4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        },
+        "contentTypeJson": true,
+        "id": "CK-09.4",
+        "requirements": [
+          "R-5.2",
+          "R-7.1",
+          "R-7.2",
+          "R-7.3",
+          "R-9.4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/close",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-09.5",
+        "requirements": [
+          "R-5.2",
+          "R-7.1",
+          "R-7.2",
+          "R-7.3",
+          "R-9.4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-09.6",
+        "requirements": [
+          "R-5.2",
+          "R-7.1",
+          "R-7.2",
+          "R-7.3",
+          "R-9.4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        },
+        "contentTypeJson": true,
+        "id": "CK-09.7",
+        "requirements": [
+          "R-5.2",
+          "R-7.1",
+          "R-7.2",
+          "R-7.3",
+          "R-9.4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0.01,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-10.1",
+        "requirements": [
+          "R-7.2",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0.01,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-10.2",
+        "requirements": [
+          "R-7.2",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/close",
+        "expectedHttp": 409,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": false
+          },
+          {
+            "check": "JSON error",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0.01,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-10.3",
+        "requirements": [
+          "R-7.2",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0.01,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-10.4",
+        "requirements": [
+          "R-7.2",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        },
+        "contentTypeJson": true,
+        "id": "CK-10.5",
+        "requirements": [
+          "R-7.2",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-11.1",
+        "requirements": [
+          "R-5.1",
+          "R-6.1",
+          "R-7.1",
+          "R-7.4",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/close",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-11.2",
+        "requirements": [
+          "R-5.1",
+          "R-6.1",
+          "R-7.1",
+          "R-7.4",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 409,
+        "actualHttp": 409,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 409,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-11.3",
+        "requirements": [
+          "R-5.1",
+          "R-6.1",
+          "R-7.1",
+          "R-7.4",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-11.4",
+        "requirements": [
+          "R-5.1",
+          "R-6.1",
+          "R-7.1",
+          "R-7.4",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/unfreeze",
+        "expectedHttp": 409,
+        "actualHttp": 409,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 409,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-11.5",
+        "requirements": [
+          "R-5.1",
+          "R-6.1",
+          "R-7.1",
+          "R-7.4",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-11.6",
+        "requirements": [
+          "R-5.1",
+          "R-6.1",
+          "R-7.1",
+          "R-7.4",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/close",
+        "expectedHttp": 409,
+        "actualHttp": 409,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 409,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-11.7",
+        "requirements": [
+          "R-5.1",
+          "R-6.1",
+          "R-7.1",
+          "R-7.4",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-11.8",
+        "requirements": [
+          "R-5.1",
+          "R-6.1",
+          "R-7.1",
+          "R-7.4",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        },
+        "contentTypeJson": true,
+        "id": "CK-11.9",
+        "requirements": [
+          "R-5.1",
+          "R-6.1",
+          "R-7.1",
+          "R-7.4",
+          "G-4",
+          "§4.2",
+          "§6"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-12.1",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-12.2",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/close",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-12.3",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/transactions/transfer",
+        "expectedHttp": 409,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": false
+          },
+          {
+            "check": "JSON error",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "transfer",
+          "amount": 100
+        },
+        "contentTypeJson": true,
+        "id": "CK-12.4",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 900,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-12.5",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 100,
+          "status": "CLOSED",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-12.6",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "TRANSFER",
+              "status": "SUCCESS",
+              "amount": 100,
+              "balanceAfter": 900
+            }
+          ]
+        },
+        "contentTypeJson": true,
+        "id": "CK-12.7",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "TRANSFER",
+              "status": "SUCCESS",
+              "amount": 100,
+              "balanceAfter": 100
+            }
+          ]
+        },
+        "contentTypeJson": true,
+        "id": "CK-12.8",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-13.1",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 500,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-13.2",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/freeze",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-13.3",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/transactions/transfer",
+        "expectedHttp": 409,
+        "actualHttp": 409,
+        "assertions": [
+          {
+            "check": "HTTP 409",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 409,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-13.4",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "FROZEN",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-13.5",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 500,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-13.6",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        },
+        "contentTypeJson": true,
+        "id": "CK-13.7",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 0,
+          "transactions": []
+        },
+        "contentTypeJson": true,
+        "id": "CK-13.8",
+        "requirements": [
+          "R-4.3",
+          "G-4",
+          "G-5",
+          "§4.3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 12000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-14.1",
+        "requirements": [
+          "R-4.8",
+          "R-3.5",
+          "§3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-14.2",
+        "requirements": [
+          "R-4.8",
+          "R-3.5",
+          "§3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/transactions/transfer",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "transfer confirmation",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "transfer",
+          "amount": 6000
+        },
+        "contentTypeJson": true,
+        "id": "CK-14.3",
+        "requirements": [
+          "R-4.8",
+          "R-3.5",
+          "§3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-14.4",
+        "requirements": [
+          "R-4.8",
+          "R-3.5",
+          "§3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "balance and account state",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-14.5",
+        "requirements": [
+          "R-4.8",
+          "R-3.5",
+          "§3"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 2,
+          "transactions": [
+            {
+              "type": "WITHDRAWAL",
+              "status": "SUCCESS",
+              "amount": 5000,
+              "balanceAfter": 1000
+            },
+            {
+              "type": "TRANSFER",
+              "status": "SUCCESS",
+              "amount": 6000,
+              "balanceAfter": 6000
+            }
+          ]
+        },
+        "contentTypeJson": true,
+        "id": "CK-14.6",
+        "requirements": [
+          "R-4.8",
+          "R-3.5",
+          "§3"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts",
+        "expectedHttp": 201,
+        "actualHttp": 201,
+        "assertions": [
+          {
+            "check": "HTTP 201",
+            "passed": true
+          },
+          {
+            "check": "new ACTIVE account and opening balance",
+            "passed": true
+          },
+          {
+            "check": "account number unique among acceptance fixtures",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-15.1",
+        "requirements": [
+          "R-8.2",
+          "R-8.3",
+          "R-8.4",
+          "R-8.5"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/interest",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "operation response balance and account state",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "account",
+          "balance": 1004,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "validAccountNumber": true
+        },
+        "contentTypeJson": true,
+        "id": "CK-15.2",
+        "requirements": [
+          "R-8.2",
+          "R-8.3",
+          "R-8.4",
+          "R-8.5"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts/{no}/transactions",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "history entries in reverse time order and expected values",
+            "passed": false
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 1,
+          "transactions": [
+            {
+              "type": "INTEREST",
+              "status": "SUCCESS",
+              "amount": 4,
+              "balanceAfter": 1004
+            }
+          ]
+        },
+        "contentTypeJson": true,
+        "id": "CK-15.3",
+        "requirements": [
+          "R-8.2",
+          "R-8.3",
+          "R-8.4",
+          "R-8.5"
+        ]
+      },
+      {
+        "endpoint": "GET /api/accounts",
+        "expectedHttp": 200,
+        "actualHttp": 200,
+        "assertions": [
+          {
+            "check": "HTTP 200",
+            "passed": true
+          },
+          {
+            "check": "account list available",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "array",
+          "entries": 38
+        },
+        "contentTypeJson": true,
+        "id": "CK-16.1",
+        "requirements": [
+          "R-2.1",
+          "R-3.1",
+          "G-3",
+          "§7"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/deposit",
+        "expectedHttp": 404,
+        "actualHttp": 404,
+        "assertions": [
+          {
+            "check": "HTTP 404",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 404,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-16.2",
+        "requirements": [
+          "R-2.1",
+          "R-3.1",
+          "G-3",
+          "§7"
+        ]
+      },
+      {
+        "endpoint": "POST /api/accounts/{no}/withdraw",
+        "expectedHttp": 404,
+        "actualHttp": 404,
+        "assertions": [
+          {
+            "check": "HTTP 404",
+            "passed": true
+          },
+          {
+            "check": "JSON error",
+            "passed": true
+          }
+        ],
+        "observation": {
+          "shape": "json_error",
+          "status": 404,
+          "errorPathKind": "api_path"
+        },
+        "contentTypeJson": true,
+        "id": "CK-16.3",
+        "requirements": [
+          "R-2.1",
+          "R-3.1",
+          "G-3",
+          "§7"
+        ]
+      }
+    ],
+    "counts": {
+      "attempts": 86,
+      "responses": 86,
+      "passedRequests": 67,
+      "failedRequests": 19,
+      "uncheckedResponses": 0,
+      "transportErrors": 0,
+      "assertions": 193,
+      "passedAssertions": 169,
+      "failedAssertions": 24
+    }
+  }
+}
