@@ -355,7 +355,7 @@ Normal ve `hata` grupları kendi `jacoco.exec` dosyalarına yazdı. `jacoco:merg
 
 Birleşik servis raporunda kapsanmayan dal kalmadı. Normal grubun beş eksik dalı negatif yatırma, geçersiz sayısal çekim, çekimde yetersiz bakiye, yatırma limit aşımı ve PREMIUM günlük çekim limitinin ret dallarıdır. Bu dallar hata etiketli vakalarda çalıştı. Dal kapsamı mevcut karar noktalarını ölçer. H-13 ve H-14, kapsam tam olmasına rağmen gerekli kontrollerin kodda yer almamasından kaynaklanıyor.
 
-Aşama 4’ün birleşik CSV’si ve HTML servis paketi ekran görüntüsü `ae3ab0e` ile kaydedildi. Güncel teslim dosyaları Aşama 6 ölçümünden üretildi. [Aşama 4 CSV](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/kapsama/jacoco.csv) · [Aşama 4 ekran görüntüsü](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/img/jacoco-service.png)
+Aşama 4’ün birleşik CSV’si ve HTML servis paketi ekran görüntüsü `ae3ab0e` ile kaydedildi. Güncel teslim dosyaları Aşama 7 ölçümünden üretildi. [Aşama 4 CSV](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/kapsama/jacoco.csv) · [Aşama 4 ekran görüntüsü](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/img/jacoco-service.png)
 
 ### 4. TDD uygulaması
 
@@ -449,12 +449,69 @@ Normal gruba yatırma limiti aşımı ve yetersiz çekim bakiyesi yolları eklen
 
 ### 6. Entegrasyon ve API testleri
 
-Şablondaki `AccountControllerIntegrationTest` sınıfında 3 boş test metodu var. Kurulum kontrolünde uygulama hem paketlenmiş JAR ile hem de Maven üzerinden 127.0.0.1 üzerinde, boş bir bellek içi H2 veritabanıyla başlatıldı. Varsayılan 8080 portu kullanımda olduğu için 8081 seçildi. Windows kullanıcı klasöründeki yol Maven üzerinden başlatmada sınıf yükleme hatasına yol açtı. Aynı bağımlılık önbelleğinin Windows kısa yolunu kullanmak sorunu çözdü.
+#### 6.1 Uç nokta kapsamı
 
-| Yerel erişim kontrolü | Gözlenen yanıt |
+PDF sayfa 19–22, `docs/API.md` ve iki controller karşılaştırıldı. Orijinal 12 uç nokta ve TDD ile eklenen bir uç nokta aşağıda. `{no}`, `accountNumber` yol parametresidir. Hata kodları PDF ve gereksinimler §7’den alınmıştır. Tablo belgelenen kodları listeler. MockMvc sütunları bu aşamada seçilen vakaların beklenen ve gerçekleşen kodlarını gösterir.
+
+Hesap JSON’unda sayısal `id` ve bakiye, metin hesap numarası, sahip adı, tür, durum ve ISO zaman alanları beklenir. Geçmiş dizisinin elemanlarında sayısal `id`, tutar ve bakiye, metin hesap numarası, işlem türü, işlem durumu, açıklama ve zaman damgası denetlendi. API hata gövdesinin `timestamp`, `status`, `error`, `message` ve `path` alanları doğrulandı.
+
+| Orijinal uç nokta | Yol parametresi veya gövde | Başarı kodu ve JSON beklentisi | Belgelenen ret | MockMvc sonucu (beklenen → gerçekleşen) | Gereksinim |
+| --- | --- | --- | --- | --- | --- |
+| `POST /api/accounts` | `ownerName`, `accountType`, isteğe bağlı `initialBalance` | 201, ACTIVE hesap ve yeni numara | 400, geçersiz ad, tür veya bakiye | API-01 201→201, API-02 400→400, API-03 400→201 (H-01) | R-1.1–R-1.7 |
+| `GET /api/accounts` | Parametre ve gövde yok | 200, hesap nesneleri dizisi | Belge bu listeleme için ret koşulu tanımlamıyor | API-04 200→200, dönen dizi yeni hesapları içerdi | API Referansı, G-3 |
+| `GET /api/accounts/{no}` | `no` | 200, istenen hesap | 404, hesap yok | API-05 200→200, API-06 404→200 ve boş gövde (H-02) | R-10.1–R-10.2 |
+| `POST /api/accounts/{no}/deposit` | `no`, `amount` | 200, güncel bakiye ve SUCCESS geçmiş kaydı | 400 eksik/geçersiz, 404 hesap yok, 409 durum, 422 limit | API-07 200→200, API-08 400→400, API-09 422→422, API-10 400→200 (H-08) | R-2.1–R-2.7, G-4 |
+| `POST /api/accounts/{no}/withdraw` | `no`, `amount` | 200, güncel bakiye ve SUCCESS geçmiş kaydı | 400 eksik/geçersiz, 404 hesap yok, 409 durum, 422 bakiye/limit | API-11 200→200, API-12 422→422, API-13 409→200 (H-07) | R-3.1–R-3.8, G-4 |
+| `POST /api/accounts/{no}/freeze` | `no`, gövde yok | 200, FROZEN ve mevcut bakiye | 404 hesap yok, 409 geçersiz başlangıç durumu | API-14 200→200, API-15 409→200 (H-03) | R-5.1–R-5.2, §4.2, §6 |
+| `POST /api/accounts/{no}/unfreeze` | `no`, gövde yok | 200, ACTIVE ve mevcut bakiye | 404 hesap yok, 409 FROZEN dışı durum | API-16 200→200, API-17 409→409 | R-6.1–R-6.2, §4.2, §6 |
+| `POST /api/accounts/{no}/close` | `no`, gövde yok | 200, CLOSED ve sıfır bakiye | 404 hesap yok, 409 kapalı hesap veya sıfır dışı bakiye | API-18 200→200, API-19 409→200 (H-04) | R-7.1–R-7.4, G-4, §6 |
+| `POST /api/accounts/{no}/interest` | `no`, gövde yok | 200, faiz eklenmiş hesap ve INTEREST kaydı | 404 hesap yok, 409 aktif olmayan hesap | API-20 200→200, API-21 409→409, API-22 200→200 ama faiz ve bakiye yanlış (H-10) | R-8.1–R-8.5, G-4 |
+| `GET /api/accounts/{no}/transactions` | `no` | 200, yalnız ilgili hesabın yeni → eski işlem dizisi | 404, hesap yok | API-27a 200→200, API-28a 404→404, API-29 çekim 422→422 ve geçmiş 200→200 ama FAILED kayıt eksik (H-09) | R-9.1–R-9.4, R-3.8, §6 |
+| `POST /api/transactions/transfer` | `fromAccount`, `toAccount`, `amount` | 200, başarı mesajı, kaynak, hedef, tutar. İki bakiye ve geçmiş güncellenir. | 400 eksik/geçersiz veya aynı hesap, 404 hesap yok, 409 durum, 422 bakiye | API-23 200→200, API-24 409→409, API-25 400→200 (H-11), API-26 409→200 (H-12) | R-4.1–R-4.8, G-4–G-5 |
+| `GET /api/transactions/{no}` | `no` | 200, alternatif işlem geçmişi dizisi | 404, hesap yok | API-27b 200→200, API-28b 404→404 | R-9.1–R-9.4, API Referansı |
+
+| TDD ile eklenen uç nokta | Yol parametresi | Başarı kodu ve JSON beklentisi | Ret | MockMvc sonucu |
+| --- | --- | --- | --- | --- |
+| `GET /api/accounts/{no}/summary` | `no` | 200, `accountNumber`, `totalDeposited`, `totalWithdrawn`, `transactionCount` | 404, hesap yok | Mevcut 6 test geçti. 200 ve 404 senaryoları, toplama kuralları ve kalıcı verinin korunması doğrulandı. Sözleşme Bölüm 4.1’de. |
+
+#### 6.2 MockMvc
+
+Şablondaki üç metot tamamlandı. Aşama 7’de 31 entegrasyon vakası çalıştı. 21’i geçti, 10’u H-01–H-14 kapsamındaki mevcut hataları gösterdi. Altı hesap özeti testiyle birlikte entegrasyon grubunda 37 çalıştırma var. Gerçek Spring ve JPA/H2 bağlamında her bağımsız vaka kendi verisini hazırladı. Kapatma, dondurma, çekim ve transfer retlerinde uygun olan vakalar HTTP yanıtından sonra durumu, bakiyeyi ve geçmişi tekrar sorguladı.
+
+Tüm normal Maven grubunda 128 test geçti. Hata grubunda 58 beklenen assertion başarısızlığı ve 0 çalışma hatası oluştu. Her iki grupta atlanan test sayısı sıfır. Checkstyle 0 ihlal bildirdi. [Hesap testleri](../src/test/java/tr/edu/sakarya/bil002/integration/AccountControllerIntegrationTest.java) · [Transfer ve geçmiş testleri](../src/test/java/tr/edu/sakarya/bil002/integration/TransactionControllerIntegrationTest.java) · [Özet testleri](../src/test/java/tr/edu/sakarya/bil002/integration/AccountSummaryIntegrationTest.java)
+
+#### 6.3 Postman ile gerçek yerel HTTP koşusu
+
+Postman Collection v2.1 dosyası resmi JSON Schema ile doğrulandı ve Newman 6.2.3 ile içe alınıp çalıştırıldı. Sekiz klasör, 23 bağımsız senaryo akışı ve 81 hazırlık, test ve doğrulama isteği var. Hesap numaraları hazırlık yanıtından alınır. Yeni akış önceki hesap değişkenlerini temizler. Başarısız hazırlık, sonraki bağımsız senaryoya taşınmaz. `[H-xx]` işaretli istekler mevcut kusurlar için beklenen API sözleşmesini doğrular.
+
+| Ölçüm | Yerel gerçekleşen |
+| --- | ---: |
+| Gerçek HTTP isteği | 81 |
+| Tüm assertion’ları geçen istek | 64 |
+| Bilinen kusuru gösteren istek | 17 |
+| Toplam `pm.test` assertion’ı | 162 |
+| Geçen / başarısız assertion | 137 / 25 |
+| Ağ veya script hatası | 0 |
+| Gözlenen HTTP kodları | 200 × 51, 201 × 22, 400 × 2, 404 × 3, 409 × 2, 422 × 1 |
+
+Normal beklentileri karşılayan 4xx yanıtları geçen istekler arasındadır. Başarısız 25 assertion’ın tamamı işaretli 17 isteğe ve mevcut 10 hata kaydına aittir. Newman çıkış kodu 1, beklenen assertion başarısızlıklarını yansıtıyor. Her isteğin şablon yolu, beklenen ve gerçek kodu ve assertion sonucu paylaşılabilir kanıtta yer alır. Ham Newman ve Maven çıktıları yerelde `target/asama-7` altında. [Postman koleksiyonu](postman/bankaccount.postman_collection.json) · [Yerel Newman kanıtı](test-kanitlari/postman-yerel-sonuclari.json)
+
+| Ortam | Durum |
 | --- | --- |
-| `GET /api/accounts` | HTTP 200, `application/json`, gövde `[]` |
-| `GET /h2-console/` | HTTP 200, sayfa başlığı `H2 Console` |
+| Yerel | `http://localhost:8081`. Koleksiyon ve özet bölümü gerçek HTTP ile çalıştırıldı. Uygulama süreci kontrol sonunda kapatıldı. |
+| Canlı | Örnek ortamda `baseUrl` boş ve `runSummary=false`. Yetkili canlı URL daha sonra özel yerel ortamda tanımlanacak. Bu aşamada canlı istek sıfır. |
+
+Özet klasörü yalnız yerel bir baseUrl ve `runSummary=true` ile açılır. Ayrı doğrulamada `runSummary=false` ile yedi öğe değerlendirildi ve **0 HTTP isteği** oluştu. [Boş canlı ortam örneği](postman/bankaccount.canli.example.postman_environment.json)
+
+#### 6.4 Son kapsam ölçümü
+
+| Service paketi | Normal | Hata etiketli | Birleşik |
+| --- | ---: | ---: | ---: |
+| Dal kapsamı | 53/56 (%94,64) | 34/56 (%60,71) | 56/56 (%100) |
+| Satır kapsamı | 134/135 (%99,26) | 108/135 (%80,00) | 135/135 (%100) |
+| JVM talimat kapsamı | 682/687 (%99,27) | 553/687 (%80,49) | 687/687 (%100) |
+
+JaCoCo iki bağımsız yürütme oturumundan birleşik rapor üretti ve her girdi dosyasının SHA-256 değeri korundu. CSV ve ekran görüntüsü güncel birleşik rapordan alındı. Birleşik ölçüm Aşama 6 ile aynı. [JaCoCo CSV](kapsama/jacoco.csv) · [JaCoCo ekran görüntüsü](img/jacoco-service.png)
 
 ### 7. Performans testi sonuçları
 
@@ -498,7 +555,7 @@ Normal grubun 90 geçişi 80 kara kutu çalıştırması, 5 beyaz kutu testi, 2 
 
 Aşama 1–4 commit’leri `076eb0c`, `47ddd3b` ve `ae3ab0e` sırasıyla `origin/main` dalına gönderildi. `ae3ab0e` üzerindeki GitHub Actions koşusu başarıyla tamamlandı. Daha sonra TDD commit’leri `46073e1`, `eaf69fb`, `febc5ff` ve dokümantasyon commit’i `63d4c27` aynı dala gönderildi. [Aşama 1–4 CI](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47861504410) · [TDD CI](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47866590831)
 
-Aşama 6’da mevcut CI’ın normal ve hata filtresi komutları yerelde kullanıldı. Bölüm 5’te iki grubun Cucumber ve JUnit sonuçları yer alır. Checkstyle 0 ihlal bildirdi. GitHub Actions sonucu yayımlanmış `63d4c27` commit’ine, Aşama 6 kanıtları yerel değişikliklere ait.
+Aşama 6’da CI’ın normal ve hata filtresi komutları yerelde kullanıldı. Bölüm 5’te iki grubun Cucumber ve JUnit sonuçları yer alır. BDD test commit’i `66c8236` ve kanıt commit’i `cac14ad` `origin/main` dalına gönderildi. `cac14ad` için yayımlanan GitHub Actions koşusu başarıyla tamamlandı. Aşama 7’nin Maven ve Newman sonuçları Bölüm 6’daki yerel koşulara ait. [BDD CI sonucu](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47873093051)
 
 ### 9. Bulunan hatalar
 
@@ -562,9 +619,26 @@ H-14’te çakışma adayı iki aynı tohumla kontrollü olarak üretildi. Her i
 | H-11 | [Müşteri kendine para transfer edemez](../src/test/resources/features/transfer.feature#L17) | Aynı hesaba transfer kabul edildi ve aynı hesabın geçmişine iki başarılı kayıt yazıldı. |
 | H-12 | [Aktif olmayan hedef hesaba transfer yapılamaz](../src/test/resources/features/transfer.feature#L23) | FROZEN ve CLOSED hedefler transfer aldı. İki örnekte de gönderenin bakiyesi 900 TL’ye düştü, alıcının bakiyesi 100 TL arttı. |
 
+#### 9.4 Aşama 7 MockMvc ve Postman kanıtları
+
+| Mevcut bulgu | MockMvc | Newman | HTTP ve veri gözlemi |
+| --- | --- | --- | --- |
+| H-01 | API-03 | PM-07 | 400 yerine 201. Negatif bakiyeli hesap oluştu. |
+| H-02 | API-06 | PM-05 | 404 yerine 200 ve boş gövde. |
+| H-03 | API-15 | PM-53 | Tekrar dondurma 409 yerine 200. |
+| H-04 | API-19 | PM-55, PM-56 | 409 yerine 200. Bir kuruş bakiyeli hesap CLOSED oldu. |
+| H-07 | API-13 | PM-26, PM-27 | 409 yerine 200. Dondurulmuş hesabın bakiyesi azaldı. |
+| H-08 | API-10 | PM-15, PM-16 | 400 yerine 200. Sıfır yatırma başarı kaydı oluşturdu. |
+| H-09 | API-29 | PM-21–PM-23 | Çekim 422 ve bakiye korundu. 200 dönen geçmişte FAILED kaydı yoktu. |
+| H-10 | API-22 | PM-65, PM-66 | Yanıt 200. Beklenen bir kuruş yerine sıfır faiz eklendi ve kaydedildi. |
+| H-11 | API-25 | PM-42, PM-43 | 400 yerine 200. Aynı hesabın geçmişinde başarılı kayıtlar oluştu. |
+| H-12 | API-26 | PM-38–PM-40 | 409 yerine 200. Dondurulmuş hedefe transfer, iki hesabın bakiyesini değiştirdi. |
+
+Bu koşularda yeni hata kaydı açılmadı. Diğer H-01–H-14 kayıtları önceki kanıtlarıyla korunur. [İstek bazında beklenen ve gerçek Newman sonuçları](test-kanitlari/postman-yerel-sonuclari.json)
+
 ### 10. Sonuç ve değerlendirme
 
-107 kara kutu vakası, 7 beyaz kutu testi, 6 hesap özeti testi ve 27 Cucumber senaryosu çalışıyor. Cucumber senaryolarının 25’i Aşama 6’da eklendi ve sekiz mevcut hatayı yeniden gösterdi. Doğrulanmış toplam bulgu sayısı 14. Aşama 5’te hesap özeti yerel HTTP üzerinden de doğrulandı. Birleşik servis dal kapsamı 56/56. Son ölçüm kalan entegrasyon ve teslim kontrollerinden sonra yeniden alınacak.
+107 kara kutu vakası, 7 beyaz kutu testi, 27 Cucumber çalıştırması ve 6 hesap özeti testi dahil 37 MockMvc entegrasyon çalıştırması doğrulandı. Entegrasyon ve yerel Newman koşuları 13 uç noktayı ve 10 mevcut hatayı yeniden sınadı. Doğrulanmış toplam bulgu sayısı 14. Birleşik servis dal kapsamı 56/56. Canlı kabul, performans ve son teslim kontrolleri daha sonra yürütülecek.
 
 ## Kısım 2 — Selenium ve Cucumber ile web otomasyonu
 
