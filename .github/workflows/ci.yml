@@ -71,6 +71,9 @@ jobs:
               out.write(f"- Toplam: **{total}**\n- Hatayı yakalayan (kırmızı): **{failed}**\n")
               out.write(f"- Geçen (hata artık yakalanmıyor olabilir): **{total - failed}**\n")
           print(f"@hata testleri: toplam={total}, kirmizi={failed}")
+          # Make the same Summary counts visible on the public, signed-out run page.
+          print(f"::notice title=Bulunan hata testleri (@hata)::"
+                f"Toplam: {total} | Hatayı yakalayan: {failed} | Geçen: {total - failed}")
           EOF
 
       - name: JaCoCo raporu üret
