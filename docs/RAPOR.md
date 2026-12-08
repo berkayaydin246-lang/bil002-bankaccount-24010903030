@@ -547,7 +547,68 @@ Canlı ve yerel koşumda karşılaştırılan 160 test isteğinin HTTP kodları,
 
 ### 7. Performans testi sonuçları
 
-Bu aşamada yalnızca JMeter kurulumu ve sürümü doğrulandı.
+PDF §5.6 ve Canlı Servis Rehberi §4 temel alındı. Apache JMeter 5.6.3 ve Temurin Java 17.0.21.1, Windows üzerinde CLI modunda çalıştırıldı. Canlı ölçümler öğrenciye ayrılan HTTPS servis örneğinde yapıldı. Kurulum ve son doğrulama API istekleri JMeter örneklerinden ayrıldı. [JMX test planı](../performans/bankaccount-yuk-testi.jmx) · [Yeniden çalıştırma ve parametreler](../performans/README.md)
+
+#### 7.1 Yerel prova
+
+Her akış 2 kullanıcı, 1 saniye ramp-up, 10 saniye üst süre, 400 ms aralık ve kullanıcı başına en fazla iki istekle çalıştırıldı. Yatırmada 4 yanıt da HTTP 200 döndürdü ve 4 SUCCESS kaydı oluştu. 1.000 TL + 4 × 10 TL hesabıyla beklenen 1.040 TL yerine 1.030 TL ölçüldü. Transferde 3 HTTP 200 ve 1 HTTP 500 gözlendi. H2 yerel günlüğünde SQLState `40001` ile kilitlenme ve rollback kaydedildi. İki hesabın 20.000 TL toplamı korundu. A ve B’nin bakiyeleri yönlü geçmişe göre sırasıyla +5 ve −5 TL saptı. [Maskelenmiş yerel prova kanıtı](../performans/sonuclar/yerel-prova.json)
+
+#### 7.2 Canlı yük profilleri ve metrikler
+
+| Profil | Kullanıcı (gözlenen en çok) | Ramp-up | Planlanan süre | İstek aralığı | Kullanıcı başına üst sınır | Tutar |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Aynı hesaba yatırma | 50 (50) | 12 sn | 60 sn | 2.250 ms | 28 | 10 TL |
+| İki yönlü transfer | 16 (16) | 8 sn | 40 sn | 2.200 ms | 20 | 5 TL |
+
+| Ölçüm | Yatırma | Transfer |
+| --- | ---: | ---: |
+| Ölçüm penceresi (TSİ) | 7 Aralık 2026, 23:57:56–23:58:54 | 8 Aralık 2026, 00:00:02–00:00:39 |
+| Gerçek örnek penceresi | 57,927 sn | 37,341 sn |
+| Toplam / başarılı / başarısız örnek | 877 / 875 / 2 | 191 / 191 / 0 |
+| HTTP hata yanıtı | 0 | 0 |
+| HTTP 200 üzerinde assertion hatası | 0 | 0 |
+| Yanıtsız örnek | 2 | 0 |
+| Ortalama | 759,26 ms | 635,79 ms |
+| 90. persentil | 1.459,20 ms | 1.384,20 ms |
+| Minimum / maksimum | 182 / 14.017 ms | 189 / 5.528 ms |
+| Throughput | 15,1397 istek/sn | 5,1150 istek/sn |
+| Hata yüzdesi | %0,2281 | %0,0000 |
+| Ayrı hazırlık / doğrulama HTTP çağrısı | 3 / 2 | 5 / 4 |
+
+Gerçek pencere ilk örneğin başlangıcından son örneğin bitişine kadar ölçüldü. Ortalama, p90, uç değerler, hata oranı ve throughput, canlı CSV’lerden üretilen JMeter HTML paneliyle doğrulandı. [Yatırma paneli ekran görüntüsü](../performans/sonuclar/canli-yatirma-dashboard.png) · [Transfer paneli ekran görüntüsü](../performans/sonuclar/canli-transfer-dashboard.png)
+
+#### 7.3 Yatırma ve bakiye doğrulaması
+
+7 Aralık 2026’da yeni ve 1.000 TL bakiyeli STANDARD hesapta 10 TL’lik yatırmalar yapıldı. 877 örneğin 875’i HTTP 200 ve geçerli JSON döndürdü. İki örnek yanıt okumada zaman aşımına uğradı. Geçmiş sorgusu 877 ayrı SUCCESS kaydı döndürdü. HTTP 200 sayısından iki fazla kayıt bulundu. İşlemlerin korelasyon kimliği bulunmadığından, iki zaman aşımı belirli iki kayıtla bire bir eşleştirilemedi.
+
+| Yatırma bakiye kontrolü | Tutar |
+| --- | ---: |
+| Başlangıç | 1.000 TL |
+| Yalnızca 875 HTTP 200 ile beklenen | 9.750 TL |
+| 877 benzersiz SUCCESS kaydı ile beklenen | 9.770 TL |
+| Son sorguda gerçekleşen | 8.840 TL |
+| Gerçekleşen eksi HTTP 200 temelli beklenti | −910 TL |
+| Gerçekleşen eksi geçmiş temelli beklenti | **−930 TL** |
+
+877 işlem kaydındaki `balanceAfter` için 784 farklı değer gözlendi. Tekrarlanan 93 değer, 10 TL’lik 93 güncelleme farkıyla örtüştü. Son bakiye ve geçmiş sorguları başarılı oldu. Servis erişilebilir, ölçüm tamamlanmış ve ani durdurma eşiği aşılmamış olduğundan transfer koşumuna geçildi. [Yatırma JMeter CSV](../performans/sonuclar/canli-yatirma.csv) · [Yatırma bakiye kanıtı](../performans/sonuclar/canli-yatirma-bakiye.json)
+
+#### 7.4 Transfer ve bakiye doğrulaması
+
+İki yeni ACTIVE STANDARD hesap 10.000’er TL ile açıldı. Her başarılı transfer 5 TL’ydi. 95 A→B ve 96 B→A isteğinin tamamı HTTP 200 ve beklenen JSON döndürdü. A’da 95 giden ve 96 gelen, B’de 96 giden ve 95 gelen SUCCESS kaydı görüldü. Her hesabın geçmişinde 191 benzersiz kayıt vardı ve yön/tutar sayıları karşılıklı eşleşti.
+
+| Bakiye | Başlangıç | Yönlü kayıtlardan beklenen | Gerçekleşen | Fark |
+| --- | ---: | ---: | ---: | ---: |
+| A | 10.000 TL | 10.005 TL | 9.980 TL | −25 TL |
+| B | 10.000 TL | 9.995 TL | 10.010 TL | +15 TL |
+| **Toplam** | **20.000 TL** | **20.000 TL** | **19.990 TL** | **−10 TL** |
+
+5 TL × (96 − 95) formülü A için +5 TL ve B için −5 TL beklenen değişimi verir. Fark, tamamlandığı hem HTTP yanıtlarıyla hem iki hesap geçmişiyle doğrulanmış 191 işlem üzerinden hesaplandı. [Transfer JMeter CSV](../performans/sonuclar/canli-transfer.csv) · [Transfer bakiye kanıtı](../performans/sonuclar/canli-transfer-bakiye.json)
+
+#### 7.5 Yorum ve sınırlılıklar
+
+Yatırmada iki yanıt zaman aşımı penceredeki en uzun iki örnekti. Transfer tüm HTTP ve JSON doğrulamalarını geçti. Her iki yükte de son bakiye denetimi H-15’i ortaya çıkardı. Farklı kullanıcı sayısı ve istek aralığıyla ölçülen throughput değerleri, uç noktaların eşit yükteki kapasitesini karşılaştırmaya elverişli değildir. Ölçümlerde istemci, ağ ve hizmet gecikmesi birlikte yer alır. Sunucu içi performans ölçümü yapılmadığından bir kapasite darboğazı konumlandırılamadı. PDF bir yanıt süresi kabul eşiği vermediği için paneldeki varsayılan APDEX değerleri hata sınıflandırmasında kullanılmadı.
+
+Paylaşılan CSV’ler süreleri, HTTP kodlarını ve sonuç alanlarını özgün JMeter çıktısından korur. Rapor oluştururken URL ve gövde alanları kapalı tutuldu, tanı alanları sabit durum metinleriyle sınırlandı. Bakiye kanıtı hesap numarası yerine A/B kullanır. Ham çalışma dosyaları `target/asama-9` altında kaldı.
 
 ### 8. CI/CD pipeline
 
@@ -591,9 +652,11 @@ Aşama 6’da CI’ın normal ve hata filtresi komutları yerelde kullanıldı. 
 
 Aşama 7’de `1f34225` (MockMvc), `9672d3c` (Postman ve yerel kanıt) ve `252cf8e` (rapor) `origin/main` dalına gönderildi. GitHub Actions koşusunda Checkstyle, normal testler, hata grubu özeti ve JaCoCo raporu adımları tamamlandı. [Aşama 7 CI sonucu](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47877940766)
 
+Aşama 8’in test commit’i `98d394f` ve kanıt commit’i `815352d` `origin/main` dalına gönderildi. GitHub Actions son commit için başarılı tamamlandı. [Aşama 8 CI sonucu](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47894476534)
+
 ### 9. Bulunan hatalar
 
-Aynı dış davranışı gösteren vakalar tek bulgu altında toplandı. Her bulgu yerel MockMvc ve H2 koşusuna ait. Test metotlarının sınıf adlarını ve diğer ilgili vakaları Bölüm 2’deki test tabloları gösterir.
+Aynı dış davranışı gösteren vakalar tek bulgu altında toplandı. Aşağıdaki H-01–H-14 tablosu yerel MockMvc ve H2 kanıtlarını içerir. Performans bulguları Bölüm 9.6’dadır. Test metotlarının sınıf adlarını ve diğer ilgili vakaları Bölüm 2’deki test tabloları gösterir.
 
 | No | İhlal edilen gereksinim | Yeniden üretme | Beklenen | Gerçekleşen | Yakalayan test | Etki |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -691,9 +754,20 @@ Canlı uygulama sapmaları ilgili istek kimlikleriyle eşleştirildi. Gereksinim
 | H-13 | Önceki günün çekimi bugünkü limite dahil edilmemeli. | EP-47’nin veri hazırlığı yerel H2 gerektirir. | Canlı API üzerinden doğrulanamadı. Belgelenen API, işlem tarihini ve sunucu saatini ayarlamaya izin vermiyor. |
 | H-14 | İki ayrı hesap aynı numarayı alamamalı. | Yerel servis ve H2 kontrollü çakışma testi. | Canlı API üzerinden doğrulanamadı. Belgelenen API, hesap numarası adayını seçmeye izin vermiyor. |
 
+#### 9.6 Performans ve eşzamanlılık bulguları
+
+| No | İhlal ve etki | Yeniden üretme | Beklenen | Gerçekleşen |
+| --- | --- | --- | --- | --- |
+| H-15 | R-2.5 ve R-4.6. **Kritik.** Eşzamanlı işlemler bakiye güncellemelerini kaybediyor. | Canlı JMeter yatırma profilinde yeni 1.000 TL’lik hesaba 50 kullanıcıyla 60 saniye boyunca 10 TL yatır. Son bakiye ve geçmişi sorgula. Ayrı canlı transfer profilinde iki 10.000 TL’lik hesap arasında 16 kullanıcıyla 40 saniye 5 TL çift yönlü aktar. İki geçmişi ve bakiyeyi sorgula. | Yatırmanın 877 SUCCESS kaydıyla 9.770 TL bakiye. Transferde 95 A→B ve 96 B→A ile beklenen A/B 10.005/9.995 TL, toplam 20.000 TL. | Yatırma 8.840 TL, fark −930 TL. Transfer A/B 9.980/10.010 TL, toplam 19.990 TL. İki hesapta da 191’er eşleşen SUCCESS kaydı vardı. |
+| H-16 | API Transfer başarı sözleşmesi (§7 hata eşlemesi). **Orta.** Karşıt yönlü geçerli transfer yerelde kilitlenme nedeniyle 500 döndürüyor. R-4.6–R-4.7’deki başarı akışı tamamlanamadı. | Yerel H2 provasında iki yeni 10.000 TL’lik hesapla JMeter transfer profilini çalıştır. İki kullanıcı, 1 saniye ramp-up, 400 ms aralık, kullanıcı başına iki 5 TL örnek. Karşıt yönleri eşzamanlı gönder ve SQL durumunu incele. | Geçerli ve yeterli bakiyeli transferlerin 200 ile tamamlanması. | Yerel provada 3 HTTP 200 ve 1 HTTP 500 görüldü. H2 SQLState `40001` ve kilitlenme nedeniyle geri alma kaydetti. Canlı transferin 191 isteği HTTP 200 döndürdü. |
+
+H-15’te bakiye kaybı hem canlı koşumda hem yerel provada ölçüldü. Yatırma ve transfer önceki bakiyeyi okuyup hesapladıkları mutlak değeri yazar. Hesap modelinde sürüm alanı, repository sorgusunda kilit bildirimi yoktur. Canlı yatırmadaki 93 tekrarlı `balanceAfter` değeri ve −930 TL fark, eşzamanlı işlemlerin güncellemelerini ezmesiyle uyumludur. İş parçacığı zamanlaması ve canlı veritabanındaki yazma sırası API kanıtıyla belirlenemedi. [Yatırma akışı](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L78-L89) · [Transfer akışı](../src/main/java/tr/edu/sakarya/bil002/service/AccountService.java#L110-L130) · [Hesap modeli](../src/main/java/tr/edu/sakarya/bil002/model/Account.java#L18-L34) · [Hesap arama sorgusu](../src/main/java/tr/edu/sakarya/bil002/repository/AccountRepository.java#L12)
+
+H-16’da yerel H2 günlüğünün ayırt edici satırı `Deadlock detected. The current transaction was rolled back. Details: "ACCOUNTS"` şeklindeydi. SQLState `40001` ile birlikte `JdbcSQLTransactionRollbackException` ve Spring `CannotAcquireLockException` kaydedildi. Zıt yönler kaynak ve hedef satırlarını ters sırayla günceller. Bu kayıt H2’nin bir işlemi kilitlenme nedeniyle geri aldığını doğrular. [Yerel kanıt](../performans/sonuclar/yerel-prova.json)
+
 ### 10. Sonuç ve değerlendirme
 
-107 kara kutu vakası, 7 beyaz kutu testi, 27 Cucumber çalıştırması ve 6 hesap özeti testi dahil 37 MockMvc entegrasyon çalıştırması doğrulandı. Birleşik servis dal kapsamı 56/56. Canlı kabulde 12 özgün uç nokta ve 12 mevcut hata yeniden doğrulandı. Toplam 14 benzersiz bulgu belgelendi. Performans ve son teslim kontrolleri sonraki aşamalarda yürütülecek.
+107 kara kutu vakası, 7 beyaz kutu testi, 27 Cucumber çalıştırması ve 6 hesap özeti testi dahil 37 MockMvc entegrasyon çalıştırması doğrulandı. Birleşik servis dal kapsamı 56/56. Canlı kabulde 12 özgün uç nokta ve 12 mevcut hata yeniden doğrulandı. JMeter ile iki canlı yük profili tamamlandı. H-15 canlıda ve yerelde, H-16 yerel H2 provasında doğrulandı. Toplam 16 benzersiz bulgu belgelendi. Son kalite ve teslim kontrolleri sonraki aşamada.
 
 ## Kısım 2 — Selenium ve Cucumber ile web otomasyonu
 

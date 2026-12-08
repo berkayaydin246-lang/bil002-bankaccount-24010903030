@@ -1,0 +1,167 @@
+{
+  "environment": "local loopback Spring/H2",
+  "deposit": {
+    "environment": "local",
+    "scenario": "deposit",
+    "startedAt": "2026-12-07T20:55:35.500763+00:00",
+    "finishedAt": "2026-12-07T20:55:52.396657+00:00",
+    "configuration": {
+      "threads": 2,
+      "ramp": 1,
+      "duration": 10,
+      "iterations": 2,
+      "pacingMs": 400,
+      "amount": 10
+    },
+    "planSha256Lf": "79bfa98cf8c68ce0782c04802de50508af850e316574eae38ea1d7623f7619e1",
+    "csvSha256": "f7289f09186b5c67d0756200a2d66a2895d131ac5fd62c37a050dcdf5661aa22",
+    "setupHttpResponses": 3,
+    "verificationHttpResponses": 2,
+    "stopReason": null,
+    "metrics": {
+      "samples": 4,
+      "passed": 4,
+      "failed": 0,
+      "http200": 4,
+      "httpErrors": 0,
+      "assertionFailuresOn200": 0,
+      "transportErrors": 0,
+      "httpCodes": {
+        "200": 4
+      },
+      "possiblyUnconfirmedSamples": 0,
+      "meanMs": 132.25,
+      "p90Ms": 210.0,
+      "minMs": 26,
+      "maxMs": 210,
+      "throughputPerSecond": 3.8647,
+      "errorPercent": 0.0,
+      "sampleWindowSeconds": 1.035,
+      "peakSampledThreads": 2
+    },
+    "reconciliation": {
+      "initial": 1000,
+      "final": 1030.0,
+      "expectedFromHttp200": 1040,
+      "expectedFromHistory": 1040,
+      "differenceFromHttp200": -10.0,
+      "differenceFromHistory": -10.0,
+      "matchingRecordsMinusHttp200": 0,
+      "history": {
+        "rows": 4,
+        "matchingSuccess": 4,
+        "otherRows": 0,
+        "uniqueRecordIds": 4,
+        "statusCounts": {
+          "SUCCESS": 4
+        },
+        "balanceAfterDistinct": 3,
+        "balanceAfterRepeated": 1,
+        "latestBalanceAfter": 1030.0,
+        "directions": {}
+      }
+    }
+  },
+  "transfer": {
+    "environment": "local",
+    "scenario": "transfer",
+    "startedAt": "2026-12-07T20:56:11.037962+00:00",
+    "finishedAt": "2026-12-07T20:56:40.358132+00:00",
+    "configuration": {
+      "threads": 2,
+      "ramp": 1,
+      "duration": 10,
+      "iterations": 2,
+      "pacingMs": 400,
+      "amount": 5
+    },
+    "planSha256Lf": "79bfa98cf8c68ce0782c04802de50508af850e316574eae38ea1d7623f7619e1",
+    "csvSha256": "b7136b3adf7d1274672d3dfb7d9a6608267d0d9465334378f3c1d9c3567b8945",
+    "setupHttpResponses": 5,
+    "verificationHttpResponses": 4,
+    "stopReason": null,
+    "metrics": {
+      "samples": 4,
+      "passed": 3,
+      "failed": 1,
+      "http200": 3,
+      "httpErrors": 1,
+      "assertionFailuresOn200": 0,
+      "transportErrors": 0,
+      "httpCodes": {
+        "200": 3,
+        "500": 1
+      },
+      "possiblyUnconfirmedSamples": 1,
+      "meanMs": 205.75,
+      "p90Ms": 379.0,
+      "minMs": 62,
+      "maxMs": 379,
+      "throughputPerSecond": 2.001,
+      "errorPercent": 25.0,
+      "sampleWindowSeconds": 1.999,
+      "peakSampledThreads": 2
+    },
+    "reconciliation": {
+      "initialTotal": 20000,
+      "finalTotal": 20000.0,
+      "totalDifference": 0.0,
+      "http200ByDirection": {
+        "A-to-B": 1,
+        "B-to-A": 2
+      },
+      "a": {
+        "initial": 10000,
+        "final": 10010.0,
+        "expectedFromHttp200": 10005,
+        "differenceFromHttp200": 5.0,
+        "history": {
+          "rows": 3,
+          "matchingSuccess": 3,
+          "otherRows": 0,
+          "uniqueRecordIds": 3,
+          "statusCounts": {
+            "SUCCESS": 3
+          },
+          "balanceAfterDistinct": 3,
+          "balanceAfterRepeated": 0,
+          "latestBalanceAfter": 10010.0,
+          "directions": {
+            "in": 2,
+            "out": 1
+          }
+        }
+      },
+      "b": {
+        "initial": 10000,
+        "final": 9990.0,
+        "expectedFromHttp200": 9995,
+        "differenceFromHttp200": -5.0,
+        "history": {
+          "rows": 3,
+          "matchingSuccess": 3,
+          "otherRows": 0,
+          "uniqueRecordIds": 3,
+          "statusCounts": {
+            "SUCCESS": 3
+          },
+          "balanceAfterDistinct": 3,
+          "balanceAfterRepeated": 0,
+          "latestBalanceAfter": 10000.0,
+          "directions": {
+            "in": 1,
+            "out": 2
+          }
+        }
+      },
+      "pairedDirections": true
+    }
+  },
+  "transferServerObservation": {
+    "vendor": "H2",
+    "sqlState": "40001",
+    "classification": "deadlock",
+    "transactionRolledBack": true,
+    "responseStatus": 500
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "environment": "live",
+  "scenario": "deposit",
+  "startedAt": "2026-12-07T20:57:32.638135+00:00",
+  "finishedAt": "2026-12-07T20:58:55.747900+00:00",
+  "configuration": {
+    "threads": 50,
+    "ramp": 12,
+    "duration": 60,
+    "iterations": 28,
+    "pacingMs": 2250,
+    "amount": 10
+  },
+  "planSha256Lf": "79bfa98cf8c68ce0782c04802de50508af850e316574eae38ea1d7623f7619e1",
+  "csvSha256": "36377e4875262becfe4f18c8deba44893233710595ce30253f10e6fd04574653",
+  "setupHttpResponses": 3,
+  "verificationHttpResponses": 2,
+  "stopReason": null,
+  "metrics": {
+    "samples": 877,
+    "passed": 875,
+    "failed": 2,
+    "http200": 875,
+    "httpErrors": 0,
+    "assertionFailuresOn200": 0,
+    "transportErrors": 2,
+    "httpCodes": {
+      "200": 875
+    },
+    "possiblyUnconfirmedSamples": 2,
+    "meanMs": 759.255,
+    "p90Ms": 1459.2,
+    "minMs": 182,
+    "maxMs": 14017,
+    "throughputPerSecond": 15.1397,
+    "errorPercent": 0.2281,
+    "sampleWindowSeconds": 57.927,
+    "peakSampledThreads": 50
+  },
+  "reconciliation": {
+    "initial": 1000,
+    "final": 8840.0,
+    "expectedFromHttp200": 9750,
+    "expectedFromHistory": 9770,
+    "differenceFromHttp200": -910.0,
+    "differenceFromHistory": -930.0,
+    "matchingRecordsMinusHttp200": 2,
+    "history": {
+      "rows": 877,
+      "matchingSuccess": 877,
+      "otherRows": 0,
+      "uniqueRecordIds": 877,
+      "statusCounts": {
+        "SUCCESS": 877
+      },
+      "balanceAfterDistinct": 784,
+      "balanceAfterRepeated": 93,
+      "latestBalanceAfter": 8840.0,
+      "directions": {}
+    }
+  }
+}

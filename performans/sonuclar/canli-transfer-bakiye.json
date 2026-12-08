@@ -1,0 +1,94 @@
+{
+  "environment": "live",
+  "scenario": "transfer",
+  "startedAt": "2026-12-07T20:59:39.945617+00:00",
+  "finishedAt": "2026-12-07T21:00:41.484699+00:00",
+  "configuration": {
+    "threads": 16,
+    "ramp": 8,
+    "duration": 40,
+    "iterations": 20,
+    "pacingMs": 2200,
+    "amount": 5
+  },
+  "planSha256Lf": "79bfa98cf8c68ce0782c04802de50508af850e316574eae38ea1d7623f7619e1",
+  "csvSha256": "e800e57daca28e707c19997d11e18ab5d1efa86be630428ab743392a1f0bf6ec",
+  "setupHttpResponses": 5,
+  "verificationHttpResponses": 4,
+  "stopReason": null,
+  "metrics": {
+    "samples": 191,
+    "passed": 191,
+    "failed": 0,
+    "http200": 191,
+    "httpErrors": 0,
+    "assertionFailuresOn200": 0,
+    "transportErrors": 0,
+    "httpCodes": {
+      "200": 191
+    },
+    "possiblyUnconfirmedSamples": 0,
+    "meanMs": 635.791,
+    "p90Ms": 1384.2,
+    "minMs": 189,
+    "maxMs": 5528,
+    "throughputPerSecond": 5.115,
+    "errorPercent": 0.0,
+    "sampleWindowSeconds": 37.341,
+    "peakSampledThreads": 16
+  },
+  "reconciliation": {
+    "initialTotal": 20000,
+    "finalTotal": 19990.0,
+    "totalDifference": -10.0,
+    "http200ByDirection": {
+      "A-to-B": 95,
+      "B-to-A": 96
+    },
+    "a": {
+      "initial": 10000,
+      "final": 9980.0,
+      "expectedFromHttp200": 10005,
+      "differenceFromHttp200": -25.0,
+      "history": {
+        "rows": 191,
+        "matchingSuccess": 191,
+        "otherRows": 0,
+        "uniqueRecordIds": 191,
+        "statusCounts": {
+          "SUCCESS": 191
+        },
+        "balanceAfterDistinct": 9,
+        "balanceAfterRepeated": 182,
+        "latestBalanceAfter": 9980.0,
+        "directions": {
+          "in": 96,
+          "out": 95
+        }
+      }
+    },
+    "b": {
+      "initial": 10000,
+      "final": 10010.0,
+      "expectedFromHttp200": 9995,
+      "differenceFromHttp200": 15.0,
+      "history": {
+        "rows": 191,
+        "matchingSuccess": 191,
+        "otherRows": 0,
+        "uniqueRecordIds": 191,
+        "statusCounts": {
+          "SUCCESS": 191
+        },
+        "balanceAfterDistinct": 8,
+        "balanceAfterRepeated": 183,
+        "latestBalanceAfter": 10010.0,
+        "directions": {
+          "out": 96,
+          "in": 95
+        }
+      }
+    },
+    "pairedDirections": true
+  }
+}
