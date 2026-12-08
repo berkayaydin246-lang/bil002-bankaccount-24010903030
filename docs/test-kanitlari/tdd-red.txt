@@ -1,0 +1,18 @@
+TDD RED commit: 46073e122edad00752be03c07a8f59e75b1cbace
+Komut: mvn -B test -Dtest=AccountSummaryIntegrationTest -DexcludedGroups=hata
+Maven çıkış kodu: 1
+Tests run: 6, Failures: 6, Errors: 0, Skipped: 0
+Kaynak: özgün RED Surefire XML. Örnek hesap numarası {hesapNo} ile maskelendi.
+
+readingSummaryLeavesFrozenAccountAndItsHistoryUnchanged
+  Status expected:<200> but was:<404>
+missingAccountReturnsAccountNotFound
+  JSON path "$.message" expected:<Hesap bulunamadı: {hesapNo}> but was:<No static resource api/accounts/{hesapNo}/summary.>
+countsOutgoingTransferIncomingTransferAndInterestWithoutAddingThemToAmounts
+  Status expected:<200> but was:<404>
+totalsMultipleDepositsAndWithdrawalsForTheRequestedAccount
+  Status expected:<200> but was:<404>
+accountWithoutHistoryHasZeroTotalsEvenWithOpeningBalance
+  Status expected:<200> but was:<404>
+countsFailedEntriesWithoutAddingTheirAmounts
+  Status expected:<200> but was:<404>

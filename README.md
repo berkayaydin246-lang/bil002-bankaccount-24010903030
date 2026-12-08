@@ -8,9 +8,8 @@ entegrasyon ve performans testi tekniklerini kullanarak bu uygulamayı sistemati
 hataları bulmak ve bulgularınızı raporlamaktır. Doğru davranışın tek referansı
 [docs/GEREKSINIMLER.md](docs/GEREKSINIMLER.md) belgesidir.
 
-> 📘 **Başlamadan önce [docs/ODEV_REHBERI.md](docs/ODEV_REHBERI.md) belgesini okuyun.** Ödev
-> isterleri, son teslim tarihi (**20 Aralık 2026 Pazar**), dosyaların nereye konacağı, teslim
-> kuralları ve hatayı yakalayan testlerin nasıl etiketleneceği orada anlatılıyor.
+Proje için öğretim elemanının PDF’sindeki **18 Aralık 2026 Cuma** teslim tarihi esas alınır.
+Kısım 1’in kanıtları ve PDF ile eşleştirmesi raporda bulunur. [Nihai rapor](docs/RAPOR.md) · [Teslim denetimi](docs/TESLIM_KONTROLU.md)
 
 ---
 
@@ -37,21 +36,20 @@ mvn spring-boot:run
 Uygulama `http://localhost:8080` adresinde ayağa kalkar. Veritabanı bellek içidir; uygulama her
 yeniden başlatıldığında veriler sıfırlanır.
 
+Yerel Postman veya JMeter provası için farklı bir port gerektiğinde
+`mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"` komutuyla portu seçin.
+
 Diğer faydalı komutlar:
 
 | Komut | Açıklama |
 |-------|----------|
-| `mvn test` | Tüm testleri çalıştırır + JaCoCo raporu üretir (`target/site/jacoco/index.html`) |
+| `mvn clean test -DexcludedGroups=hata` | Temiz derlemede normal testleri ve JaCoCo ölçümünü çalıştırır |
 | `mvn checkstyle:check` | Statik kod stili kontrolü |
-| `mvn verify` | Derleme + test + JaCoCo raporu (kapsama eşiği tanımlı değildir, düşük kapsama build'i bozmaz) |
-| `mvn test -Dtest=AccountServiceBlackBoxTest` | Tek bir test sınıfını çalıştırır |
-| `mvn test -DexcludedGroups=hata` | `hata` etiketli testler hariç hepsini çalıştırır (CI'daki zorunlu adım) |
-| `mvn test -Dgroups=hata` | Yalnızca hatayı yakalayan (`hata` etiketli) testleri çalıştırır |
+| `mvn package -DexcludedGroups=hata` | Normal testleri çalıştırır ve `target/bankaccount-api-1.0.0.jar` üretir |
+| `mvn test -Dgroups=hata` | Kasıtlı kusurları gösteren testleri çalıştırır. Assertion başarısızlıkları beklenir. |
 
-> **Windows uyarısı:** Projeyi yolunda **Türkçe karakter** (ğ, ş, ı, ö, ü, ç) bulunan bir klasöre
-> koymayın (ör. `C:\Users\...\Masaüstü\Ödevler\...`). Bu durumda JaCoCo ajanı kapsama verisini
-> yazamaz ve `target/site/jacoco` raporu **oluşmaz** ("Skipping JaCoCo execution due to missing
-> execution data file"). `C:\projeler\bankaccount-api` gibi bir yol kullanın.
+Paketlenen uygulamayı `java -jar target/bankaccount-api-1.0.0.jar` ile çalıştırabilirsiniz.
+Windows’ta JaCoCo için boşluk veya Türkçe karakter içermeyen bir proje yolu kullanın.
 
 ## H2 Veritabanı Konsolu
 
@@ -80,6 +78,7 @@ Tablolar: `ACCOUNTS`, `TRANSACTIONS`.
 | POST | `/api/accounts/{no}/interest` | Aylık faiz uygula |
 | GET | `/api/accounts/{no}/transactions` | İşlem geçmişi |
 | POST | `/api/transactions/transfer` | Transfer |
+| GET | `/api/transactions/{no}` | Alternatif işlem geçmişi |
 
 İstek/yanıt örnekleri ve durum kodları için: [docs/API.md](docs/API.md)
 
@@ -110,23 +109,23 @@ bankaccount-api/
 │   ├── dto/          İstek/yanıt nesneleri
 │   └── exception/    Özel istisnalar ve global hata yakalayıcı
 ├── src/test/java/tr/edu/sakarya/bil002/
-│   ├── blackbox/     Kara kutu test iskeleti
-│   ├── whitebox/     Beyaz kutu test iskeleti
-│   ├── integration/  Entegrasyon test iskeleti
-│   └── bdd/          Cucumber koşucusu + örnek adım tanımları
+│   ├── blackbox/     Kara kutu testleri
+│   ├── whitebox/     Servis ve durum testleri
+│   ├── integration/  MockMvc entegrasyon testleri
+│   └── bdd/          Cucumber koşucusu ve adım tanımları
 ├── src/test/resources/features/   Çalıştırılan Cucumber feature dosyaları
 ├── features/                      Örnek Gherkin senaryosu (referans)
 └── docs/                          Gereksinimler, API, rapor şablonu
 ```
 
-## Test İskeletleri
+## Testler
 
 | Dosya | Teknik | Açıklama |
 |-------|--------|----------|
-| [blackbox/AccountServiceBlackBoxTest.java](src/test/java/tr/edu/sakarya/bil002/blackbox/AccountServiceBlackBoxTest.java) | EP, BVA, karar tablosu, durum geçişi | Gövdeleri `// TODO` olan 20 test metodu |
-| [whitebox/AccountServiceWhiteBoxTest.java](src/test/java/tr/edu/sakarya/bil002/whitebox/AccountServiceWhiteBoxTest.java) | Dal kapsama | Başlangıç metotları; geri kalanını siz ekleyeceksiniz |
-| [integration/AccountControllerIntegrationTest.java](src/test/java/tr/edu/sakarya/bil002/integration/AccountControllerIntegrationTest.java) | MockMvc ile HTTP testleri | Başlangıç metotları |
-| [bdd/CucumberRunnerTest.java](src/test/java/tr/edu/sakarya/bil002/bdd/CucumberRunnerTest.java) | BDD / Cucumber | Koşucu; örnek adımlar `ParaYatirmaAdimlari.java` içinde |
+| [Kara kutu](src/test/java/tr/edu/sakarya/bil002/blackbox/) | EP, BVA, karar tablosu, durum geçişi | 107 kara kutu tasarım kimliği, 115 çalıştırma |
+| [Beyaz kutu](src/test/java/tr/edu/sakarya/bil002/whitebox/) | Dal ve koşul testi | Servis doğrulamaları, gün sınırı, hesap numarası çakışması, transferin geri alınması |
+| [Entegrasyon](src/test/java/tr/edu/sakarya/bil002/integration/) | MockMvc / Spring / H2 | 12 özgün uç nokta ve TDD ile eklenen özet |
+| [BDD](src/test/resources/features/) | Cucumber | Beş yeni feature ve bir örnek feature |
 
 > **Not:** Boş test metotları "geçti" olarak görünür. Bir testin anlamlı olması için en az bir
 > doğrulama (`assertEquals`, `assertThrows`, `andExpect(...)` vb.) içermesi gerekir.
@@ -141,16 +140,25 @@ referans içindir.
 
 ## Rapor
 
-Rapor şablonu: [docs/RAPOR_SABLONU.md](docs/RAPOR_SABLONU.md). Şablonu kopyalayıp doldurun ve
-reponuzda `docs/RAPOR.md` olarak teslim edin. Teslim edilecek dosyaların tam listesi:
-[docs/ODEV_REHBERI.md](docs/ODEV_REHBERI.md)
+[Rapor](docs/RAPOR.md) · [PDF ölçütleri ve kanıtları](docs/TESLIM_KONTROLU.md) · [JMeter çalıştırma kılavuzu](performans/README.md)
+
+Postman koleksiyonunu yerel uygulamada çalıştırmak için `baseUrl` değerini `http://localhost:8080`
+olarak ayarlayın. Özet vakaları için `runSummary=true` kullanın. Canlı profilde özet kapalıdır.
+Windows’ta canlı koşum için Node.js 22+ ile Newman’ı yerel kurun, kendi örneğinizi başlatın ve
+erişim betiğinin gizli istemini kullanın. [Postman koleksiyonu](docs/postman/bankaccount.postman_collection.json)
+
+```powershell
+npm install --prefix target/asama-8/runner --no-audit --no-fund newman@6.2.3
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/postman/canli-erisim.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File docs/postman/canli-calistir.ps1
+```
 
 ## Haftalık Görevler
 
 | Hafta | Konu | Görev / Teslim |
 |-------|------|----------------|
 | 1 | Başlangıç | **Use this template** ile kendi public reponuzu oluşturun (Issues açık), klonlayın, uygulamayı çalıştırın, H2 konsoluna ve API'ye erişin. `ODEV_REHBERI.md` ve `GEREKSINIMLER.md`'yi okuyun. |
-| 2 | Statik test | `mvn checkstyle:check` ve SonarQube/SonarLint çalıştırın; kod incelemesi yapın. Rapor Bölüm 1. |
+| 2 | Statik test | `mvn checkstyle:check` ve kaynak incelemesi. Rapor Bölüm 1. |
 | 3 | Denklik sınıfı bölümleme | `deposit`, `withdraw`, `createAccount` için EP tabloları ve testleri. |
 | 4 | Sınır değer analizi | Tutar ve limit sınırları için BVA testleri (0, 0,01, limit, limit+0,01 ...). |
 | 5 | Karar tablosu | Transfer ve limit kuralları için karar tablosu + testler. |

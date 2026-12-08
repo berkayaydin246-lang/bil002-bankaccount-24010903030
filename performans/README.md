@@ -4,10 +4,10 @@ Plan Apache JMeter 5.6.3 ile açılır. Ölçüm Java 17 ile CLI modunda yapıl�
 
 ## Hazırlık ve koşum
 
-Komutları repo kökünde çalıştırın. `$jmeter` değerine kendi JMeter kurulum dizininizi yazın. Yerel prova için API `127.0.0.1:8081` üzerinde çalışmalıdır. Çalıştırıcı her senaryo için yeni hesaplar açar, başlangıç durumunu doğrular, CLI koşusunu başlatır ve son bakiye ile geçmişi sorgular.
+Komutları repo kökünde çalıştırın. `JMETER_HOME` değişkenini kendi JMeter kurulum dizininize ayarlayın. Yerel prova için API `127.0.0.1:8081` üzerinde çalışmalıdır. Çalıştırıcı her senaryo için yeni hesaplar açar, başlangıç durumunu doğrular, CLI koşusunu başlatır ve son bakiye ile geçmişi sorgular.
 
 ```powershell
-$jmeter = 'C:\SDTPROJE\araclar\apache-jmeter-5.6.3'
+$jmeter = $env:JMETER_HOME
 powershell -NoProfile -ExecutionPolicy Bypass -File .\performans\calistir.ps1 -JMeterHome $jmeter -Senaryo deposit -Yerel
 powershell -NoProfile -ExecutionPolicy Bypass -File .\performans\calistir.ps1 -JMeterHome $jmeter -Senaryo transfer -Yerel
 ```

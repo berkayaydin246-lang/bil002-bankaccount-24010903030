@@ -1,0 +1,738 @@
+{
+  "date": "2026-12-08",
+  "environment": "Temurin Java 17.0.21.1+2, Maven 3.9.16",
+  "sourceCommit": "f953b5f758f374da95f4e26f30bcdd66e0990b8f",
+  "verificationExitCodes": {
+    "normal": 0,
+    "hata": 1,
+    "checkstyle": 0,
+    "package": 0,
+    "merge": 0,
+    "birlesik": 0
+  },
+  "actual": {
+    "normal": {
+      "byTechnique": {
+        "blackbox": {
+          "tests": 80,
+          "passed": 80
+        },
+        "cucumber": {
+          "tests": 16,
+          "passed": 16
+        },
+        "integration": {
+          "tests": 21,
+          "passed": 21
+        },
+        "tdd": {
+          "tests": 6,
+          "passed": 6
+        },
+        "whitebox": {
+          "tests": 5,
+          "passed": 5
+        }
+      },
+      "tests": 128,
+      "failures": [],
+      "errors": 0,
+      "skipped": 0
+    },
+    "hata": {
+      "byTechnique": {
+        "blackbox": {
+          "tests": 35,
+          "failed": 35
+        },
+        "cucumber": {
+          "tests": 11,
+          "failed": 11
+        },
+        "integration": {
+          "tests": 10,
+          "failed": 10
+        },
+        "whitebox": {
+          "tests": 2,
+          "failed": 2
+        }
+      },
+      "tests": 58,
+      "failures": [
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Aylık hesap faizini uygulama - Yarım kuruş aylık faiz bir kuruşa yuvarlanır - Örnekler - Example #1.1",
+          "caseIds": [],
+          "defects": [
+            "H-10"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Aylık hesap faizini uygulama - Yarım kuruş aylık faiz bir kuruşa yuvarlanır - Örnekler - Example #1.2",
+          "caseIds": [],
+          "defects": [
+            "H-10"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Hesabın durumunu yönetme - Dondurulmuş hesap tekrar dondurulamaz",
+          "caseIds": [],
+          "defects": [
+            "H-03"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Hesabın durumunu yönetme - Bir kuruş bakiyesi olan hesap kapatılamaz - Örnekler - Example #1.1",
+          "caseIds": [],
+          "defects": [
+            "H-04"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Hesabın durumunu yönetme - Bir kuruş bakiyesi olan hesap kapatılamaz - Örnekler - Example #1.2",
+          "caseIds": [],
+          "defects": [
+            "H-04"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Hesaptan para çekme - Günlük limit yeterliyse bakiyenin tamamı çekilebilir",
+          "caseIds": [],
+          "defects": [
+            "H-05"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Hesaptan para çekme - Dondurulmuş hesaptan para çekilemez",
+          "caseIds": [],
+          "defects": [
+            "H-07"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Hesaba para yatırma - Sıfır lira yatırma isteği reddedilir",
+          "caseIds": [],
+          "defects": [
+            "H-08"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Hesaplar arası para transferi - Müşteri kendine para transfer edemez",
+          "caseIds": [],
+          "defects": [
+            "H-11"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Hesaplar arası para transferi - Aktif olmayan hedef hesaba transfer yapılamaz - Örnekler - Example #1.1",
+          "caseIds": [],
+          "defects": [
+            "H-12"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "io.cucumber.junit.platform.engine.CucumberTestEngine",
+          "case": "Hesaplar arası para transferi - Aktif olmayan hedef hesaba transfer yapılamaz - Örnekler - Example #1.2",
+          "caseIds": [],
+          "defects": [
+            "H-12"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest",
+          "case": "durumGecisiKuralaUyarHata(String, String, double, String, int, String)[1]",
+          "caseIds": [
+            "ST-04"
+          ],
+          "defects": [
+            "H-04"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest",
+          "case": "durumGecisiKuralaUyarHata(String, String, double, String, int, String)[2]",
+          "caseIds": [
+            "ST-05"
+          ],
+          "defects": [
+            "H-03"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest",
+          "case": "durumGecisiKuralaUyarHata(String, String, double, String, int, String)[3]",
+          "caseIds": [
+            "ST-08"
+          ],
+          "defects": [
+            "H-04"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest",
+          "case": "olmayanHesapGetirilemez",
+          "caseIds": [
+            "EP-33"
+          ],
+          "defects": [
+            "H-02"
+          ],
+          "assertionType": "org.opentest4j.AssertionFailedError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest",
+          "case": "gecersizHesapAcmaReddedilirHata(String, String, String)[1]",
+          "caseIds": [
+            "BVA-01"
+          ],
+          "defects": [
+            "H-01"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.InterestHistoryBlackBoxTest",
+          "case": "gecmisHesabaOzelVeYenidenEskiyeSirali",
+          "caseIds": [
+            "EP-29"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.InterestHistoryBlackBoxTest",
+          "case": "aylikFaizKurusaYuvarlanirVeKaydedilirHata(String, String, double, double, double)[1]",
+          "caseIds": [
+            "EP-22"
+          ],
+          "defects": [
+            "H-10"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.InterestHistoryBlackBoxTest",
+          "case": "aylikFaizKurusaYuvarlanirVeKaydedilirHata(String, String, double, double, double)[2]",
+          "caseIds": [
+            "EP-23"
+          ],
+          "defects": [
+            "H-10"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.InterestHistoryBlackBoxTest",
+          "case": "aylikFaizKurusaYuvarlanirVeKaydedilirHata(String, String, double, double, double)[3]",
+          "caseIds": [
+            "BVA-32"
+          ],
+          "defects": [
+            "H-10"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.InterestHistoryBlackBoxTest",
+          "case": "aylikFaizKurusaYuvarlanirVeKaydedilirHata(String, String, double, double, double)[4]",
+          "caseIds": [
+            "BVA-33"
+          ],
+          "defects": [
+            "H-10"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.InterestHistoryBlackBoxTest",
+          "case": "aylikFaizKurusaYuvarlanirVeKaydedilirHata(String, String, double, double, double)[5]",
+          "caseIds": [
+            "BVA-35"
+          ],
+          "defects": [
+            "H-10"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.InterestHistoryBlackBoxTest",
+          "case": "aylikFaizKurusaYuvarlanirVeKaydedilirHata(String, String, double, double, double)[6]",
+          "caseIds": [
+            "BVA-36"
+          ],
+          "defects": [
+            "H-10"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "limitNedeniyleReddedilenCekimGunlukLimiteSayilmaz",
+          "caseIds": [
+            "EP-43"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "yetersizBakiyeliCekimSonrakiGunlukLimitiAzaltmaz",
+          "caseIds": [
+            "EP-49"
+          ],
+          "defects": [
+            "H-05",
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "gecerliParaIslemiBakiyeyiVeGecmisiGuncellerHata(String, String, String, double, double, double, double)[1]",
+          "caseIds": [
+            "BVA-20"
+          ],
+          "defects": [
+            "H-05"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "gecerliParaIslemiBakiyeyiVeGecmisiGuncellerHata(String, String, String, double, double, double, double)[2]",
+          "caseIds": [
+            "BVA-29"
+          ],
+          "defects": [
+            "H-06"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[1]",
+          "caseIds": [
+            "EP-16"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[2]",
+          "caseIds": [
+            "EP-17"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[3]",
+          "caseIds": [
+            "EP-18"
+          ],
+          "defects": [
+            "H-07"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[4]",
+          "caseIds": [
+            "EP-19"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[5]",
+          "caseIds": [
+            "BVA-04"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[6]",
+          "caseIds": [
+            "BVA-05"
+          ],
+          "defects": [
+            "H-08"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[7]",
+          "caseIds": [
+            "BVA-07"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[8]",
+          "caseIds": [
+            "BVA-08"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[9]",
+          "caseIds": [
+            "BVA-15"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[10]",
+          "caseIds": [
+            "BVA-18"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[11]",
+          "caseIds": [
+            "BVA-21"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[12]",
+          "caseIds": [
+            "BVA-27"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[13]",
+          "caseIds": [
+            "BVA-30"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[14]",
+          "caseIds": [
+            "KT-09"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.MoneyMovementBlackBoxTest",
+          "case": "reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer(String, String, String, String, double, double, double, int)[15]",
+          "caseIds": [
+            "KT-11"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.TransferBlackBoxTest",
+          "case": "reddedilenTransferHesaplariDegistirmezHata(String, String, double, String, double, double, int)[1]",
+          "caseIds": [
+            "KT-04"
+          ],
+          "defects": [
+            "H-11"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.TransferBlackBoxTest",
+          "case": "reddedilenTransferHesaplariDegistirmezHata(String, String, double, String, double, double, int)[2]",
+          "caseIds": [
+            "KT-06"
+          ],
+          "defects": [
+            "H-12"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.TransferBlackBoxTest",
+          "case": "reddedilenTransferHesaplariDegistirmezHata(String, String, double, String, double, double, int)[3]",
+          "caseIds": [
+            "KT-08"
+          ],
+          "defects": [
+            "H-12"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.blackbox.TransferBlackBoxTest",
+          "case": "transferLimitlenmezVeGunlukCekimeSayilmazHata(String, String, double, double, double, double, double, double, double)[1]",
+          "caseIds": [
+            "EP-46"
+          ],
+          "defects": [
+            "H-06"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest",
+          "case": "interest_yarimKurusBirKurusaYuvarlanmali",
+          "caseIds": [
+            "API-22"
+          ],
+          "defects": [
+            "H-10"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest",
+          "case": "close_bakiyeliHesapta409Donmeli",
+          "caseIds": [
+            "API-19"
+          ],
+          "defects": [
+            "H-04"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest",
+          "case": "deposit_sifirTutar400Donmeli",
+          "caseIds": [
+            "API-10"
+          ],
+          "defects": [
+            "H-08"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest",
+          "case": "withdraw_donmusHesapta409Donmeli",
+          "caseIds": [
+            "API-13"
+          ],
+          "defects": [
+            "H-07"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest",
+          "case": "freeze_tekrarDondurma409Donmeli",
+          "caseIds": [
+            "API-15"
+          ],
+          "defects": [
+            "H-03"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest",
+          "case": "getAccount_bulunamayan_404Donmeli",
+          "caseIds": [
+            "API-06"
+          ],
+          "defects": [
+            "H-02"
+          ],
+          "assertionType": "java.lang.AssertionError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest",
+          "case": "createAccount_negatifBakiye400Donmeli",
+          "caseIds": [
+            "API-03"
+          ],
+          "defects": [
+            "H-01"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.TransactionControllerIntegrationTest",
+          "case": "history_reddedilenSayisalCekimFailedKaydindaGorunmeli",
+          "caseIds": [
+            "API-29"
+          ],
+          "defects": [
+            "H-09"
+          ],
+          "assertionType": "org.opentest4j.AssertionFailedError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.TransactionControllerIntegrationTest",
+          "case": "transfer_donmusHedefte409Donmeli",
+          "caseIds": [
+            "API-26"
+          ],
+          "defects": [
+            "H-12"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.integration.TransactionControllerIntegrationTest",
+          "case": "transfer_ayniHesaba400Donmeli",
+          "caseIds": [
+            "API-25"
+          ],
+          "defects": [
+            "H-11"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.whitebox.AccountNumberWhiteBoxTest",
+          "case": "createAccount_ayniNumaraAdayiIkiAyriHesabaKaydedilemez",
+          "caseIds": [],
+          "defects": [
+            "H-14"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        },
+        {
+          "suite": "tr.edu.sakarya.bil002.whitebox.TransactionServiceWhiteBoxTest",
+          "case": "oncekiGununBasariliCekimiBugunkuLimiteSayilmaz",
+          "caseIds": [
+            "EP-47"
+          ],
+          "defects": [
+            "H-13"
+          ],
+          "assertionType": "org.opentest4j.MultipleFailuresError"
+        }
+      ],
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "uniqueJUnitTestMethods": 77,
+  "checkstyle": {
+    "files": 23,
+    "violations": 0,
+    "version": "10.17.0"
+  },
+  "serviceCoverage": {
+    "normal": {
+      "BRANCH": [
+        53,
+        56
+      ],
+      "LINE": [
+        134,
+        135
+      ],
+      "INSTRUCTION": [
+        682,
+        687
+      ]
+    },
+    "hata": {
+      "BRANCH": [
+        34,
+        56
+      ],
+      "LINE": [
+        108,
+        135
+      ],
+      "INSTRUCTION": [
+        553,
+        687
+      ]
+    },
+    "birlesik": {
+      "BRANCH": [
+        56,
+        56
+      ],
+      "LINE": [
+        135,
+        135
+      ],
+      "INSTRUCTION": [
+        687,
+        687
+      ]
+    }
+  },
+  "jacocoExecSha256": {
+    "birlesik": "A04C6B9C75C9F4CBB8D6F5D0AD5724F27438F84230246CF4FEBAF2C9FF6D400F",
+    "normal": "AAC9AD69235976E6ACD7EB74DE84075E4AADD8D1086CF1D30553862A731A336F",
+    "hata": "DD19BB439C2CEF8BAADD23DFAC3ACD71F065AD988AE5C33E67BA56BCA75609B7"
+  }
+}

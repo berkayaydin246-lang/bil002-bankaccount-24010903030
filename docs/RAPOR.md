@@ -2,11 +2,11 @@
 
 | Kapak bilgisi | Değer |
 | --- | --- |
-| Öğrenci adı | |
+| Öğrenci adı | Kemal Berkay Aydın |
 | Öğrenci numarası | 24010903030 |
-| Son güncelleme | 7 Aralık 2026 |
+| Son güncelleme | 8 Aralık 2026 |
 | Kısım 1 reposu | [BankAccount API](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030) |
-| Kısım 2 reposu | |
+| Kısım 2 reposu | Daha sonra tamamlanacak |
 | Teslim | 18 Aralık 2026 Cuma, BYS |
 
 ## Kısım 1 — BankAccount API testleri
@@ -19,7 +19,13 @@
 | --- | --- | --- |
 | `mvn checkstyle:check` | `checkstyle.xml` kurallarıyla 22 üretim kaynak dosyası. Maven eklentisi 3.4.0, Checkstyle 10.17.0. | 0 ihlal, başarılı derleme |
 
-XML çıktısı `target/checkstyle-result.xml` konumunda oluştu. POM’daki `includeTestSourceDirectory=false` ayarı nedeniyle bu sayı yalnızca üretim kaynaklarına ait. İşlevsel test sonuçları aşağıda ayrı gösterilmiştir.
+8 Aralık’taki son koşumda Checkstyle 10.17.0, hesap özeti DTO’su dahil 23 üretim dosyasını taradı ve 0 ihlal bildirdi. POM’daki `includeTestSourceDirectory=false` ayarı nedeniyle sayı üretim kaynaklarına ait. PDF s. 31’deki statik araç satırı Checkstyle’ın gerçek çıktısıyla dolduruldu. Kaynak incelemesinden elde edilen bulgular ve bunların deneysel doğrulamaları aşağıdadır. [Checkstyle ve Maven kanıtı](test-kanitlari/maven-son-kosum.json)
+
+| Araç / teknik | Dosya ve konum | Kural veya bulgu | Önem | Doğrulama |
+| --- | --- | --- | --- | --- |
+| Checkstyle | `src/main/java`, 23 dosya | `checkstyle.xml` kurallarında 0 ihlal | — | Son koşum, çıkış 0 |
+| Kaynak incelemesi | `AccountService.java`, 86–88 ve 114–128 | Okunan bakiyeden mutlak yeni bakiye yazılıyor | Kritik | H-15’in bakiye farkı JMeter ve işlem geçmişiyle gözlendi. Yazma sırası kaynakla uyumlu bir açıklama olarak değerlendirildi. |
+| Kaynak incelemesi | `AccountService.java`, 114–128 | Kaynak ve hedef aktarım yönü sırasıyla güncelleniyor | Orta | H-16’nın kilitlenme nedeni yerel H2 mesajıyla doğrulandı. |
 
 ### 2. Kara kutu test vakaları
 
@@ -357,6 +363,16 @@ Birleşik servis raporunda kapsanmayan dal kalmadı. Normal grubun beş eksik da
 
 Aşama 4’ün birleşik CSV’si ve HTML servis paketi ekran görüntüsü `ae3ab0e` ile kaydedildi. Güncel teslim dosyaları Aşama 7 ölçümünden üretildi. [Aşama 4 CSV](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/kapsama/jacoco.csv) · [Aşama 4 ekran görüntüsü](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/blob/ae3ab0e57966dffaef89f7fa74194a2c56c00f80/docs/img/jacoco-service.png)
 
+#### 3.5 Nihai JaCoCo ölçümü
+
+| Service paketi | Normal | Hata etiketli | Birleşik |
+| --- | ---: | ---: | ---: |
+| Dal | 53/56 (%94,64) | 34/56 (%60,71) | **56/56 (%100)** |
+| Kaynak satırı | 134/135 (%99,26) | 108/135 (%80,00) | **135/135 (%100)** |
+| JVM talimatı | 682/687 (%99,27) | 553/687 (%80,49) | **687/687 (%100)** |
+
+Normal ve hata gruplarından bağımsız iki `.exec` dosyası üretildi. SHA-256 değerleri birleştirmeden önce ve sonra aynıydı. Birleşik raporda kapsanmayan servis dalı kalmadı. PDF’nin statement alanı için JaCoCo’nun ayrı kaynak satırı ve JVM talimatı sayaçları gösterildi. [Birleşik CSV](kapsama/jacoco.csv) · [Güncel JaCoCo ekran görüntüsü](img/jacoco-service.png) · [Yürütme verisi SHA-256 değerleri](test-kanitlari/maven-son-kosum.json)
+
 ### 4. TDD uygulaması
 
 #### 4.1 Hesap özeti sözleşmesi
@@ -385,15 +401,15 @@ RED koşusundan seçili gerçek çıktı
 ```text
 [ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0
 Status expected:<200> but was:<404>
-JSON path "$.message" expected:<Hesap bulunamadı: 1000000000> but was:<No static resource api/accounts/1000000000/summary.>
+JSON path "$.message" expected:<Hesap bulunamadı: {hesapNo}> but was:<No static resource api/accounts/{hesapNo}/summary.>
 ```
 
-MockMvc vakaları boş geçmişi ve başlangıç bakiyesini, birden çok yatırma ve çekimi ve hesaplar arası ayrımı doğrular. Ayrı vakalar iki yöndeki transferleri, faizi, kontrollü FAILED kayıtlarını, mevcut olmayan hesabı ve dondurulmuş hesabın kalıcı verilerinin korunmasını kapsar. [MockMvc testleri](../src/test/java/tr/edu/sakarya/bil002/integration/AccountSummaryIntegrationTest.java)
+MockMvc vakaları boş geçmişi ve başlangıç bakiyesini, birden çok yatırma ve çekimi ve hesaplar arası ayrımı doğrular. Ayrı vakalar iki yöndeki transferleri, faizi, kontrollü FAILED kayıtlarını, mevcut olmayan hesabı ve dondurulmuş hesabın kalıcı verilerinin korunmasını kapsar. [MockMvc testleri](../src/test/java/tr/edu/sakarya/bil002/integration/AccountSummaryIntegrationTest.java) · [Maskelenmiş kalıcı RED çıktısı](test-kanitlari/tdd-red.txt)
 
 Paketlenmiş uygulama yerelde çalıştırıldı. 1.000 TL açılış bakiyesi olan hesaba 100,10 ve 40,20 TL yatırıldı. 30,10 ve 5,20 TL çekildi. Özetin gerçek 200 yanıtı aşağıdadır. Ayrı bir bulunmayan hesap isteği 404 döndürdü. Ham yanıtlar ve aşama günlükleri yerelde `target/asama-5` altında.
 
 ```json
-{"accountNumber":"7124954126","totalDeposited":140.3,"totalWithdrawn":35.3,"transactionCount":4}
+{"accountNumber":"{hesapNo}","totalDeposited":140.3,"totalWithdrawn":35.3,"transactionCount":4}
 ```
 
 #### 4.3 Son test ve kapsam ölçümü
@@ -503,7 +519,7 @@ Normal beklentileri karşılayan 4xx yanıtları geçen istekler arasındadır. 
 
 Özet klasörü yalnız yerel bir baseUrl ve `runSummary=true` ile açılır. Ayrı doğrulamada `runSummary=false` ile yedi öğe değerlendirildi ve **0 HTTP isteği** oluştu. [Boş canlı ortam örneği](postman/bankaccount.canli.example.postman_environment.json)
 
-#### 6.4 Son kapsam ölçümü
+#### 6.4 Entegrasyon sonrası kapsam ölçümü
 
 | Service paketi | Normal | Hata etiketli | Birleşik |
 | --- | ---: | ---: | ---: |
@@ -654,6 +670,36 @@ Aşama 7’de `1f34225` (MockMvc), `9672d3c` (Postman ve yerel kanıt) ve `252cf
 
 Aşama 8’in test commit’i `98d394f` ve kanıt commit’i `815352d` `origin/main` dalına gönderildi. GitHub Actions son commit için başarılı tamamlandı. [Aşama 8 CI sonucu](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/47894476534)
 
+#### 8.1 Nihai yerel doğrulama
+
+| Komut | Çıkış | Sonuç |
+| --- | ---: | --- |
+| `mvn clean test -DexcludedGroups=hata` | 0 | 128 geçti. Derleme temiz `target` dizininde yapıldı. |
+| `mvn test -Dgroups=hata` | 1 | 58 beklenen assertion başarısızlığı. Çalışma hatası ve atlanan test sıfır. |
+| `mvn checkstyle:check` | 0 | 23 üretim kaynağında 0 ihlal. |
+| `mvn package -DexcludedGroups=hata` | 0 | 128 normal çalıştırma geçti. Spring Boot JAR’ı üretildi ve hesap listesi 200 döndürdü. |
+
+| Teknik | Normal geçen | `hata` grubunda beklenen başarısız | Toplam çalıştırma |
+| --- | ---: | ---: | ---: |
+| JUnit kara kutu | 80 | 35 | 115 |
+| JUnit beyaz kutu | 5 | 2 | 7 |
+| JUnit MockMvc (özgün API) | 21 | 10 | 31 |
+| JUnit MockMvc (TDD özet) | 6 | 0 | 6 |
+| Cucumber | 16 | 11 | 27 |
+| **Toplam** | **128** | **58** | **186** |
+
+Surefire XML’leri ile 77 JUnit test metodu eşleştirildi. Parametreli vakaların her çalıştırması ve Cucumber outline örnekleri ayrı sayıldı. Beş yeni feature 25 çalıştırma, şablon örneği 2 çalıştırma üretti. Tüm keşfedilen JUnit metotlarında doğrudan veya yardımcı metot üzerinden assertion bulunuyor. Cucumber adımları çalıştı ve doğrulama adımları yürütüldü. Etiketli 47 JUnit çalıştırması ve 11 Cucumber çalıştırması H-01–H-14 ile eşleşti. H-15 ve H-16’nın kanıtı ayrı JMeter koşularından geliyor. [Maskelenmiş Maven kanıtı ve her başarısız örneğin hata eşleştirmesi](test-kanitlari/maven-son-kosum.json)
+
+Nihai yerel yeniden çalıştırmada Newman, 81 HTTP yanıtı ve 162 assertion üretti. 137 assertion geçti, 25’i önceki belirtiyi yeniden gösterdi. Paketlenmiş uygulama ve `mvn spring-boot:run` ile başlatılan çalışma, yerel hesap listesi çağrısına HTTP 200 ve boş JSON dizi döndürdü. Yerel Maven port seçimi Git dışındaki ayara bağlıydı. Depodaki varsayılan port 8080’dir. [Yerel çalışma komutları](../README.md#nasıl-çalıştırılır) · [Özgün yerel Newman kanıtı](test-kanitlari/postman-yerel-sonuclari.json)
+
+#### 8.2 Git ve uzaktan çalışma
+
+Hocanın şablon commit’i `f0e9cbd1462d33dcfdc81a75b5145ef348dfe820` ile öğrenci reposunun ilk commit’i aynı Git ağacına sahip. Bu ağaçtan bugüne üretim kaynaklarında değişen dört dosyaya hesap özeti için toplam 43 satır eklendi. Controller, iki servis ve yeni DTO’daki eklemeler özet uç noktasını oluşturuyor. Gereksinimler, POM ve Checkstyle kuralları şablonla aynı. CI’ın normal ve etiketli test, Checkstyle, derleme ve rapor yükleme adımları korundu. [Öğretim elemanının şablonu](https://github.com/mykucukkara/bankaccount-api/tree/f0e9cbd1462d33dcfdc81a75b5145ef348dfe820)
+
+Aşama 9 commit’leri `c018a7e` ve `f953b5f` için gönderim tamamlandı. `f953b5f` üzerindeki Actions koşusu başarılıydı. `a1a3a73` commit’i, mevcut adım özetinin aynı sayılarını oturum açılmamış **Summary** görünümünde bir bildirim olarak da gösterir. Ekran görüntüsü o commit’in gerçek başarılı koşusuna aittir ve 58 toplam, 58 hata yakalayan, 0 geçen sonucunu gösterir. Daha sonraki rapor ve kanıt commit’inin koşusuna repo Actions listesinden ulaşılabilir. [Aşama 9 CI](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/48120663691) · [Ekran görüntüsüne ait CI](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/runs/48121517077) · [Repo CI listesi](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/actions/workflows/ci.yml)
+
+![GitHub Actions Summary. Başarılı koşum ve 58 hata yakalayan test bildirimi](img/ci-summary.png)
+
 ### 9. Bulunan hatalar
 
 Aynı dış davranışı gösteren vakalar tek bulgu altında toplandı. Aşağıdaki H-01–H-14 tablosu yerel MockMvc ve H2 kanıtlarını içerir. Performans bulguları Bölüm 9.6’dadır. Test metotlarının sınıf adlarını ve diğer ilgili vakaları Bölüm 2’deki test tabloları gösterir.
@@ -664,7 +710,7 @@ Aynı dış davranışı gösteren vakalar tek bulgu altında toplandı. Aşağ�
 | H-02 | R-10.2, G-3, §7 | Listede bulunmayan geçerli biçimli bir numarayla `GET /api/accounts/{accountNumber}` çağır. | 404 ve JSON hata gövdesi | 200, boş gövde | `olmayanHesapGetirilemez` (EP-33) | Orta |
 | H-03 | R-5.1, §4.2 | 100 TL bakiyeli hesabı dondur, ardından tekrar `freeze` çağır. | 409, FROZEN ve 100 TL korunur | 200, FROZEN ve 100 TL kaldı | `durumGecisiKuralaUyarHata` (ST-05) | Yüksek |
 | H-04 | R-7.2, G-4, §4.2 | Ayrı 0,01 TL bakiyeli ACTIVE ve FROZEN hesapları kapatmayı dene. | 409, başlangıç durumu ve bakiye korunur | Her ikisi de 200 döndü ve 0,01 TL bakiyeyle CLOSED oldu | `durumGecisiKuralaUyarHata` (ST-04, ST-08) | Yüksek |
-| H-05 | R-3.4 | STANDARD hesabı 1.000 TL ile aç ve günlük limit aşılmadan tam 1.000 TL çek. | 200, bakiye 0 TL ve SUCCESS çekim kaydı | 422 Yetersiz bakiye, bakiye 1.000 TL ve geçmiş boş | `gecerliParaIslemiBakiyeyiVeGecmisiGuncellerHata` (BVA-20). EP-49’da da gözlendi. | Yüksek |
+| H-05 | R-3.4 | STANDARD hesabı 1.000 TL ile aç ve günlük limit aşılmadan tam 1.000 TL çek. | 200, bakiye 0 TL ve SUCCESS çekim kaydı | 422 Yetersiz bakiye, bakiye 1.000 TL ve geçmiş boş | `gecerliParaIslemiBakiyeyiVeGecmisiGuncellerHata` (BVA-20). EP-49’da da gözlendi. | Orta |
 | H-06 | R-3.5, §3 | 30.000 TL’lik PREMIUM hesaptan aynı gün 8.000 TL, ardından 12.000 TL çek. | Günlük toplam 20.000 TL olduğunda 200, bakiye 10.000 TL | İkinci çekim 422, bakiye 22.000 TL | `gecerliParaIslemiBakiyeyiVeGecmisiGuncellerHata` (BVA-29). EP-46 aynı ret yanıtını gözledi. | Orta |
 | H-07 | R-3.3, G-4, §4.3 | 1.000 TL’lik hesabı dondur ve 100 TL çek. | 409, bakiye 1.000 TL ve FROZEN, FAILED çekim kaydı | 200, FROZEN hesap 900 TL’ye indi, SUCCESS kaydı oluştu | `reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` (EP-18) | Kritik |
 | H-08 | R-2.2, kayıt etkisi R-2.7 | ACTIVE ve 100 TL bakiyeli hesaba 0 TL yatırmayı dene. | 400, 100 TL ve FAILED yatırma kaydı | 200, 100 TL ve 0 TL tutarlı SUCCESS yatırma kaydı | `reddedilenSayisalIslemBakiyeyiKorurVeKaydaGecer` (BVA-05) | Orta |
@@ -765,10 +811,39 @@ H-15’te bakiye kaybı hem canlı koşumda hem yerel provada ölçüldü. Yatı
 
 H-16’da yerel H2 günlüğünün ayırt edici satırı `Deadlock detected. The current transaction was rolled back. Details: "ACCOUNTS"` şeklindeydi. SQLState `40001` ile birlikte `JdbcSQLTransactionRollbackException` ve Spring `CannotAcquireLockException` kaydedildi. Zıt yönler kaynak ve hedef satırlarını ters sırayla günceller. Bu kayıt H2’nin bir işlemi kilitlenme nedeniyle geri aldığını doğrular. [Yerel kanıt](../performans/sonuclar/yerel-prova.json)
 
+#### 9.7 Nihai hata ve ortam dizini
+
+H-01–H-14’ün yeniden üretme adımları, gereksinimleri, beklenen ve gerçekleşen davranışları ile kaynak konumları Bölüm 9–9.5’te. Aşağıdaki tablo birden çok testin aynı bulguya bağlandığı durumları gösterir. “Canlı kabul” yeni hesaplarla yapılmış HTTP koşusudur. [JUnit/Cucumber vaka ve hata eşleştirmeleri](test-kanitlari/maven-son-kosum.json) · [Canlı HTTP kanıtı](test-kanitlari/postman-canli-sonuclari.json)
+
+| Hata | Bulan teknik | Etki | Doğrulanan ortam ve belirleyici vaka |
+| --- | --- | --- | --- |
+| H-01 | BVA, MockMvc | Yüksek | Yerel BVA-01, canlı PM-07 |
+| H-02 | EP, MockMvc | Orta | Yerel EP-33, canlı PM-05 |
+| H-03 | Durum geçişi, BDD, MockMvc | Yüksek | Yerel ST-05, canlı PM-53 |
+| H-04 | Durum geçişi, BDD, MockMvc | Yüksek | Yerel ST-04/ST-08, canlı PM-55 ve CK-10 |
+| H-05 | BVA, EP, BDD | Orta | Yerel BVA-20, canlı CK-05. Bakiyeye tam eşit çekim sınırı. |
+| H-06 | BVA, karar tablosu | Orta | Yerel BVA-29, canlı CK-07 |
+| H-07 | EP, BDD, MockMvc | Kritik | Yerel EP-18, canlı PM-26–PM-27 |
+| H-08 | BVA, BDD, MockMvc | Orta | Yerel BVA-05, canlı PM-15–PM-16 |
+| H-09 | EP, BVA, MockMvc | Düşük | Yerel BVA-15/BVA-21, canlı PM-21–PM-23 ve CK-03–CK-08 |
+| H-10 | EP, BVA, BDD, MockMvc | Kritik | Yerel BVA-32/BVA-35, canlı PM-65–PM-66 ve CK-15 |
+| H-11 | Karar tablosu, BDD, MockMvc | Yüksek | Yerel KT-04, canlı PM-42–PM-43 |
+| H-12 | Karar tablosu, BDD, MockMvc | Kritik | Yerel KT-06/KT-08, canlı PM-38–PM-40 ve CK-12 |
+| H-13 | Beyaz kutu, zaman sınırı | Yüksek | Yerel EP-47, tarihli H2 fikstürü |
+| H-14 | Beyaz kutu, kontrollü numara üretimi | Yüksek | Yerel `AccountNumberWhiteBoxTest`, sabit tohumlu aday çakışması |
+| H-15 | JMeter, işlem geçmişi ve bakiye uzlaştırması | Kritik | Yerel düşük yük ve canlı yatırma/transfer. Kanıt Bölüm 7. |
+| H-16 | JMeter ve H2 günlük incelemesi | Orta | Yerel karşıt yönlü transfer. Canlı koşumda HTTP 500 gözlenmedi. Kanıt Bölüm 7.1. |
+
+H-09 yatırma ve çekimde aynı FAILED kayıt mekanizması eksikliğidir. H-04’ün iki hesap durumu, H-12’nin iki hedef durumu ve H-15’in iki eşzamanlı akışı kendi hata numaraları altında toplandı. H-16, H-15’ten ayrı bir davranış gösterir. H-16’da H2 işlemi kilitlenme nedeniyle geri alırken H-15’te SUCCESS kayıtlarına rağmen bakiye sapması ölçülür. Kaynak incelemesi yeni hata numarası üretmedi. Her kayıt gerçek bir test veya ölçüm içerir.
+
 ### 10. Sonuç ve değerlendirme
 
-107 kara kutu vakası, 7 beyaz kutu testi, 27 Cucumber çalıştırması ve 6 hesap özeti testi dahil 37 MockMvc entegrasyon çalıştırması doğrulandı. Birleşik servis dal kapsamı 56/56. Canlı kabulde 12 özgün uç nokta ve 12 mevcut hata yeniden doğrulandı. JMeter ile iki canlı yük profili tamamlandı. H-15 canlıda ve yerelde, H-16 yerel H2 provasında doğrulandı. Toplam 16 benzersiz bulgu belgelendi. Son kalite ve teslim kontrolleri sonraki aşamada.
+Kara kutu sınırları H-01, H-05, H-06 ve H-08’i ayırdı. Karar tablosu ve durum geçişleri H-03, H-04, H-11 ve H-12’nin hangi koşullarda ortaya çıktığını gösterdi. BDD sekiz bulguyu iş diliyle yeniden üretti. MockMvc ve Postman, servis sapmalarının HTTP durumuna, JSON gövdesine, bakiyeye ve geçmişe nasıl yansıdığını doğruladı. Beyaz kutu testleri H-13 ve H-14 için gereken tarihli kayıt ve kontrollü aday verisini sağladı. Birleşik %100 dal kapsamı mevcut kararları gösterir. Eksik tarih filtresi ve benzersizlik denetimi için gereksinime dayalı test verisi yine gereklidir.
+
+Canlı kabul, 12 özgün uç noktada H-01–H-12’yi yeniden doğruladı. H-15’in para tutarlılığı etkisi eşzamanlı yükte görüldü ve yerel provada da gözlendi. Yalnız canlıya özgü bir kusur doğrulanmadı. H-16 yerel H2’de doğrulandı. İki zaman aşımının tekil işlem kayıtlarıyla eşleştirilmesi, canlı veritabanının yazma sırası ve sunucu içi performans ölçümleri bu kanıtlarla belirlenemedi.
+
+Yeniden başlarken zaman, benzersizlik ve bakiye uzlaştırması için kontrollü veri kurulumunu daha erken kurardım. Böylece HTTP başarıları ile kalıcı veri tutarlılığı baştan ayrı doğrulanabilirdi. Kısım 1 toplam **16 benzersiz doğrulanmış bulgu** ile tamamlandı. PDF ölçütlerinin dosya ve sonuç karşılıkları ayrı tabloda yer alır. [Nihai teslim denetimi](TESLIM_KONTROLU.md)
 
 ## Kısım 2 — Selenium ve Cucumber ile web otomasyonu
 
-Bu kısma henüz başlanmadı.
+Bu kısım daha sonra tamamlanacak. Repo bağlantısı, seçilen uygulama, senaryolar, Page Object Model, bekleme stratejisi ve koşum kanıtı Kısım 2 çalışmasında eklenecek.
