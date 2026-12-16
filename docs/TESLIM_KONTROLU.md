@@ -1,6 +1,6 @@
 # Teslim denetimi
 
-16 Aralık 2026. Basılı PDF sayfa numaraları kullanıldı. Ödev Rehberi s. 3–10, Gereksinimler s. 11–18, API Referansı s. 19–22, Canlı Servis Rehberi s. 23–25 ve rapor şablonu s. 31–33 esas alındı. Teslim tarihi PDF’deki 18 Aralık 2026’dır. GitHub rehberinde 20 Aralık tarihi yer alır.
+16 Aralık 2026. Basılı PDF sayfa numaraları kullanıldı. Ödev Rehberi s. 3–10, Gereksinimler s. 11–18, API Referansı s. 19–22, Canlı Servis Rehberi s. 23–25 ve rapor şablonu s. 31–33 esas alındı. Teslim tarihi PDF’deki 18 Aralık 2026’dır.
 
 | PDF sayfası / bölüm | Zorunlu ölçüt | Projedeki karşılığı | Kanıt | Durum | Gerekli düzeltme veya işlem |
 | --- | --- | --- | --- | --- | --- |
@@ -31,6 +31,6 @@
 | s. 8 §5.8, s. 33 §9–10 | Benzersiz hata kimliği, gerekçe, etki, test tekniği ve değerlendirme | 16 doğrulanmış hata. 13 canlıda da görüldü, 3’ü yerelde doğrulandı. | [Hata dizini](RAPOR.md#97-nihai-hata-ve-ortam-dizini) · [Sonuç](RAPOR.md#10-sonuç-ve-değerlendirme) | Tamamlandı | H-15 çıkarımı ve H-16 yerel H2 kanıtı ayrıntılandırıldı. |
 | s. 4 §2, s. 9 §7, s. 31 kapak | Repo bağlantılarının verilmesi | İki repo URL’si rapor kapağında tam adres olarak | [Rapor kapağı](RAPOR.md) | Tamamlandı | — |
 | s. 9 §7 | Son commit PDF tarihinden önce olmalı | Son düzeltmeler 16 Aralık 2026’da yapıldı. Son tarih 18 Aralık 2026. | [Git geçmişi](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030/commits/main/) | Tamamlandı | — |
-| s. 3 §0, s. 9 §7, s. 26–33 | Kısım 2 ayrı repoda, iki kısım tek raporda | ProSettings.net üzerinde 2 feature, 7 senaryo, 13 çalıştırma. Son commit’te CI 13/13 geçti. | [Kısım 2 reposu](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030) · [Kısım 2 raporu](RAPOR.md#kısım-2--selenium-ve-cucumber-ile-web-otomasyonu) · [CI koşusu](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49864453328) | Tamamlandı | BYS yüklemesi ve randevulu sunum öğrenci tarafından yapılacak. |
+| s. 3 §0, s. 9 §7, s. 26–33 | Kısım 2 ayrı repoda, iki kısım tek raporda | ProSettings.net üzerinde 2 feature, 7 senaryo, 13 çalıştırma. Son commit’te CI 13/13 geçti. | [Kısım 2 reposu](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030) · [Kısım 2 raporu](RAPOR.md#kısım-2--selenium-ve-cucumber-ile-web-otomasyonu) · [CI koşusu](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49895637289) | Tamamlandı | BYS yüklemesi ve randevulu sunum öğrenci tarafından yapılacak. |
 
 Kanıtlar gerçek token ve çalıştırmaya özel erişim bilgisi açısından denetlendi. Çalışma arşivi repo dışındadır. Git geçmişi, `target`, gizli erişim dosyaları ve yerel IDE ayarları arşiv kapsamı dışındadır.

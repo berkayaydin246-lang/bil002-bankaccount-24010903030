@@ -115,6 +115,7 @@ bankaccount-api/
 │   └── bdd/          Cucumber koşucusu ve adım tanımları
 ├── src/test/resources/features/   Çalıştırılan Cucumber feature dosyaları
 ├── features/                      Örnek Gherkin senaryosu (referans)
+├── performans/                    JMeter test planı, çalıştırma kılavuzu ve sonuçlar
 └── docs/                          Gereksinimler, API, rapor şablonu
 ```
 

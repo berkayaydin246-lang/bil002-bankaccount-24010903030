@@ -6,7 +6,7 @@
 | Öğrenci numarası | 24010903030 |
 | Son güncelleme | 16 Aralık 2026 |
 | Kısım 1 reposu | [https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030) |
-| Kısım 2 reposu | [https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030) |
+| Kısım 2 reposu | [https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030) |
 | Teslim | 18 Aralık 2026 Cuma, BYS |
 
 ## Kısım 1 — BankAccount API testleri
@@ -911,7 +911,7 @@ Yeniden başlarken zaman, benzersizlik ve bakiye uzlaştırması için kontroll�
 
 ## Kısım 2 — Selenium ve Cucumber ile web otomasyonu
 
-Repo: [https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030)
+Repo: [https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030)
 
 ### K2.1 Seçilen uygulama
 
@@ -922,7 +922,7 @@ Repo: [https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030](ht
 - Gerçek bir CS2 sitesi. Giriş, ödeme veya CAPTCHA istemiyor.
 - Aynı ayarlar hem listede hem oyuncu detayında gösteriliyor. İki sayfa birbirine karşı doğrulanabiliyor.
 - Değerler matematiksel olarak bağlı. Beklenen sonuç sayfadaki güncel değerlerden hesaplanıyor, oyuncu ayarını değiştirdiğinde test eskimiyor.
-- Proje yazılmadan önce akışlar GitHub Actions üzerinde denendi ve çalıştı. [Ön kontrol](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49855549625)
+- Proje yazılmadan önce akışlar GitHub Actions üzerinde denendi ve çalıştı. [Ön kontrol](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49855549625)
 
 **Test edilen akışlar:** Oyuncu listesi, listeden oyuncu detayına geçiş, listeden takım sayfasına geçiş ve olmayan oyuncu sayfası.
 
@@ -932,8 +932,8 @@ Repo: [https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030](ht
 
 | Feature dosyası | Senaryo sayısı | Pozitif / negatif | Scenario Outline? | Kısa açıklama |
 | --- | --- | --- | --- | --- |
-| [oyuncu_katalogu.feature](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/resources/features/oyuncu_katalogu.feature) | 4 (4 çalıştırma) | 3 / 1 | Hayır | Liste, takım kadrosu, olmayan oyuncu, oyuncu detayına geçiş |
-| [oyuncu_ayarlari.feature](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/resources/features/oyuncu_ayarlari.feature) | 3 (9 çalıştırma) | 3 / 0 | Evet, 3 adet | eDPI formülü, en-boy oranı, liste ile detay tutarlılığı |
+| [oyuncu_katalogu.feature](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/src/test/resources/features/oyuncu_katalogu.feature) | 4 (4 çalıştırma) | 3 / 1 | Hayır | Liste, takım kadrosu, olmayan oyuncu, oyuncu detayına geçiş |
+| [oyuncu_ayarlari.feature](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/src/test/resources/features/oyuncu_ayarlari.feature) | 3 (9 çalıştırma) | 3 / 0 | Evet, 3 adet | eDPI formülü, en-boy oranı, liste ile detay tutarlılığı |
 | **Toplam** | **7 (13 çalıştırma)** | **6 / 1** | **3** | |
 
 | Vaka | Girdi ve işlem | Doğrulanan davranış | Sonuç |
@@ -955,18 +955,18 @@ Oyuncu adları yalnız hangi sayfanın açılacağını belirler. DPI, eDPI ve �
 | PS-06C, w0nderful | 1280x1024 | 1,25 | 5:4 |
 | PS-06D, Jimpphat | 1680x1050 | 1,60 | 16:10 |
 
-Adım metodu, Page Object ve locator düzeyindeki eşleştirme [test tasarımında](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/docs/TEST_TASARIMI.md).
+Adım metodu, Page Object ve locator düzeyindeki eşleştirme [test tasarımında](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/docs/TEST_TASARIMI.md).
 
 ### K2.3 Page Object Model yapısı
 
 | Sınıf | Sorumluluğu |
 | --- | --- |
-| [Cs2PlayersPage](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/Cs2PlayersPage.java) | Oyuncu listesi: satırlar, oyuncu ve takım bağlantıları, DPI, Sens ve eDPI sütunları |
-| [PlayerDetailPage](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/PlayerDetailPage.java) | Oyuncu detayı: ad, fare ve görüntü ayarları, bulunamayan sayfa durumu |
-| [TeamPage](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/TeamPage.java) | Takım adı ve CS2 kadrosu |
-| [Page](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/Page.java) | Ortak bekleme, gezinme, tıklama ve başlık okuma (soyut sınıf) |
+| [Cs2PlayersPage](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/Cs2PlayersPage.java) | Oyuncu listesi: satırlar, oyuncu ve takım bağlantıları, DPI, Sens ve eDPI sütunları |
+| [PlayerDetailPage](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/PlayerDetailPage.java) | Oyuncu detayı: ad, fare ve görüntü ayarları, bulunamayan sayfa durumu |
+| [TeamPage](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/TeamPage.java) | Takım adı ve CS2 kadrosu |
+| [Page](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/Page.java) | Ortak bekleme, gezinme, tıklama ve başlık okuma (soyut sınıf) |
 
-Adım tanımları [PlayerSteps](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/stepdefs/PlayerSteps.java) sınıfındadır ve locator içermez. Hesaplamalar Selenium'dan bağımsız [MouseSettings](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/support/MouseSettings.java) ve [DisplaySettings](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/support/DisplaySettings.java) kayıtlarında yapılır. `BrowserHooks` her çalıştırma için yeni bir Firefox açar, hata olursa ekran görüntüsü alır ve tarayıcıyı her durumda kapatır.
+Adım tanımları [PlayerSteps](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/src/test/java/tr/edu/sakarya/bil002/cs2skins/stepdefs/PlayerSteps.java) sınıfındadır ve locator içermez. Hesaplamalar Selenium'dan bağımsız [MouseSettings](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/src/test/java/tr/edu/sakarya/bil002/cs2skins/support/MouseSettings.java) ve [DisplaySettings](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/src/test/java/tr/edu/sakarya/bil002/cs2skins/support/DisplaySettings.java) kayıtlarında yapılır. `BrowserHooks` her çalıştırma için yeni bir Firefox açar, hata olursa ekran görüntüsü alır ve tarayıcıyı her durumda kapatır.
 
 Kullanılan sürümler: Java 17, Selenium 4.54.0, Cucumber-JVM 7.33.0, JUnit 5.14.3.
 
@@ -985,8 +985,8 @@ Bütün beklemeler `Page.until` metodundaki 20 saniyelik `WebDriverWait` ile yap
 
 | Sorun | Gözlem | Çözüm |
 | --- | --- | --- |
-| İlk site kararsızdı | xspect.gg ile yapılan iki tam koşunun ikisi de 6/9 ile bitti. Sitenin 500 sayfası ve bir ön kontrolde HTTP 403 görüldü. Koleksiyon bağlantısı vakası (REL-03) hiç geçmedi ve **kök nedeni bulunamadı**. | Site değiştirildi. Eski kod ve kanıtlar Git geçmişinde [a04a764](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/tree/a04a7641c217cd534da80bd86fc8d504b6c8c320) commit'inde. |
-| Tablo araması CI'da engellendi | Arama yerelde çalıştı. GitHub Actions'ta aramanın çağırdığı `/wp-json/pro/v1/pro-list/` HTTP 403 döndürdü. [Koşu](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49850121309) | Engel aşılmaya çalışılmadı. Arama kapsamdan çıkarıldı, yerine takım kadrosu ve olmayan oyuncu senaryoları eklendi. |
+| İlk site kararsızdı | xspect.gg ile yapılan iki tam koşunun ikisi de 6/9 ile bitti. Sitenin 500 sayfası ve bir ön kontrolde HTTP 403 görüldü. Koleksiyon bağlantısı vakası (REL-03) hiç geçmedi ve **kök nedeni bulunamadı**. | Site değiştirildi. Eski kod ve kanıtlar Git geçmişinde [a04a764](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/tree/a04a7641c217cd534da80bd86fc8d504b6c8c320) commit'inde. |
+| Tablo araması CI'da engellendi | Arama yerelde çalıştı. GitHub Actions'ta aramanın çağırdığı `/wp-json/pro/v1/pro-list/` HTTP 403 döndürdü. [Koşu](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49850121309) | Engel aşılmaya çalışılmadı. Arama kapsamdan çıkarıldı, yerine takım kadrosu ve olmayan oyuncu senaryoları eklendi. |
 | Engel koşuyu yeşil gösterebiliyordu | Eski kod 403 görünce testi yalnız atlıyordu ve Maven başarılı bitiyordu. | Engeli ilk gören vaka artık hata veriyor. CI ayrıca 13 vakanın tamamlandığını denetliyor. |
 | Yavaş sayfa yüklemesi | İkinci yerel koşuda PS-07A, 25 saniyelik sayfa yükleme sınırına takıldı (12/13). O sırada makinede başka işler de çalışıyordu. | Sayfa yükleme sınırı 60 saniyeye çıkarıldı. Doğrulamalar ve açık beklemeler değişmedi. Sonraki koşu 13/13. |
 | Kırılgan locator riski | Liste sütunlarının sırası değişebilir. | Sütun yeri sabit numarayla değil, `DPI`, `Sens` ve `eDPI` başlık metinleriyle bulunuyor. Detayda `data-field` öznitelikleri kullanılıyor. |
@@ -997,17 +997,19 @@ Bütün beklemeler `Page.until` metodundaki 20 saniyelik `WebDriverWait` ile yap
 | Koşu | Ortam | Commit | Sonuç |
 | --- | --- | --- | --- |
 | Yerel 1 | Windows 11, Firefox 162 headless | `908a12f` | 13/13 geçti |
-| [CI 49858456722](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49858456722) | Ubuntu 24.04, headless Firefox | `3a4e79b` | 13/13 geçti, 0 atlanan |
+| [CI 49858456722](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49858456722) | Ubuntu 24.04, headless Firefox | `3a4e79b` | 13/13 geçti, 0 atlanan |
 | Yerel 2 | Windows 11, Firefox 162 headless | `3a4e79b` | 12/13, PS-07A sayfa yükleme zaman aşımı |
 | Yerel 3 | Windows 11, Firefox 162 headless | `a1d79ec` | 13/13 geçti |
-| [CI 49863573573](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49863573573) | Ubuntu 24.04, headless Firefox | `a1d79ec` | 13/13 geçti, 0 atlanan |
+| [CI 49863573573](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49863573573) | Ubuntu 24.04, headless Firefox | `a1d79ec` | 13/13 geçti, 0 atlanan |
 
-Test kodu `a1d79ec` sonrasında değişmedi. Belgelerin son commit'i `98c0ac5` üzerinde de CI 13/13 geçti. [Koşu 49864453328](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49864453328). [Güncel koşular](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/workflows/ui.yml)
+Test kodu `a1d79ec` sonrasında değişmedi. Belgelerin son commit'i `3a7c61b` üzerinde de CI 13/13 geçti. [Koşu 49895637289](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/runs/49895637289). [Güncel koşular](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/actions/workflows/ui.yml)
 
 ![GitHub Actions: a1d79ec üzerinde 13 vaka, 0 hata, 0 atlanan](img/kisim2/ci-actions.png)
 
+Repo 16 Aralık 2026’da `bil002-cs2skins-ui-24010903030` adından `bil002-prosettings-ui-24010903030` adına geçirildi. Yukarıdaki görüntü, ad değişikliğinden önceki gerçek koşuya aittir.
+
 ![Cucumber HTML raporu, üçüncü yerel koşu: 13/13 geçti](img/kisim2/cucumber.png)
 
-[Cucumber HTML raporu (Yerel 3)](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/docs/test-kanitlari/cucumber.html)
+[Cucumber HTML raporu (Yerel 3)](https://github.com/berkayaydin246-lang/bil002-prosettings-ui-24010903030/blob/3a7c61ba31e774c3a99672c729d66eff18937b6d/docs/test-kanitlari/cucumber.html)
 
 **Sınırlılıklar:** Testler canlı ve üçüncü taraf bir siteye bağlıdır. Site tasarımı değişirse, erişimi kısıtlarsa veya örnek oyuncunun sayfası kaldırılırsa ilgili vakalar kalır. Tablo araması test edilmemektedir.
