@@ -142,8 +142,14 @@ referans içindir.
 
 [Rapor](docs/RAPOR.md) · [PDF ölçütleri ve kanıtları](docs/TESLIM_KONTROLU.md) · [JMeter çalıştırma kılavuzu](performans/README.md)
 
-Postman koleksiyonunu yerel uygulamada çalıştırmak için `baseUrl` değerini `http://localhost:8080`
-olarak ayarlayın. Özet vakaları için `runSummary=true` kullanın. Canlı profilde özet kapalıdır.
+Koleksiyon hesap numaralarını `pm.environment` ile taşır. Yerelde koleksiyonla birlikte
+[yerel ortam dosyasını](docs/postman/bankaccount.yerel.postman_environment.json) içe aktarıp seçin
+(`http://localhost:8080`). Canlı profilde özet klasörü kapalıdır.
+
+```bash
+newman run docs/postman/bankaccount.postman_collection.json -e docs/postman/bankaccount.yerel.postman_environment.json
+```
+
 Windows’ta canlı koşum için Node.js 22+ ile Newman’ı yerel kurun, kendi örneğinizi başlatın ve
 erişim betiğinin gizli istemini kullanın. [Postman koleksiyonu](docs/postman/bankaccount.postman_collection.json)
 

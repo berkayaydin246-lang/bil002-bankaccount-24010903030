@@ -1,7 +1,9 @@
 {
   "runner": "Newman 6.2.3",
-  "baseUrl": "http://localhost:8081",
-  "collectionSha256": "cdf0034fd46025eaba4d41d833651fa70c116b05e3192f7934195126d90724e3",
+  "date": "2026-12-16",
+  "baseUrl": "http://localhost:8080",
+  "environment": "bankaccount.yerel.postman_environment.json",
+  "collectionSha256": "61f90f1eb6704e656104c9199bf2d494373d56b91d99173c29b29ed5cdca64b4",
   "schema": "Postman Collection v2.1",
   "requestCount": 81,
   "requestsAllAssertionsPassed": 64,
