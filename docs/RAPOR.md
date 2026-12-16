@@ -4,9 +4,9 @@
 | --- | --- |
 | Öğrenci adı | Kemal Berkay Aydın |
 | Öğrenci numarası | 24010903030 |
-| Son güncelleme | 8 Aralık 2026 |
-| Kısım 1 reposu | [BankAccount API](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030) |
-| Kısım 2 reposu | Daha sonra tamamlanacak |
+| Son güncelleme | 16 Aralık 2026 |
+| Kısım 1 reposu | [https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030](https://github.com/berkayaydin246-lang/bil002-bankaccount-24010903030) |
+| Kısım 2 reposu | [https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030) |
 | Teslim | 18 Aralık 2026 Cuma, BYS |
 
 ## Kısım 1 — BankAccount API testleri
@@ -373,6 +373,42 @@ Aşama 4’ün birleşik CSV’si ve HTML servis paketi ekran görüntüsü `ae3
 
 Normal ve hata gruplarından bağımsız iki `.exec` dosyası üretildi. SHA-256 değerleri birleştirmeden önce ve sonra aynıydı. Birleşik raporda kapsanmayan servis dalı kalmadı. PDF’nin statement alanı için JaCoCo’nun ayrı kaynak satırı ve JVM talimatı sayaçları gösterildi. [Birleşik CSV](kapsama/jacoco.csv) · [Güncel JaCoCo ekran görüntüsü](img/jacoco-service.png) · [Yürütme verisi SHA-256 değerleri](test-kanitlari/maven-son-kosum.json)
 
+16 Aralık 2026’da temiz klonda iki grup yeniden çalıştırıldı. Oluşan birleşik CSV repodaki dosyayla aynı çıktı.
+
+![JaCoCo service paketi: 0/56 eksik dal, 135 satır, 687 talimat](img/jacoco-service.png)
+
+%100 yalnız `service` paketine aittir. Bütün projede dal kapsamı 58/60 (%96,67), satır kapsamı 284/339 (%83,78).
+
+#### 3.6 Servis dalları ve testleri
+
+JaCoCo’nun `service` paketinde saydığı 56 dalın tamamı. `a || b` ve `a && b` koşullarında her alt koşul iki dal sayılır.
+
+| Metot, satır | Dal (koşul) | Doğru sonucu çalıştıran test | Yanlış sonucu çalıştıran test | Dal | Kapsandı mı |
+| --- | --- | --- | --- | ---: | --- |
+| `createAccount`, 47 | `ownerName == null` veya `isBlank()` | EP-03, EP-04, EP-05 | EP-01 | 4/4 | Evet |
+| `createAccount`, 50 | Tür STANDARD değil ve PREMIUM değil | EP-06, EP-07, EP-08, EP-09 | EP-01 (STANDARD), EP-02 (PREMIUM) | 4/4 | Evet |
+| `createAccount`, 53 | `initialBalance != null` | EP-01 | EP-10, EP-11 | 2/2 | Evet |
+| `deposit`, 80 | `amount == null` veya `amount < 0` | `deposit_nullTutarServisteReddedilir`, BVA-04 | BVA-06 | 4/4 | Evet |
+| `withdraw`, 96 | `amount == null` veya `amount <= 0` | `withdraw_nullTutarServisteReddedilir`, BVA-07, BVA-08 | BVA-09 | 4/4 | Evet |
+| `transfer`, 111 | `amount == null` veya `amount <= 0` | `transfer_nullTutarServisteReddedilir`, BVA-10, BVA-11 | BVA-12 | 4/4 | Evet |
+| `transfer`, 118 | Kaynak bakiye < tutar | BVA-24 | BVA-22, BVA-23 | 2/2 | Evet |
+| `freezeAccount`, 136 | Durum CLOSED | ST-09 | ST-01 | 2/2 | Evet |
+| `unfreezeAccount`, 147 | Durum FROZEN değil | ST-02, ST-10 | ST-06 | 2/2 | Evet |
+| `closeAccount`, 158 | Durum CLOSED | ST-11 | ST-03, ST-07 | 2/2 | Evet |
+| `calculateInterest`, 171 | Tür PREMIUM | EP-23 | EP-22 | 2/2 | Evet |
+| `requireActive`, 194 | Durum ACTIVE değil | EP-16, EP-17, EP-20, EP-21 | BVA-06, EP-24 | 2/2 | Evet |
+| `validateTransferParties`, 201 | Kaynak ACTIVE değil | KT-05, KT-07 | BVA-12 | 2/2 | Evet |
+| `ensureSufficientBalance`, 207 | Tutar >= bakiye | BVA-20, BVA-21 | BVA-19 | 2/2 | Evet |
+| `checkDepositLimit`, 213 | Tür PREMIUM | BVA-16 | BVA-13 | 2/2 | Evet |
+| `checkDepositLimit`, 214 | Tutar > limit | BVA-15, BVA-18 | BVA-14, BVA-17 | 2/2 | Evet |
+| `checkDailyWithdrawalLimit`, 222 | Tür PREMIUM | BVA-28 | BVA-25 | 2/2 | Evet |
+| `checkDailyWithdrawalLimit`, 223 | PREMIUM toplam >= limit | BVA-29, BVA-30 | BVA-28 | 2/2 | Evet |
+| `checkDailyWithdrawalLimit`, 227 | STANDARD toplam > limit | BVA-27 | BVA-25, BVA-26 | 2/2 | Evet |
+| `summarize`, 58 | Geçmişte sıradaki kayıt var | `totalsMultipleDepositsAndWithdrawalsForTheRequestedAccount` | `accountWithoutHistoryHasZeroTotalsEvenWithOpeningBalance` | 2/2 | Evet |
+| `summarize`, 59 | Kayıt SUCCESS değil | `countsFailedEntriesWithoutAddingTheirAmounts` | `totalsMultipleDepositsAndWithdrawalsForTheRequestedAccount` | 2/2 | Evet |
+| `summarize`, 62 | Tür DEPOSIT | `totalsMultipleDepositsAndWithdrawalsForTheRequestedAccount` | Aynı test, WITHDRAWAL kaydı | 2/2 | Evet |
+| `summarize`, 64 | Tür WITHDRAWAL | `totalsMultipleDepositsAndWithdrawalsForTheRequestedAccount` | `countsOutgoingTransferIncomingTransferAndInterestWithoutAddingThemToAmounts` | 2/2 | Evet |
+
 ### 4. TDD uygulaması
 
 #### 4.1 Hesap özeti sözleşmesi
@@ -498,7 +534,7 @@ Tüm normal Maven grubunda 128 test geçti. Hata grubunda 58 beklenen assertion 
 
 #### 6.3 Postman ile gerçek yerel HTTP koşusu
 
-Postman Collection v2.1 dosyası resmi JSON Schema ile doğrulandı ve Newman 6.2.3 ile içe alınıp çalıştırıldı. Sekiz klasör, 23 bağımsız senaryo akışı ve 81 hazırlık, test ve doğrulama isteği var. Hesap numaraları hazırlık yanıtından alınır. Yeni akış önceki hesap değişkenlerini temizler. Başarısız hazırlık, sonraki bağımsız senaryoya taşınmaz. `[H-xx]` işaretli istekler mevcut kusurlar için beklenen API sözleşmesini doğrular.
+Postman Collection v2.1 dosyası resmi JSON Schema ile doğrulandı ve Newman 6.2.3 ile içe alınıp çalıştırıldı. Sekiz klasör, 23 bağımsız senaryo akışı ve 81 hazırlık, test ve doğrulama isteği var. Hesap numaraları hazırlık yanıtından alınır ve `pm.environment.set` ile ortam değişkenine yazılarak sonraki isteklere `{{hesapNo}}` biçiminde taşınır. Yeni akış önceki hesap değişkenlerini temizler. Başarısız hazırlık, sonraki bağımsız senaryoya taşınmaz. `[H-xx]` işaretli istekler mevcut kusurlar için beklenen API sözleşmesini doğrular.
 
 | Ölçüm | Yerel gerçekleşen |
 | --- | ---: |
@@ -514,8 +550,10 @@ Normal beklentileri karşılayan 4xx yanıtları geçen istekler arasındadır. 
 
 | Ortam | Durum |
 | --- | --- |
-| Yerel | `http://localhost:8081`. Koleksiyon ve özet bölümü gerçek HTTP ile çalıştırıldı. Uygulama süreci kontrol sonunda kapatıldı. |
-| Canlı | Örnek ortamda `baseUrl` boş ve `runSummary=false`. Yetkili canlı URL daha sonra özel yerel ortamda tanımlanacak. Bu aşamada canlı istek sıfır. |
+| Yerel | `http://localhost:8080`, [yerel ortam dosyası](postman/bankaccount.yerel.postman_environment.json). 16 Aralık 2026’da koleksiyon ve özet bölümü gerçek HTTP ile çalıştırıldı. |
+| Canlı | Örnek ortamda `baseUrl` boş ve `runSummary=false`. 7 Aralık 2026’da 12 özgün uç noktaya 74 istek gönderildi, özet klasöründen istek çıkmadı. Sonuçlar §6.5’te. |
+
+Hesap numaraları 8 Aralık’a kadar koleksiyon değişkeninde tutuluyordu. 16 Aralık’ta PDF §5.5’te istenen ortam değişkenine geçildi. Yerel yeniden koşumda 81 isteğin HTTP kodları ve assertion sonuçları öncekiyle aynı çıktı. §6.5’teki canlı kanıt, geçişten önceki koleksiyon sürümüne aittir ve canlı koşum yinelenmedi.
 
 Özet klasörü yalnız yerel bir baseUrl ve `runSummary=true` ile açılır. Ayrı doğrulamada `runSummary=false` ile yedi öğe değerlendirildi ve **0 HTTP isteği** oluştu. [Boş canlı ortam örneği](postman/bankaccount.canli.example.postman_environment.json)
 
@@ -592,6 +630,10 @@ Her akış 2 kullanıcı, 1 saniye ramp-up, 10 saniye üst süre, 400 ms aralık
 | Ayrı hazırlık / doğrulama HTTP çağrısı | 3 / 2 | 5 / 4 |
 
 Gerçek pencere ilk örneğin başlangıcından son örneğin bitişine kadar ölçüldü. Ortalama, p90, uç değerler, hata oranı ve throughput, canlı CSV’lerden üretilen JMeter HTML paneliyle doğrulandı. [Yatırma paneli ekran görüntüsü](../performans/sonuclar/canli-yatirma-dashboard.png) · [Transfer paneli ekran görüntüsü](../performans/sonuclar/canli-transfer-dashboard.png)
+
+![JMeter paneli, canlı yatırma: 877 örnek, 2 başarısız, ortalama 759,26 ms, p90 1.459,20 ms](../performans/sonuclar/canli-yatirma-dashboard.png)
+
+![JMeter paneli, canlı transfer: 191 örnek, 0 başarısız, ortalama 635,79 ms, p90 1.384,20 ms](../performans/sonuclar/canli-transfer-dashboard.png)
 
 #### 7.3 Yatırma ve bakiye doğrulaması
 
@@ -692,6 +734,8 @@ Surefire XML’leri ile 77 JUnit test metodu eşleştirildi. Parametreli vakalar
 
 Nihai yerel yeniden çalıştırmada Newman, 81 HTTP yanıtı ve 162 assertion üretti. 137 assertion geçti, 25’i önceki belirtiyi yeniden gösterdi. Paketlenmiş uygulama ve `mvn spring-boot:run` ile başlatılan çalışma, yerel hesap listesi çağrısına HTTP 200 ve boş JSON dizi döndürdü. Yerel Maven port seçimi Git dışındaki ayara bağlıydı. Depodaki varsayılan port 8080’dir. [Yerel çalışma komutları](../README.md#nasıl-çalıştırılır) · [Özgün yerel Newman kanıtı](test-kanitlari/postman-yerel-sonuclari.json)
 
+16 Aralık 2026’da `80d96a7` temiz bir klonda yeniden doğrulandı. Checkstyle 0 ihlal, normal grup 128/128 geçti, `hata` grubu 58 beklenen assertion başarısızlığı verdi, paketleme başarılı. TDD’nin üç commit’i ayrı kopyalarda çalıştırıldı: RED 6/6 kaldı, GREEN ve REFACTOR 6/6 geçti.
+
 #### 8.2 Git ve uzaktan çalışma
 
 Hocanın şablon commit’i `f0e9cbd1462d33dcfdc81a75b5145ef348dfe820` ile öğrenci reposunun ilk commit’i aynı Git ağacına sahip. Bu ağaçtan bugüne üretim kaynaklarında değişen dört dosyaya hesap özeti için toplam 43 satır eklendi. Controller, iki servis ve yeni DTO’daki eklemeler özet uç noktasını oluşturuyor. Gereksinimler, POM ve Checkstyle kuralları şablonla aynı. CI’ın normal ve etiketli test, Checkstyle, derleme ve rapor yükleme adımları korundu. [Öğretim elemanının şablonu](https://github.com/mykucukkara/bankaccount-api/tree/f0e9cbd1462d33dcfdc81a75b5145ef348dfe820)
@@ -702,7 +746,28 @@ Aşama 9 commit’leri `c018a7e` ve `f953b5f` için gönderim tamamlandı. `f953
 
 ### 9. Bulunan hatalar
 
-Aynı dış davranışı gösteren vakalar tek bulgu altında toplandı. Aşağıdaki H-01–H-14 tablosu yerel MockMvc ve H2 kanıtlarını içerir. Performans bulguları Bölüm 9.6’dadır. Test metotlarının sınıf adlarını ve diğer ilgili vakaları Bölüm 2’deki test tabloları gösterir.
+**Hata özeti.** Yeniden üretme adımları, beklenen ve gerçekleşen davranış ile yakalayan test metodu aşağıdaki ayrıntı tablolarında. Kök nedenler Bölüm 9.1 ve 9.2’de.
+
+| Hata | Açıklama | İhlal edilen gereksinim | Bulan teknik | Etki |
+| --- | --- | --- | --- | --- |
+| H-01 | Negatif başlangıç bakiyesiyle hesap açılabiliyor. | R-1.4 | BVA, API | Yüksek |
+| H-02 | Olmayan hesap sorgusu 404 yerine 200 ve boş gövde döndürüyor. | R-10.2, G-3, §7 | EP, API | Orta |
+| H-03 | Dondurulmuş hesap yeniden dondurulabiliyor. | R-5.1, §4.2 | Durum geçişi, BDD, API | Yüksek |
+| H-04 | Bakiyesi sıfır olmayan hesap kapatılabiliyor. | R-7.2, G-4, §4.2 | Durum geçişi, BDD, API | Yüksek |
+| H-05 | Bakiyenin tamamı çekilmek istendiğinde işlem yetersiz bakiye diye reddediliyor. | R-3.4 | BVA, EP, BDD | Orta |
+| H-06 | PREMIUM hesapta günlük çekim toplamı tam 20.000 TL olduğunda işlem reddediliyor. | R-3.5, §3 | BVA, karar tablosu | Orta |
+| H-07 | Dondurulmuş hesaptan para çekilebiliyor. | R-3.3, G-4, §4.3 | EP, BDD, API | Kritik |
+| H-08 | Sıfır TL yatırma başarılı işlem olarak kabul ediliyor. | R-2.2, R-2.7 | BVA, BDD, API | Orta |
+| H-09 | Reddedilen yatırma ve çekimler işlem geçmişine FAILED olarak yazılmıyor. | R-2.7, R-3.8, §6 | EP, BVA, API | Düşük |
+| H-10 | Aylık faiz tam sayıyla hesaplandığı için kuruşlar kayboluyor. | R-8.3–R-8.5 | EP, BVA, BDD, API | Kritik |
+| H-11 | Bir hesaptan kendisine transfer yapılabiliyor. | R-4.4 | Karar tablosu, BDD, API | Yüksek |
+| H-12 | Dondurulmuş veya kapalı hesaba transfer yapılabiliyor. | R-4.3, G-4, §4.3 | Karar tablosu, BDD, API | Kritik |
+| H-13 | Önceki günün çekimleri bugünkü çekim limitinden düşülüyor. | G-6, R-3.5, §3 | Beyaz kutu | Yüksek |
+| H-14 | Aynı hesap numarası iki farklı hesaba verilebiliyor. | R-1.5 | Beyaz kutu | Yüksek |
+| H-15 | Eşzamanlı işlemler birbirinin bakiye güncellemesini eziyor ve para kayboluyor. | R-2.5, R-4.6 | Performans | Kritik |
+| H-16 | Karşıt yönlü eşzamanlı transferlerden biri kilitlenme nedeniyle 500 ile sonlanıyor. | R-4.6, R-4.7, §7 | Performans | Orta |
+
+**Ayrıntılar.** Aynı dış davranışı gösteren vakalar tek bulgu altında toplandı. Aşağıdaki H-01–H-14 tablosu yerel MockMvc ve H2 kanıtlarını içerir. Performans bulguları Bölüm 9.6’dadır. Test metotlarının sınıf adlarını ve diğer ilgili vakaları Bölüm 2’deki test tabloları gösterir.
 
 | No | İhlal edilen gereksinim | Yeniden üretme | Beklenen | Gerçekleşen | Yakalayan test | Etki |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -838,7 +903,7 @@ H-09 yatırma ve çekimde aynı FAILED kayıt mekanizması eksikliğidir. H-04�
 
 ### 10. Sonuç ve değerlendirme
 
-Kara kutu sınırları H-01, H-05, H-06 ve H-08’i ayırdı. Karar tablosu ve durum geçişleri H-03, H-04, H-11 ve H-12’nin hangi koşullarda ortaya çıktığını gösterdi. BDD sekiz bulguyu iş diliyle yeniden üretti. MockMvc ve Postman, servis sapmalarının HTTP durumuna, JSON gövdesine, bakiyeye ve geçmişe nasıl yansıdığını doğruladı. Beyaz kutu testleri H-13 ve H-14 için gereken tarihli kayıt ve kontrollü aday verisini sağladı. Birleşik %100 dal kapsamı mevcut kararları gösterir. Eksik tarih filtresi ve benzersizlik denetimi için gereksinime dayalı test verisi yine gereklidir.
+Kara kutu sınırları H-01, H-05, H-06 ve H-08’i ayırdı. Karar tablosu ve durum geçişleri H-03, H-04, H-11 ve H-12’nin hangi koşullarda ortaya çıktığını gösterdi. BDD sekiz bulguyu iş diliyle yeniden üretti. MockMvc ve Postman, servis sapmalarının HTTP durumuna, JSON gövdesine, bakiyeye ve geçmişe nasıl yansıdığını doğruladı. Beyaz kutu testleri H-13 ve H-14 için gereken tarihli kayıt ve kontrollü aday verisini sağladı. H-13 ve H-14 yalnız beyaz kutu testleriyle, H-15 ve H-16 yalnız performans testiyle bulundu. Birleşik %100 dal kapsamı mevcut kararları gösterir. Eksik tarih filtresi ve benzersizlik denetimi için gereksinime dayalı test verisi yine gereklidir.
 
 Canlı kabul, 12 özgün uç noktada H-01–H-12’yi yeniden doğruladı. H-15’in para tutarlılığı etkisi eşzamanlı yükte görüldü ve yerel provada da gözlendi. Yalnız canlıya özgü bir kusur doğrulanmadı. H-16 yerel H2’de doğrulandı. İki zaman aşımının tekil işlem kayıtlarıyla eşleştirilmesi, canlı veritabanının yazma sırası ve sunucu içi performans ölçümleri bu kanıtlarla belirlenemedi.
 
@@ -846,4 +911,103 @@ Yeniden başlarken zaman, benzersizlik ve bakiye uzlaştırması için kontroll�
 
 ## Kısım 2 — Selenium ve Cucumber ile web otomasyonu
 
-Bu kısım daha sonra tamamlanacak. Repo bağlantısı, seçilen uygulama, senaryolar, Page Object Model, bekleme stratejisi ve koşum kanıtı Kısım 2 çalışmasında eklenecek.
+Repo: [https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030)
+
+### K2.1 Seçilen uygulama
+
+**Site:** [prosettings.net](https://prosettings.net/lists/cs2/). CS2 profesyonel oyuncularının fare, görüntü ve ekipman ayarlarını yayımlayan, giriş gerektirmeyen bir site.
+
+**Neden seçildi:**
+
+- Gerçek bir CS2 sitesi. Giriş, ödeme veya CAPTCHA istemiyor.
+- Aynı ayarlar hem listede hem oyuncu detayında gösteriliyor. İki sayfa birbirine karşı doğrulanabiliyor.
+- Değerler matematiksel olarak bağlı. Beklenen sonuç sayfadaki güncel değerlerden hesaplanıyor, oyuncu ayarını değiştirdiğinde test eskimiyor.
+- Proje yazılmadan önce akışlar GitHub Actions üzerinde denendi ve çalıştı. [Ön kontrol](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49855549625)
+
+**Test edilen akışlar:** Oyuncu listesi, listeden oyuncu detayına geçiş, listeden takım sayfasına geçiş ve olmayan oyuncu sayfası.
+
+**Kullanım koşulları:** Sitede yasal bilgi ve gizlilik sayfaları var, ayrı bir kullanım şartları sayfası bulunamadı. Okunan sayfalarda otomasyonu yasaklayan bir madde görülmedi. Açık bir izin de yok ve yasak bulunmaması kesin izin sayılmaz. Bu nedenle testler salt okunur, sıralı ve düşük hacimlidir. Bir tam koşu testlerin kendisinden 17 sayfa yüklemesi üretir.
+
+### K2.2 Senaryo tablosu
+
+| Feature dosyası | Senaryo sayısı | Pozitif / negatif | Scenario Outline? | Kısa açıklama |
+| --- | --- | --- | --- | --- |
+| [oyuncu_katalogu.feature](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/resources/features/oyuncu_katalogu.feature) | 4 (4 çalıştırma) | 3 / 1 | Hayır | Liste, takım kadrosu, olmayan oyuncu, oyuncu detayına geçiş |
+| [oyuncu_ayarlari.feature](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/resources/features/oyuncu_ayarlari.feature) | 3 (9 çalıştırma) | 3 / 0 | Evet, 3 adet | eDPI formülü, en-boy oranı, liste ile detay tutarlılığı |
+| **Toplam** | **7 (13 çalıştırma)** | **6 / 1** | **3** | |
+
+| Vaka | Girdi ve işlem | Doğrulanan davranış | Sonuç |
+| --- | --- | --- | --- |
+| PS-01 | Oyuncu listesini aç | Her satırda bir oyuncu adı ve benzersiz bir detay bağlantısı var | Geçti |
+| PS-02 | Listenin 1. oyuncusunun takımına tıkla | Takım sayfası listedeki takıma ait ve CS2 kadrosunda o oyuncu var | Geçti |
+| PS-03 | Olmayan bir oyuncu sayfasını aç (negatif) | HTTP 404, "404" başlığı ve hiçbir ayar gösterilmemesi | Geçti |
+| PS-04 | Listenin 1. oyuncusuna tıkla | Açılan detayın adı ve adresi seçilen oyuncuya ait | Geçti |
+| PS-05A–C | ZywOo, b1t, kscerato | eDPI = DPI × hassasiyet | 3/3 geçti |
+| PS-06A–D | NiKo, ropz, w0nderful, Jimpphat | En-boy oranı = genişlik ÷ yükseklik (en çok %1 fark) | 4/4 geçti |
+| PS-07A–B | Listenin 1. ve 20. oyuncusu | DPI, hassasiyet ve eDPI listede ve detayda aynı | 2/2 geçti |
+
+Oyuncu adları yalnız hangi sayfanın açılacağını belirler. DPI, eDPI ve çözünürlük değerleri testlerde yazılı değildir. Son yerel koşuda okunan değerlerden örnekler:
+
+| Vaka | Sayfadan okunan | Java'da hesaplanan | Sayfada gösterilen |
+| --- | --- | --- | --- |
+| PS-05B, b1t | 800 DPI, 0.825 hassasiyet | 660.00 | 660.00 |
+| PS-05C, kscerato | 800 DPI, 1.337 hassasiyet | 1069.6 | 1069.6 |
+| PS-06C, w0nderful | 1280x1024 | 1,25 | 5:4 |
+| PS-06D, Jimpphat | 1680x1050 | 1,60 | 16:10 |
+
+Adım metodu, Page Object ve locator düzeyindeki eşleştirme [test tasarımında](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/docs/TEST_TASARIMI.md).
+
+### K2.3 Page Object Model yapısı
+
+| Sınıf | Sorumluluğu |
+| --- | --- |
+| [Cs2PlayersPage](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/Cs2PlayersPage.java) | Oyuncu listesi: satırlar, oyuncu ve takım bağlantıları, DPI, Sens ve eDPI sütunları |
+| [PlayerDetailPage](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/PlayerDetailPage.java) | Oyuncu detayı: ad, fare ve görüntü ayarları, bulunamayan sayfa durumu |
+| [TeamPage](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/TeamPage.java) | Takım adı ve CS2 kadrosu |
+| [Page](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/pages/Page.java) | Ortak bekleme, gezinme, tıklama ve başlık okuma (soyut sınıf) |
+
+Adım tanımları [PlayerSteps](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/stepdefs/PlayerSteps.java) sınıfındadır ve locator içermez. Hesaplamalar Selenium'dan bağımsız [MouseSettings](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/support/MouseSettings.java) ve [DisplaySettings](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/src/test/java/tr/edu/sakarya/bil002/cs2skins/support/DisplaySettings.java) kayıtlarında yapılır. `BrowserHooks` her çalıştırma için yeni bir Firefox açar, hata olursa ekran görüntüsü alır ve tarayıcıyı her durumda kapatır.
+
+Kullanılan sürümler: Java 17, Selenium 4.54.0, Cucumber-JVM 7.33.0, JUnit 5.14.3.
+
+### K2.4 Bekleme stratejisi
+
+Bütün beklemeler `Page.until` metodundaki 20 saniyelik `WebDriverWait` ile yapılır. `Thread.sleep` ve otomatik test tekrarı yoktur.
+
+| Durum | Beklenen koşul |
+| --- | --- |
+| Liste açılışı | Tabloda en az bir satır bulunması |
+| Tıklama | `elementToBeClickable`. Bağlantı ekran ortasına alınır ve gerçek WebDriver tıklaması yapılır. |
+| Sayfa geçişi | `urlToBe` ile hedef adres, ardından görünür `h1` |
+| Ayar okuma | İlgili satırın görünür olması. DOM yenilenirse öğe aynı bekleme içinde yeniden bulunur. |
+
+### K2.5 Karşılaşılan sorunlar ve çözümler
+
+| Sorun | Gözlem | Çözüm |
+| --- | --- | --- |
+| İlk site kararsızdı | xspect.gg ile yapılan iki tam koşunun ikisi de 6/9 ile bitti. Sitenin 500 sayfası ve bir ön kontrolde HTTP 403 görüldü. Koleksiyon bağlantısı vakası (REL-03) hiç geçmedi ve **kök nedeni bulunamadı**. | Site değiştirildi. Eski kod ve kanıtlar Git geçmişinde [a04a764](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/tree/a04a7641c217cd534da80bd86fc8d504b6c8c320) commit'inde. |
+| Tablo araması CI'da engellendi | Arama yerelde çalıştı. GitHub Actions'ta aramanın çağırdığı `/wp-json/pro/v1/pro-list/` HTTP 403 döndürdü. [Koşu](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49850121309) | Engel aşılmaya çalışılmadı. Arama kapsamdan çıkarıldı, yerine takım kadrosu ve olmayan oyuncu senaryoları eklendi. |
+| Engel koşuyu yeşil gösterebiliyordu | Eski kod 403 görünce testi yalnız atlıyordu ve Maven başarılı bitiyordu. | Engeli ilk gören vaka artık hata veriyor. CI ayrıca 13 vakanın tamamlandığını denetliyor. |
+| Yavaş sayfa yüklemesi | İkinci yerel koşuda PS-07A, 25 saniyelik sayfa yükleme sınırına takıldı (12/13). O sırada makinede başka işler de çalışıyordu. | Sayfa yükleme sınırı 60 saniyeye çıkarıldı. Doğrulamalar ve açık beklemeler değişmedi. Sonraki koşu 13/13. |
+| Kırılgan locator riski | Liste sütunlarının sırası değişebilir. | Sütun yeri sabit numarayla değil, `DPI`, `Sens` ve `eDPI` başlık metinleriyle bulunuyor. Detayda `data-field` öznitelikleri kullanılıyor. |
+| Yazım farkı | Liste `800.00`, detay `800` gösterebiliyor. | Değerler metin olarak değil, `BigDecimal` ile sayısal karşılaştırılıyor. |
+
+### K2.6 Çalıştırma sonucu
+
+| Koşu | Ortam | Commit | Sonuç |
+| --- | --- | --- | --- |
+| Yerel 1 | Windows 11, Firefox 162 headless | `908a12f` | 13/13 geçti |
+| [CI 49858456722](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49858456722) | Ubuntu 24.04, headless Firefox | `3a4e79b` | 13/13 geçti, 0 atlanan |
+| Yerel 2 | Windows 11, Firefox 162 headless | `3a4e79b` | 12/13, PS-07A sayfa yükleme zaman aşımı |
+| Yerel 3 | Windows 11, Firefox 162 headless | `a1d79ec` | 13/13 geçti |
+| [CI 49863573573](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49863573573) | Ubuntu 24.04, headless Firefox | `a1d79ec` | 13/13 geçti, 0 atlanan |
+
+Test kodu `a1d79ec` sonrasında değişmedi. Belgelerin son commit'i `98c0ac5` üzerinde de CI 13/13 geçti. [Koşu 49864453328](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/runs/49864453328). [Güncel koşular](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/actions/workflows/ui.yml)
+
+![GitHub Actions: a1d79ec üzerinde 13 vaka, 0 hata, 0 atlanan](img/kisim2/ci-actions.png)
+
+![Cucumber HTML raporu, üçüncü yerel koşu: 13/13 geçti](img/kisim2/cucumber.png)
+
+[Cucumber HTML raporu (Yerel 3)](https://github.com/berkayaydin246-lang/bil002-cs2skins-ui-24010903030/blob/98c0ac555eeb4991e721096adc661a876a8d8abb/docs/test-kanitlari/cucumber.html)
+
+**Sınırlılıklar:** Testler canlı ve üçüncü taraf bir siteye bağlıdır. Site tasarımı değişirse, erişimi kısıtlarsa veya örnek oyuncunun sayfası kaldırılırsa ilgili vakalar kalır. Tablo araması test edilmemektedir.
